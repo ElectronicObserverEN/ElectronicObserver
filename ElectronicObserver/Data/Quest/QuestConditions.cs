@@ -695,6 +695,6 @@ public static class QuestConditions
 
 		return fleet.Count(fm =>
 			ships.Any(s => fm?.MasterShip.BaseShip().ShipId == s.BaseId &&
-						   fm?.MasterShip.RemodelTierTyped >= s.MinRemodel));
+						   fm.MasterShip.RemodelTierTyped >= s.MinRemodel));
 	}
 }
