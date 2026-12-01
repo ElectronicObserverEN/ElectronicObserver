@@ -75,19 +75,6 @@ public class ProgressPractice : ProgressData
 			336 => ships.Count(s => s.MasterShip.ShipType == ShipTypes.AmphibiousAssaultShip ||
 									s.MasterShip.ShipType == ShipTypes.FleetOiler ||
 									s.MasterShip.ShipType == ShipTypes.Escort) >= 2,
-			337 => ships.Any(s => s.MasterShip.BaseShip().ShipID == (int)ShipId.Kagerou) &&
-				   ships.Any(s => s.MasterShip.BaseShip().ShipID == (int)ShipId.Shiranui) &&
-				   ships.Any(s => s.MasterShip.BaseShip().ShipID == (int)ShipId.Arare) &&
-				   ships.Any(s => s.MasterShip.BaseShip().ShipID == (int)ShipId.Kasumi),
-			339 => ships.Count(s => s.MasterShip.BaseShip().ShipId switch
-			{
-				ShipId.Isonami => true,
-				ShipId.Uranami => true,
-				ShipId.Ayanami => true,
-				ShipId.Shikinami => true,
-
-				_ => false
-			}) >= 4,
 			341 => ships.Count(s => s.MasterShip.BaseShip().ShipId switch
 			{
 				ShipId.Oboro => true,

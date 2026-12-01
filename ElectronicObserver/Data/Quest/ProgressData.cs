@@ -159,7 +159,6 @@ public abstract class ProgressData : IIdentifiable
 			331 or // C31
 			333 or // C33
 			335 or // C35
-			337 or // C38
 			402 or // D2
 			416 or // D15
 			607 or // F7
@@ -218,8 +217,6 @@ public abstract class ProgressData : IIdentifiable
 			// Some PVP quests
 			311 or
 			330 or
-			337 or
-			339 or
 			341 or
 			342 or
 			348 => QuestResetType.Daily,
