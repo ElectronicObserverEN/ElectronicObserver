@@ -19,14 +19,10 @@ public class QuestTrackerManagerService
 	{
 		yield return User;
 		yield return System;
-		yield return System2;
-		yield return User2;
 	}
 
-	public QuestTrackerManagerViewModel User => field ??= new();
-	public SystemQuestTrackerManager System => field ??= new();
-	public QuestTrackerManager2ViewModel User2 => field ??= Ioc.Default.GetRequiredService<QuestTrackerManager2ViewModel>();
-	public SystemQuestTrackerManager2 System2 => field ??= Ioc.Default.GetRequiredService<SystemQuestTrackerManager2>();
+	public QuestTrackerManager2ViewModel User => field ??= Ioc.Default.GetRequiredService<QuestTrackerManager2ViewModel>();
+	public SystemQuestTrackerManager2 System => field ??= Ioc.Default.GetRequiredService<SystemQuestTrackerManager2>();
 
 	public QuestTrackerManagerService()
 	{

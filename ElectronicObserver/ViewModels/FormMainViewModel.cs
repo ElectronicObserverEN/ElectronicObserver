@@ -852,20 +852,7 @@ public partial class FormMainViewModel : ObservableObject
 			return;
 		}
 
-		new QuestTrackerManagerWindow(KCDatabase.Instance.QuestTrackerManager).Show(Window);
-	}
-
-	[RelayCommand]
-	private void OpenQuestTrackerManager2()
-	{
-		if (!KCDatabase.Instance.Quest.IsLoaded)
-		{
-			MessageBox.Show(MainResources.QuestDataNotLoaded, MainResources.ErrorCaption,
-				MessageBoxButton.OK, MessageBoxImage.Error);
-			return;
-		}
-
-		new QuestTrackerManager2Window(KCDatabase.Instance.QuestTrackerManager2).Show(Window);
+		new QuestTrackerManager2Window(KCDatabase.Instance.QuestTrackerManager).Show(Window);
 	}
 
 	[RelayCommand]

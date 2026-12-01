@@ -180,7 +180,7 @@ public partial class TrackerViewModelV2 : ObservableObject, ITrackerViewModel
 	[RelayCommand]
 	private void CopyTracker()
 	{
-		string json = TrackerSerializer.SerializeTrackers([Model]);
+		string json = TrackerSerializer.SerializeTrackers([this]);
 		ClipboardService.SetTextAndLogErrors(json);
 	}
 

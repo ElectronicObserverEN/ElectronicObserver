@@ -177,10 +177,8 @@ public sealed class KCDatabase : IKCDatabase
 	public FleetPresetManager FleetPreset { get; private set; }
 
 	public QuestTrackerManagerService QuestTrackerManagerService => field ??= new();
-	public QuestTrackerManagerViewModel QuestTrackerManager => QuestTrackerManagerService.User;
-	public SystemQuestTrackerManager SystemQuestTrackerManager => QuestTrackerManagerService.System;
-	public QuestTrackerManager2ViewModel QuestTrackerManager2 => QuestTrackerManagerService.User2;
-	public SystemQuestTrackerManager2 SystemQuestTrackerManagerV2 => QuestTrackerManagerService.System2;
+	public QuestTrackerManager2ViewModel QuestTrackerManager => QuestTrackerManagerService.User;
+	public SystemQuestTrackerManager2 SystemQuestTrackerManager => QuestTrackerManagerService.System;
 
 	public HomePortSupplyService HomePortSupplyService { get; } = new();
 
