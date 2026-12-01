@@ -380,14 +380,6 @@ public sealed class QuestProgressManager : DataStorage
 							new ProgressBattle(q, 1, "S", new[] { 45 }, true),
 						}));
 						break;
-					case 903:   //|903|季|拡張「六水戦」、最前線へ！|5-1・5-4・6-4・6-5ボスS勝利各1|要旗艦夕張改二(|特|丁), 由良改二or(睦月/如月/弥生/卯月/菊月/望月2)|進捗3/4で80%
-						Progresses.Add(new ProgressMultiBattle(q, new[] {
-							new ProgressSpecialBattle(q, 1, "S", new[] { 51 }, true),
-							new ProgressSpecialBattle(q, 1, "S", new[] { 54 }, true),
-							new ProgressSpecialBattle(q, 1, "S", new[] { 64 }, true),
-							new ProgressSpecialBattle(q, 1, "S", new[] { 65 }, true),
-						}));
-						break;
 
 					case 904:   //|904|年(2月)|精鋭「十九駆」、躍り出る！|2-5・3-4・4-5・5-3ボスS勝利各1|要綾波改二/敷波改二
 						Progresses.Add(new ProgressMultiBattle(q, new[] {
