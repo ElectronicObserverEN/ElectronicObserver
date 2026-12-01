@@ -42,19 +42,19 @@ public class ProgressPractice : ProgressData
 	{
 		if ((int)Constants.GetWinRank(rank) < LowestRank) return;
 
-		if (!MeetsSpecialRequirements(QuestID)) return;
+		FleetData? fleet = KCDatabase.Instance.Fleet.Fleets.Values
+			.FirstOrDefault(f => f.IsInPractice);
+
+		if (!MeetsSpecialRequirements(QuestID, fleet)) return;
 
 		Increment();
 	}
 
-	private bool MeetsSpecialRequirements(int questId)
+	public bool MeetsSpecialRequirements(int questId, FleetData? fleet)
 	{
-		FleetData fleet = KCDatabase.Instance.Fleet.Fleets.Values
-			.FirstOrDefault(f => f.IsInPractice);
+		if (fleet?.MembersInstance == null) return false;
 
-		if (fleet == null) return false;
-
-		List<IShipData> ships = fleet.MembersInstance.Where(s => s != null).ToList();
+		List<IShipData> ships = [.. fleet.MembersInstance.OfType<IShipData>()];
 
 		return questId switch
 		{
