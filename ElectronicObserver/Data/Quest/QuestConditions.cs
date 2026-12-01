@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using ElectronicObserver.Core.Types;
 
@@ -13,9 +12,9 @@ public static class QuestConditions
 	/// </summary>
 	public static bool? MatchesCondition(int questId, FleetData fleet)
 	{
-		ReadOnlyCollection<IShipData?>? members = fleet.MembersWithoutEscaped;
+		List<IShipData>? members = fleet.MembersWithoutEscaped?.OfType<IShipData>().ToList();
 
-		if (members == null) return false;
+		if (members is null) return false;
 
 		ShipTypes empty = (ShipTypes)(-1);
 		List<ShipTypes> memberstype = [.. members.Select(s => s?.MasterShip?.ShipType ?? empty)];
