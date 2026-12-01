@@ -512,7 +512,7 @@ public partial class QuestViewModel : AnchorableViewModel
 				{
 					[] => null,
 					[{ Matches: true }, ..] => true,
-					_ when fleetResults.All(r => r.Matches is false) => false,
+					_ when fleetResults.All(r => !r.Matches) => false,
 					_ => null,
 				};
 
@@ -535,7 +535,7 @@ public partial class QuestViewModel : AnchorableViewModel
 				{
 					[] => null,
 					[{ Matches: true }, ..] => true,
-					_ when fleetResults.All(r => r.Matches is false) => false,
+					_ when fleetResults.All(r => !r.Matches) => false,
 					_ => null,
 				};
 
