@@ -12,6 +12,7 @@ public interface ITrackerViewModel
 	string ConditionDisplay { get; }
 	bool HasUnknownTask { get; }
 	bool HasUnknownCondition { get; }
+	bool HasCondition { get; }
 	int TaskCount { get; }
 
 	bool ConditionMet(IFleetData fleet);

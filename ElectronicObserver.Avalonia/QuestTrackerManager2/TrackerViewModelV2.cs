@@ -54,6 +54,7 @@ public partial class TrackerViewModelV2 : ObservableObject, ITrackerViewModel
 	public string ConditionDisplay => Condition.Display;
 	public bool HasUnknownTask => Model.Tasks.Any(task => task is UnknownTaskModel);
 	public bool HasUnknownCondition => ContainsUnknownCondition(Condition.Model);
+	public bool HasCondition => Condition.Model.Condition is not null;
 
 	public int TaskCount => Tasks.Count;
 

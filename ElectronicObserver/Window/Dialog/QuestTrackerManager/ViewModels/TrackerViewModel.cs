@@ -40,6 +40,7 @@ public partial class TrackerViewModel : ObservableObject, ITrackerViewModel
 	public string ConditionDisplay => GroupConditions.Display;
 	public bool HasUnknownCondition => false;
 	public bool HasUnknownTask => false;
+	public bool HasCondition => true;
 
 	public int QuestId => Model.Quest.Id;
 	public string Title => Model.Quest.Name;

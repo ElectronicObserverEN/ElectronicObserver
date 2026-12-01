@@ -470,7 +470,10 @@ public partial class QuestViewModel : AnchorableViewModel
 					.Replace("\r", " ");
 			}
 
-			if (tracker is not null)
+			// avoid showing checkmark if there's no condition
+			// this is mainly to avoid confusion with scrap quests where we can't verify the condition
+			// like when it requires a specific equipment equipped on a specific ship
+			if (tracker is { HasCondition: true })
 			{
 				List<(FleetData Fleet, bool Matches, bool HasUnknownCondition)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
 					.OrderBy(f => f.FleetID)
