@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Threading;
+using AvaDevTools;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -25,6 +26,7 @@ public partial class App : Application
 
 		this.UseHotReload();
 		AvaloniaXamlLoader.Load(this);
+		this.AttachAvaDevTools();
 	}
 
 	public override void OnFrameworkInitializationCompleted()

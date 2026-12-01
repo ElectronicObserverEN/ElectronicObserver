@@ -70,7 +70,11 @@
 
 	<UserControl.DataTemplates>
 		<DataTemplate DataType="questTrackerManager2:TrackerViewModelV2">
-			<Expander Margin="0 2" IsExpanded="{Binding IsExpanded}">
+			<Expander
+				Margin="0 2"
+				HorizontalAlignment="Stretch"
+				IsExpanded="{Binding IsExpanded}"
+				>
 				<Expander.Header>
 					<StackPanel Orientation="Horizontal">
 						<Button Command="{Binding CopyTrackerCommand}" Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.Copy}" />
@@ -282,18 +286,19 @@
 			</StackPanel>
 
 			<ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto">
-				<ItemsControl ItemsSource="{Binding Trackers}">
+				<ItemsControl Margin="0 0 20 0" ItemsSource="{Binding Trackers}">
 					<ItemsControl.ItemTemplate>
 						<DataTemplate>
-							<StackPanel Orientation="Horizontal">
-								<ContentControl Content="{Binding}" />
+							<Grid ColumnDefinitions="* Auto">
+								<ContentControl Grid.Column="0" Content="{Binding}" />
 								<Button
+									Grid.Column="1"
 									Command="{Binding $parent[ItemsControl].((questTrackerManager2:QuestTrackerManager2ViewModel)DataContext).RemoveTrackerCommand}"
 									CommandParameter="{Binding}"
 									Content="ｘ"
 									Theme="{StaticResource RemoveButton}"
 									/>
-							</StackPanel>
+							</Grid>
 						</DataTemplate>
 					</ItemsControl.ItemTemplate>
 				</ItemsControl>
