@@ -499,6 +499,54 @@ public partial class QuestViewModel : AnchorableViewModel
 						$"#{r.Fleet.FleetID} {r.Fleet.Name}"))),
 				};
 			}
+			else if (progress is ProgressAGo or ProgressBattle or ProgressSlaughter or ProgressSpecialBattle or ProgressMultiBattle)
+			{
+				// this is only meant for battle tasks, so if a condition doesn't exist
+				// we assume that there's no condition, so always true
+				List<(FleetData Fleet, bool Matches)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
+					.OrderBy(f => f.FleetID)
+					.Select(f => (Fleet: f, Matches: QuestConditions.MatchesCondition(q.ID, f) ?? true))
+					.ToList();
+
+				row.MatchesCondition = fleetResults switch
+				{
+					[] => null,
+					[{ Matches: true }, ..] => true,
+					_ when fleetResults.All(r => !r.Matches) => false,
+					_ => null,
+				};
+
+				row.MatchesConditionToolTip = string.Join("\r\n", fleetResults.Select(r => string.Format(
+					r.Matches switch
+					{
+						true => QuestResources.FleetMatchesCondition,
+						_ => QuestResources.FleetDoesNotMatchCondition
+					},
+					$"#{r.Fleet.FleetID} {r.Fleet.Name}")));
+			}
+			else if (progress is ProgressPractice practice)
+			{
+				List<(FleetData Fleet, bool Matches)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
+					.OrderBy(f => f.FleetID)
+					.Select(f => (Fleet: f, Matches: practice.MeetsSpecialRequirements(q.ID, f)))
+					.ToList();
+
+				row.MatchesCondition = fleetResults switch
+				{
+					[] => null,
+					[{ Matches: true }, ..] => true,
+					_ when fleetResults.All(r => !r.Matches) => false,
+					_ => null,
+				};
+
+				row.MatchesConditionToolTip = string.Join("\r\n", fleetResults.Select(r => string.Format(
+					r.Matches switch
+					{
+						true => QuestResources.FleetMatchesCondition,
+						_ => QuestResources.FleetDoesNotMatchCondition
+					},
+					$"#{r.Fleet.FleetID} {r.Fleet.Name}")));
+			}
 			else
 			{
 				row.MatchesCondition = null;
