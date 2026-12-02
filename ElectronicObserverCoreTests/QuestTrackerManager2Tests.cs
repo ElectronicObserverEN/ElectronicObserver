@@ -1034,4 +1034,34 @@ public class QuestTrackerManager2Tests(DatabaseFixture db)
 		Assert.False(FleetEvaluationService.Evaluate(set, ships2));
 		Assert.False(FleetEvaluationService.Evaluate(set, ships3));
 	}
+
+	[Fact(DisplayName = "Position without ships")]
+	public void QuestTrackerManager2Test15()
+	{
+		FleetConditionSet set = new()
+		{
+			Condition = new ShipPositionCondition
+			{
+				Positions = [5],
+				Condition = new ShipIdCondition { Id = ShipId.Hatakaze },
+			},
+		};
+
+		List<IShipData> ships1 =
+		[
+			new ShipDataMock(Db.MasterShips[ShipId.Kamikaze]),
+			new ShipDataMock(Db.MasterShips[ShipId.Asakaze]),
+			new ShipDataMock(Db.MasterShips[ShipId.Harukaze]),
+			new ShipDataMock(Db.MasterShips[ShipId.Matsukaze]),
+			new ShipDataMock(Db.MasterShips[ShipId.Hatakaze]),
+		];
+
+		List<IShipData> ships2 =
+		[
+			new ShipDataMock(Db.MasterShips[ShipId.Kamikaze]),
+		];
+
+		Assert.True(FleetEvaluationService.Evaluate(set, ships1));
+		Assert.False(FleetEvaluationService.Evaluate(set, ships2));
+	}
 }

@@ -374,9 +374,7 @@ public partial class QuestViewModel : AnchorableViewModel
 
 			ProgressData? progress = KCDatabase.Instance.QuestProgress[q.QuestID];
 			ITrackerViewModel? tracker =
-				KCDatabase.Instance.QuestTrackerManager2.GetTrackerById(q.QuestID)
-				?? KCDatabase.Instance.SystemQuestTrackerManagerV2.GetTrackerById(q.QuestID)
-				?? KCDatabase.Instance.QuestTrackerManager.GetTrackerById(q.QuestID)
+				KCDatabase.Instance.QuestTrackerManager.GetTrackerById(q.QuestID)
 				?? KCDatabase.Instance.SystemQuestTrackerManager.GetTrackerById(q.QuestID);
 
 			{
@@ -470,7 +468,10 @@ public partial class QuestViewModel : AnchorableViewModel
 					.Replace("\r", " ");
 			}
 
-			if (tracker is not null)
+			// avoid showing checkmark if there's no condition
+			// this is mainly to avoid confusion with scrap quests where we can't verify the condition
+			// like when it requires a specific equipment equipped on a specific ship
+			if (tracker is { HasCondition: true })
 			{
 				List<(FleetData Fleet, bool Matches, bool HasUnknownCondition)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
 					.OrderBy(f => f.FleetID)
@@ -809,23 +810,6 @@ public partial class QuestViewModel : AnchorableViewModel
 		Updated();
 	}
 
-	public bool ModifyOldVisible =>
-#if DEBUG
-		true;
-#else
-		false;
-#endif
-
-	[RelayCommand]
-	private void ManageTrackerOld()
-	{
-		if (SelectedQuest is null) return;
-
-		KCDatabase.Instance.QuestTrackerManager.ManageTracker(SelectedQuest.QuestId);
-
-		new QuestTrackerManagerWindow(KCDatabase.Instance.QuestTrackerManager).Show(App.Current!.MainWindow!);
-	}
-
 	[RelayCommand]
 	private void ManageTracker()
 	{
@@ -833,7 +817,7 @@ public partial class QuestViewModel : AnchorableViewModel
 
 		QuestTrackerManager2ViewModel viewModel = Ioc.Default.GetRequiredService<QuestTrackerManager2ViewModel>();
 		(TrackerModelV2 Model, IEnumerable<int> Progress)? bundledTracker =
-			KCDatabase.Instance.SystemQuestTrackerManagerV2.TryCopyTracker(SelectedQuest.QuestId);
+			KCDatabase.Instance.SystemQuestTrackerManager.TryCopyTracker(SelectedQuest.QuestId);
 
 		viewModel.ManageTracker(SelectedQuest.QuestId, bundledTracker?.Model, bundledTracker?.Progress);
 

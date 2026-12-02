@@ -14,7 +14,7 @@ public static class Extensions
 		=> services
 			.AddSingleton<ISoftwareUpdaterService, SoftwareUpdaterService>()
 			.AddSingleton<IEoLogger, EoLogger>()
-			.AddSingleton<DataService>(dataService)
+			.AddSingleton(dataService)
 			.AddSingleton<ConditionDisplayerService>()
 			.AddSingleton<TaskDisplayerService>()
 			.AddSingleton<FleetEvaluationService>()

@@ -11,9 +11,10 @@ public class TrackerIncrementService
 {
 	public void NodeVisit(IEnumerable<ITrackerViewModel> trackers)
 	{
-		CompassData compass = KCDatabase.Instance.Battle.Compass;
+		CompassData? compass = KCDatabase.Instance.Battle.Compass;
 		FleetData? fleet = KCDatabase.Instance.Fleet.Fleets.Values.FirstOrDefault(f => f.IsInSortie);
 
+		if (compass is null) return;
 		if (fleet is null) return;
 
 		foreach (ITrackerViewModel tracker in trackers.Where(t => t.State is 2))
@@ -44,7 +45,7 @@ public class TrackerIncrementService
 		FleetData? fleet = KCDatabase.Instance.Fleet.Fleets.Values.FirstOrDefault(f => f.IsInSortie);
 
 		if (battle.ResultHPs is null) return;
-		if (bm.Compass.EventID != 5) return;
+		if (bm.Compass?.EventID != 5) return;
 		if (fleet is null) return;
 
 		foreach (ITrackerViewModel tracker in trackers.Where(t => t.State is 2))
@@ -60,7 +61,7 @@ public class TrackerIncrementService
 		FleetData? fleet = KCDatabase.Instance.Fleet.Fleets.Values.FirstOrDefault(f => f.IsInSortie);
 
 		if (battle.ResultHPs is null) return;
-		if (bm.Compass.EventID != 5) return;
+		if (bm.Compass?.EventID != 5) return;
 		if (fleet is null) return;
 		if (!bm.Result.IsFirstClear) return;
 

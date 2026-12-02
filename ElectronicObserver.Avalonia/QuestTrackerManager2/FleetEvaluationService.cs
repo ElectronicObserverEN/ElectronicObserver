@@ -43,9 +43,10 @@ public class FleetEvaluationService(IKCDatabase kcDatabase)
 			ShipClassCondition shipClass => ships.Any(s => shipClass.ShipClass == s.MasterShip.ShipClassTyped),
 
 			ShipPositionCondition { Positions.Count: 0 } => true,
-			ShipPositionCondition pos => ships
-				.Where((_, i) => pos.Positions.Contains(i + 1))
-				.All(s => Evaluate(pos.Condition, [s], definitions)),
+			ShipPositionCondition pos => pos.Positions.All(p => p > 0 && p <= ships.Count)
+				&& ships
+					.Where((_, i) => pos.Positions.Contains(i + 1))
+					.All(s => Evaluate(pos.Condition, [s], definitions)),
 
 			ShipCountCondition shipCount => Compare(
 				ships.Count(s => Evaluate(shipCount.Condition, [s], definitions)),

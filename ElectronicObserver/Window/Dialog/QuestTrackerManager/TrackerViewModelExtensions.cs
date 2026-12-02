@@ -2,8 +2,6 @@
 using System.Linq;
 using ElectronicObserver.Avalonia.QuestTrackerManager2;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks;
-using ElectronicObserver.Window.Dialog.QuestTrackerManager.Models.Tasks;
-using ElectronicObserver.Window.Dialog.QuestTrackerManager.ViewModels;
 
 namespace ElectronicObserver.Window.Dialog.QuestTrackerManager;
 
@@ -13,12 +11,6 @@ public static class TrackerViewModelExtensions
 	{
 		TrackerViewModelV2 trackerV2 => trackerV2.Tasks
 			.OfType<TaskViewModel>()
-			.Select(t => (double)t.Progress / t.Count)
-			.DefaultIfEmpty()
-			.Average(),
-
-		TrackerViewModel trackerOld => trackerOld.Model.Tasks
-			.OfType<IQuestTask>()
 			.Select(t => (double)t.Progress / t.Count)
 			.DefaultIfEmpty()
 			.Average(),
@@ -36,14 +28,6 @@ public static class TrackerViewModelExtensions
 				{ } task => task.Display,
 			})
 			.Where(s => !string.IsNullOrEmpty(s)),
-
-		TrackerViewModel trackerOld => trackerOld.Tasks
-			.Select(t => t switch
-			{
-				null => QuestTrackerManagerResources.UnknownTask,
-				_ => t.Progress,
-			})
-			.Where(p => !string.IsNullOrEmpty(p)),
 
 		_ => [],
 	};

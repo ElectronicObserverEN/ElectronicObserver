@@ -24,6 +24,7 @@ using ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.NodeReach;
 
 namespace ElectronicObserver.Avalonia.QuestTrackerManager2;
 
+[JsonSourceGenerationOptions(DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(TrackerModelV2))]
 [JsonSerializable(typeof(FleetCondition), TypeInfoPropertyName = "QuestFleetCondition")]
 [JsonSerializable(typeof(UnknownFleetCondition))]

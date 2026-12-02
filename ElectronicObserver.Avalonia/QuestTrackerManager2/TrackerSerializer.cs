@@ -64,9 +64,11 @@ public static class TrackerSerializer
 		return null;
 	}
 
-	public static string SerializeTrackers(IEnumerable<TrackerModelV2> trackers)
+	public static string SerializeTrackers(IEnumerable<TrackerViewModelV2> trackers)
 	{
-		return JsonSerializer.Serialize(trackers, TrackerJsonContext.Default.IEnumerableTrackerModelV2);
+		List<TrackerModelV2> sorted = [.. trackers.SortTrackers().Select(t => t.Model)];
+
+		return JsonSerializer.Serialize(sorted, TrackerJsonContext.Default.IEnumerableTrackerModelV2);
 	}
 
 	public static void SaveTrackers(IEnumerable<TrackerViewModelV2> trackers, string trackerPath)
@@ -75,7 +77,7 @@ public static class TrackerSerializer
 		{
 			Directory.CreateDirectory("Record");
 
-			string json = SerializeTrackers(trackers.Select(t => t.Model));
+			string json = SerializeTrackers(trackers);
 			File.WriteAllText(trackerPath, json);
 		}
 		catch

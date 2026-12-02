@@ -135,7 +135,6 @@ public class SoftwareUpdater
 			{
 				await KCDatabase.Instance.Translation.Initialize();
 				KCDatabase.Instance.SystemQuestTrackerManager.Load();
-				KCDatabase.Instance.SystemQuestTrackerManagerV2.Load();
 				Logger.Add(2, SoftwareInformationResources.TranslationFilesUpdated);
 			}
 
@@ -172,7 +171,6 @@ public class SoftwareUpdater
 
 		if (CurrentDataVersion.QuestTrackers < LatestDataVersion.QuestTrackers)
 		{
-			downloadList.Add(("QuestTrackers.json", DataType.Data));
 			downloadList.Add(("QuestTrackersV2.json", DataType.Data));
 		}
 

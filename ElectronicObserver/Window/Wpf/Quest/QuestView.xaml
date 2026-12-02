@@ -154,11 +154,6 @@
 			<MenuItem Command="{Binding DataContext.MenuProgress_Reset_ClickCommand}" Header="{Binding DataContext.FormQuest.MenuProgress_Reset}" />
 			<Separator />
 			<MenuItem Command="{Binding DataContext.ManageTrackerCommand}" Header="{Binding DataContext.FormQuest.ModifyProgress}" />
-			<MenuItem
-				Command="{Binding DataContext.ManageTrackerOldCommand}"
-				Header="Modify (old)"
-				Visibility="{Binding DataContext.ModifyOldVisible, Converter={BoolToVisibilityConverter}}"
-				/>
 		</ContextMenu>
 	</UserControl.Resources>
 

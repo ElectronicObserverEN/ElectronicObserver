@@ -66,7 +66,7 @@ public sealed partial class QuestTrackerManager2ViewModel : ObservableObject, IQ
 	[RelayCommand]
 	private void CopyTrackersToClipboard()
 	{
-		string json = TrackerSerializer.SerializeTrackers(Trackers.Select(t => t.Model));
+		string json = TrackerSerializer.SerializeTrackers(Trackers);
 		ClipboardService.SetTextAndLogErrors(json);
 	}
 
