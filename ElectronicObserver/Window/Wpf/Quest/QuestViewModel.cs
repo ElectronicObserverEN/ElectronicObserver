@@ -231,36 +231,15 @@ public partial class QuestViewModel : AnchorableViewModel
 
 		ShowQuestCode = c.FormQuest.ShowQuestCode;
 
-		List<bool> columnFilters = (List<bool>?)c.FormQuest.ColumnFilter ?? [];
-
-		if (c.FormQuest.ColumnFilter == null || columnFilters.Count < Columns.Count)
-		{
-			c.FormQuest.ColumnFilter = columnFilters.Concat(Enumerable.Repeat(true, Columns.Count - columnFilters.Count)).ToList();
-		}
-
-		List<int> columnWidths = (List<int>?)c.FormQuest.ColumnWidth ?? [];
-
-		if (c.FormQuest.ColumnWidth == null || columnWidths.Count < Columns.Count)
-		{
-			c.FormQuest.ColumnWidth = columnWidths.Concat(Columns.Skip(Columns.Count - columnWidths.Count).Select(column => (int)column.Width.DisplayValue)).ToList();
-		}
-
-		List<int> columnSorts = (List<int>?)c.FormQuest.ColumnSort ?? [];
-
-		if (c.FormQuest.ColumnSort == null || columnSorts.Count < Columns.Count)
-		{
-			c.FormQuest.ColumnSort = columnSorts.Concat(Columns.Skip(Columns.Count - columnSorts.Count).Select(column => column.SortDirection.ToSerializableValue())).ToList();
-		}
-
-		List<bool> list = c.FormQuest.ColumnFilter;
-		List<int> widths = c.FormQuest.ColumnWidth;
-		List<ListSortDirection?> sorts = [.. c.FormQuest.ColumnSort.List!.Select(s => s.ToSortDirection())];
-
 		foreach ((ColumnViewModel column, int i) in Columns.Select((column, i) => (column, i)))
 		{
-			column.Visible = list[i];
-			column.Width = new DataGridLength(widths[i]);
-			column.SortDirection = sorts[i];
+			bool visible = c.FormQuest.ColumnFilter?.List?.Skip(i).FirstOrDefault(true) ?? true;
+			int width = c.FormQuest.ColumnWidth?.List?.ElementAtOrDefault(i) ?? (int)column.Width.DisplayValue;
+			ListSortDirection? sortDirection = c.FormQuest.ColumnSort?.List?.Skip(i).FirstOrDefault(-1).ToSortDirection();
+
+			column.Visible = visible;
+			column.Width = new DataGridLength(width);
+			column.SortDirection = sortDirection;
 		}
 
 		SortDescriptions = c.FormQuest.SortDescriptions;
