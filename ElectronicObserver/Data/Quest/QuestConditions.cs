@@ -10,13 +10,13 @@ public static class QuestConditions
 	/// <summary>
 	/// Returns <see langword="true"/> if the fleet matches the quest's condition, <see langword="false"/> if it does not, and <see langword="null"/> if the quest does not have a condition.
 	/// </summary>
-	public static bool? MatchesCondition(int questId, FleetData fleet)
+	public static bool? MatchesCondition(int questId, IFleetData fleet)
 	{
 		List<IShipData>? members = fleet.MembersWithoutEscaped?.OfType<IShipData>().ToList();
 
 		if (members is null) return false;
 
-		ShipTypes empty = (ShipTypes)(-1);
+		const ShipTypes empty = (ShipTypes)(-1);
 		List<ShipTypes> memberstype = [.. members.Select(s => s.MasterShip.ShipType)];
 
 		switch (questId)
@@ -46,9 +46,9 @@ public static class QuestConditions
 			// |257|月|「水雷戦隊」南西へ！|1-4ボスS勝利1|要軽巡旗艦、軽巡3隻まで、他駆逐艦　他艦種禁止
 			case 257:
 				return
-					memberstype[0] == ShipTypes.LightCruiser &&
+					memberstype.FirstOrDefault() == ShipTypes.LightCruiser &&
 					memberstype.Count(t => t == ShipTypes.LightCruiser) <= 3 &&
-					memberstype.All(t => t == ShipTypes.Destroyer || t == ShipTypes.LightCruiser || t == empty);
+					memberstype.All(t => t is ShipTypes.Destroyer or ShipTypes.LightCruiser or empty);
 
 			// |259|月|「水上打撃部隊」南方へ！|5-1ボスS勝利1|要(大和型or長門型or伊勢型or扶桑型)3/軽巡1　巡戦禁止、戦艦追加禁止
 			case 259:
@@ -93,7 +93,7 @@ public static class QuestConditions
 			// |266|月|「水上反撃部隊」突入せよ！|2-5ボスS勝利1|要駆逐旗艦、重巡1軽巡1駆逐4
 			case 266:
 				return
-					memberstype[0] == ShipTypes.Destroyer &&
+					memberstype.FirstOrDefault() == ShipTypes.Destroyer &&
 					memberstype.Count(t => t == ShipTypes.HeavyCruiser) == 1 &&
 					memberstype.Count(t => t == ShipTypes.LightCruiser) == 1 &&
 					memberstype.Count(t => t == ShipTypes.Destroyer) == 4;
@@ -158,7 +158,7 @@ public static class QuestConditions
 
 			case 912: // By4
 			{
-				bool akashi = members[0].MasterShip.ShipId switch
+				bool akashi = members.FirstOrDefault()?.MasterShip.ShipId switch
 				{
 					ShipId.Akashi => true,
 					ShipId.AkashiKai => true,
@@ -172,27 +172,27 @@ public static class QuestConditions
 			// B140
 			case 901:
 				return
-					members[0].ShipID == (int)ShipId.YuubariKaiNi ||
-					members[0].ShipID == (int)ShipId.YuubariKaiNiToku ||
-					members[0].ShipID == (int)ShipId.YuubariKaiNiD;
+					members.FirstOrDefault()?.MasterShip.ShipId is
+						ShipId.YuubariKaiNi or
+						ShipId.YuubariKaiNiToku or
+						ShipId.YuubariKaiNiD;
 
 			// B141
 			case 902:
 			{
-				bool melonFlag =
-					members[0].ShipID == (int)ShipId.YuubariKaiNi ||
-					members[0].ShipID == (int)ShipId.YuubariKaiNiToku ||
-					members[0].ShipID == (int)ShipId.YuubariKaiNiD;
+				bool melonFlag = members.FirstOrDefault()?.MasterShip.ShipId is
+						ShipId.YuubariKaiNi or
+						ShipId.YuubariKaiNiToku or
+						ShipId.YuubariKaiNiD;
 
-				bool mutsukis =
-					members.Where(s => s?.MasterShip?.BaseShip() != null)
-						.Count(s =>
-							s.MasterShip.BaseShip().ShipID == (int)ShipId.Mutsuki ||
-							s.MasterShip.BaseShip().ShipID == (int)ShipId.Kisaragi ||
-							s.MasterShip.BaseShip().ShipID == (int)ShipId.Kikuzuki ||
-							s.MasterShip.BaseShip().ShipID == (int)ShipId.Mochizuki ||
-							s.MasterShip.BaseShip().ShipID == (int)ShipId.Uzuki ||
-							s.MasterShip.BaseShip().ShipID == (int)ShipId.Yayoi) >= 3;
+				bool mutsukis = members
+					.Count(s => s.MasterShip.BaseShip().ShipId is
+						ShipId.Mutsuki or
+						ShipId.Kisaragi or
+						ShipId.Kikuzuki or
+						ShipId.Mochizuki or
+						ShipId.Uzuki or
+						ShipId.Yayoi) >= 3;
 
 				return melonFlag && mutsukis;
 			}
@@ -220,7 +220,7 @@ public static class QuestConditions
 
 			case 246: // WB02
 			{
-				return members[0]?.Level >= 100;
+				return members.FirstOrDefault()?.Level >= 100;
 			}
 
 			case 251: // B26
@@ -234,27 +234,27 @@ public static class QuestConditions
 
 			case 262: // B33
 			{
-				return CountSpecific(members, new[]
-				{
+				return CountSpecific(members,
+				[
 					(ShipId.Fusou, RemodelTier.Base),
 					(ShipId.Yamashiro, RemodelTier.Base),
 					(ShipId.Mogami, RemodelTier.Base),
 					(ShipId.Shigure, RemodelTier.Base),
 					(ShipId.Michishio, RemodelTier.Base),
-				}) == 5;
+				]) == 5;
 			}
 
 			case 276: // B44
 			{
-				return CountSpecific(members, new[]
-				{
+				return CountSpecific(members,
+				[
 					(ShipId.Hiei, RemodelTier.Base),
 					(ShipId.Kirishima, RemodelTier.Base),
 					(ShipId.Nagara, RemodelTier.Base),
 					(ShipId.Akatsuki, RemodelTier.Base),
 					(ShipId.Ikazuchi, RemodelTier.Base),
 					(ShipId.Inazuma, RemodelTier.Base),
-				}) == 6;
+				]) == 6;
 			}
 
 			case 290: // B128
@@ -264,13 +264,13 @@ public static class QuestConditions
 
 			case 298: // B124
 			{
-				return CountSpecific(members, new[]
-				{
+				return CountSpecific(members,
+				[
 					(ShipId.Akebono, RemodelTier.Base),
 					(ShipId.Ushio, RemodelTier.Base),
 					(ShipId.Sazanami, RemodelTier.Base),
 					(ShipId.Oboro, RemodelTier.Base),
-				}) >= 2;
+				]) >= 2;
 			}
 
 			case 831: // SB43
@@ -285,13 +285,13 @@ public static class QuestConditions
 			case 832: // SB44
 			{
 				bool naganami = HasFlagship(members, ShipId.Naganami);
-				bool escorts = CountSpecific(members, new[]
-				{
+				bool escorts = CountSpecific(members,
+				[
 					(ShipId.Takanami, RemodelTier.Base),
 					(ShipId.Okinami, RemodelTier.Base),
 					(ShipId.Kishinami, RemodelTier.Base),
 					(ShipId.Asashimo, RemodelTier.Base),
-				}) >= 3;
+				]) >= 3;
 
 				return naganami && escorts;
 			}
@@ -341,7 +341,7 @@ public static class QuestConditions
 
 			case 865: // B106
 			{
-				bool saratoga = members[0].MasterShip.ShipId == ShipId.SaratogaMkII;
+				bool saratoga = members.FirstOrDefault()?.MasterShip.ShipId == ShipId.SaratogaMkII;
 
 				return saratoga;
 			}
@@ -357,7 +357,7 @@ public static class QuestConditions
 
 			case 876: // B111
 			{
-				bool tatsuta = members[0].MasterShip.ShipId switch
+				bool tatsuta = members.FirstOrDefault()?.MasterShip.ShipId switch
 				{
 					ShipId.TatsutaKai => true,
 					ShipId.TatsutaKaiNi => true,
@@ -375,7 +375,7 @@ public static class QuestConditions
 
 			case 877: // B112
 			{
-				bool murasame = members[0].MasterShip.ShipId == ShipId.MurasameKaiNi;
+				bool murasame = members.FirstOrDefault()?.MasterShip.ShipId == ShipId.MurasameKaiNi;
 				bool escorts = members.Count(s => s?.MasterShip.ShipId switch
 				{
 					ShipId.YuraKaiNi => true,
@@ -440,7 +440,7 @@ public static class QuestConditions
 
 			case 895: // B127
 			{
-				bool clFlag = members[0].MasterShip.ShipType == ShipTypes.LightCruiser;
+				bool clFlag = members.FirstOrDefault()?.MasterShip.ShipType == ShipTypes.LightCruiser;
 
 				return clFlag;
 			}
@@ -465,17 +465,17 @@ public static class QuestConditions
 
 			case 913: // B143
 			{
-				bool shoukaku = members.Any(s => s?.MasterShip?.BaseShip().ShipID == (int)ShipId.Shoukaku);
-				bool zuikaku = members.Any(s => s?.MasterShip?.BaseShip().ShipID == (int)ShipId.Zuikaku);
-				bool oboro = members.Any(s => s?.MasterShip?.BaseShip().ShipID == (int)ShipId.Oboro);
-				bool akigumo = members.Any(s => s?.MasterShip?.BaseShip().ShipID == (int)ShipId.Akigumo);
+				bool shoukaku = members.Any(s => s?.MasterShip?.BaseShip().ShipId == ShipId.Shoukaku);
+				bool zuikaku = members.Any(s => s?.MasterShip?.BaseShip().ShipId == ShipId.Zuikaku);
+				bool oboro = members.Any(s => s?.MasterShip?.BaseShip().ShipId == ShipId.Oboro);
+				bool akigumo = members.Any(s => s?.MasterShip?.BaseShip().ShipId == ShipId.Akigumo);
 
 				return shoukaku && zuikaku && oboro && akigumo;
 			}
 
 			case 917: // B145
 			{
-				bool gotlandFlag = members[0]?.MasterShip?.ShipID == (int)ShipId.Gotlandandra;
+				bool gotlandFlag = members.FirstOrDefault()?.MasterShip?.ShipId == ShipId.Gotlandandra;
 				bool destroyer = members.Any(s => s?.MasterShip?.ShipType == ShipTypes.Destroyer);
 
 				return gotlandFlag && destroyer;
@@ -493,7 +493,7 @@ public static class QuestConditions
 
 			case 927: // B155
 			{
-				bool flag = members[0]?.MasterShip.BaseShip().ShipId == ShipId.Haguro;
+				bool flag = members.FirstOrDefault()?.MasterShip.BaseShip().ShipId == ShipId.Haguro;
 				bool count = members.Count <= 5;
 
 				return flag && count;
@@ -501,7 +501,7 @@ public static class QuestConditions
 
 			case 929: // B156
 			{
-				bool flag = members[0]?.MasterShip.BaseShip().ShipId switch
+				bool flag = members.FirstOrDefault()?.MasterShip.BaseShip().ShipId switch
 				{
 					ShipId.Taigei => true,
 					ShipId.Jingei => true,
@@ -522,8 +522,8 @@ public static class QuestConditions
 
 			case 932: // 2103 B5
 			{
-				bool flag = members[0]?.MasterShip.BaseShip().ShipId == ShipId.Amatsukaze;
-				bool second = members[1]?.MasterShip.BaseShip()
+				bool flag = members.FirstOrDefault()?.MasterShip.BaseShip().ShipId == ShipId.Amatsukaze;
+				bool second = members.Skip(1).FirstOrDefault()?.MasterShip.BaseShip()
 					.ShipId is ShipId.Yukikaze or ShipId.Tokitsukaze or ShipId.Hatsukaze;
 
 				return flag && second;
@@ -547,7 +547,7 @@ public static class QuestConditions
 
 			case 936: // B164
 			{
-				return members[0].MasterShip.ShipId is ShipId.NoshiroKaiNi &&
+				return members.FirstOrDefault()?.MasterShip.ShipId is ShipId.NoshiroKaiNi &&
 					memberstype.Count(t => t is ShipTypes.Destroyer) >= 3;
 			}
 
@@ -598,7 +598,7 @@ public static class QuestConditions
 
 			case 238: // 2102 LQ2
 			{
-				return memberstype[0] is
+				return memberstype.FirstOrDefault() is
 					ShipTypes.LightCruiser or
 					ShipTypes.HeavyCruiser or
 					ShipTypes.AviationCruiser;
