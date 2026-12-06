@@ -17,13 +17,13 @@ namespace ElectronicObserver.Database.Migrations
 
 			migrationBuilder.Sql("""
 				DELETE FROM ApiFiles
-				WHERE Name in ("api_start2/getData",
-						"api_get_member/questlist",
-						"api_get_member/slot_item",
-						"api_get_member/unsetslot",
-						"api_get_member/ship3",
-						"api_get_member/furniture",
-						"api_get_member/require_info")
+				WHERE Name in ('api_start2/getData',
+						'api_get_member/questlist',
+						'api_get_member/slot_item',
+						'api_get_member/unsetslot',
+						'api_get_member/ship3',
+						'api_get_member/furniture',
+						'api_get_member/require_info')
 				""");
 		}
 
