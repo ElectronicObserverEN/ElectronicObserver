@@ -25,7 +25,7 @@ public class QuestTrackerManager2Tests(DatabaseFixture db)
 		MasterShips = [with(db.MasterShips.Values)],
 	});
 
-	[Fact(DisplayName = "3 DE at positions 0, 1, 2")]
+	[Fact(DisplayName = "3 DE at positions 1, 2, 3")]
 	public void QuestTrackerManager2Test1()
 	{
 		FleetConditionSet set = new()
@@ -37,7 +37,7 @@ public class QuestTrackerManager2Tests(DatabaseFixture db)
 				[
 					new ShipPositionCondition
 					{
-						Positions = [0, 1, 2], Condition = new ShipTypeCondition { ShipType = ShipTypes.Escort },
+						Positions = [1, 2, 3], Condition = new ShipTypeCondition { ShipType = ShipTypes.Escort },
 					},
 				],
 			},
