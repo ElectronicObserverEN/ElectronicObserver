@@ -447,36 +447,44 @@ public partial class QuestViewModel : AnchorableViewModel
 					.Replace("\r", " ");
 			}
 
-			// avoid showing checkmark if there's no condition
-			// this is mainly to avoid confusion with scrap quests where we can't verify the condition
-			// like when it requires a specific equipment equipped on a specific ship
-			if (tracker is { HasCondition: true })
+			if (tracker is not null)
 			{
-				List<(FleetData Fleet, bool Matches, bool HasUnknownCondition)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
-					.OrderBy(f => f.FleetID)
-					.Select(f => (Fleet: f, Matches: tracker.ConditionMet(f), tracker.HasUnknownCondition))
-					.ToList();
-
-				row.MatchesCondition = fleetResults switch
+				// avoid showing checkmark if there's no condition
+				// this is mainly to avoid confusion with scrap quests where we can't verify the condition
+				// like when it requires a specific equipment equipped on a specific ship
+				if (tracker.HasCondition)
 				{
-					[] => null,
-					[{ Matches: true, HasUnknownCondition: false }, ..] => true,
-					_ when fleetResults.Any(r => r.HasUnknownCondition) => null,
-					_ when fleetResults.All(r => !r.Matches) => false,
-					_ => null,
-				};
+					List<(FleetData Fleet, bool Matches, bool HasUnknownCondition)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
+						.OrderBy(f => f.FleetID)
+						.Select(f => (Fleet: f, Matches: tracker.ConditionMet(f), tracker.HasUnknownCondition))
+						.ToList();
 
-				row.MatchesConditionToolTip = fleetResults.Any(r => r.HasUnknownCondition) switch
+					row.MatchesCondition = fleetResults switch
+					{
+						[] => null,
+						[{ Matches: true, HasUnknownCondition: false }, ..] => true,
+						_ when fleetResults.Any(r => r.HasUnknownCondition) => null,
+						_ when fleetResults.All(r => !r.Matches) => false,
+						_ => null,
+					};
+
+					row.MatchesConditionToolTip = fleetResults.Any(r => r.HasUnknownCondition) switch
+					{
+						true => QuestTrackerManagerResources.UnknownCondition,
+						_ => string.Join("\r\n", fleetResults.Select(r => string.Format(
+							r.Matches switch
+							{
+								true => QuestResources.FleetMatchesCondition,
+								_ => QuestResources.FleetDoesNotMatchCondition
+							},
+							$"#{r.Fleet.FleetID} {r.Fleet.Name}"))),
+					};
+				}
+				else
 				{
-					true => QuestTrackerManagerResources.UnknownCondition,
-					_ => string.Join("\r\n", fleetResults.Select(r => string.Format(
-						r.Matches switch
-						{
-							true => QuestResources.FleetMatchesCondition,
-							_ => QuestResources.FleetDoesNotMatchCondition
-						},
-						$"#{r.Fleet.FleetID} {r.Fleet.Name}"))),
-				};
+					row.MatchesCondition = null;
+					row.MatchesConditionToolTip = QuestResources.FleetConditionNotConfigured;
+				}
 			}
 			else if (progress is ProgressAGo or ProgressBattle or ProgressSlaughter or ProgressSpecialBattle or ProgressMultiBattle)
 			{
