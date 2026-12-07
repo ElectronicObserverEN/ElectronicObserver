@@ -62,7 +62,11 @@ public class KanlogDropSubmissionService(
 				Mid = world * 10 + map,
 				Cno = cell,
 				Efm = (DropDataEfm)battle.FirstBattle.Searching.FormationEnemy,
-				Mlv = (DropDataMlv)eventDifficulty,
+				Mlv = eventDifficulty switch
+				{
+					< 0 => DropDataMlv._0,
+					int d => (DropDataMlv)d,
+				},
 				Sid = shipId,
 				Ocnt = shipId switch
 				{
