@@ -58,6 +58,8 @@ public sealed class SystemQuestTrackerManager2 : IQuestTrackerManager
 		{
 			LastQuestListUpdate = lastUpdate;
 		}
+
+		QuestProvider.NotifyQuestUpdated();
 	}
 
 	public (TrackerModelV2 Model, IEnumerable<int> Progress)? TryCopyTracker(int questId)
