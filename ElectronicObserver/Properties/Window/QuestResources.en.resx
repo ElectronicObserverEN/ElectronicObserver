@@ -220,4 +220,10 @@ Are you sure?</value>
   <data name="Row" xml:space="preserve">
     <value>Row</value>
   </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>Show filter</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search...</value>
+  </data>
 </root>

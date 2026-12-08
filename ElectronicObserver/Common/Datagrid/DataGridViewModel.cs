@@ -13,30 +13,36 @@ namespace ElectronicObserver.Common.Datagrid;
 
 public partial class DataGridViewModel<T> : ObservableObject
 {
-	public List<ColumnProperties> ColumnProperties { get; set; } = new();
-	public List<SortDescription> SortDescriptions { get; set; } = new();
+	public List<ColumnProperties> ColumnProperties { get; set; } = [];
+	public List<SortDescription> SortDescriptions { get; set; } = [];
 
-	public DataGridTranslationViewModel DataGrid { get; set; } = new();
+	public DataGridTranslationViewModel DataGrid { get; } = new();
 
 	public ICollectionView Items { get; private set; }
 	public ObservableCollection<T> ItemsSource { get; set; }
+	public DataGridFilterViewModel<T>? FilterViewModel { get; }
 
-	public DataGridViewModel(ObservableCollection<T> items) : this()
+	public DataGridViewModel(
+		ObservableCollection<T> items,
+		DataGridFilterViewModel<T>? filterViewModel = null) : this(filterViewModel)
 	{
 		ItemsSource = items;
 	}
 
-	public DataGridViewModel()
+	public DataGridViewModel(DataGridFilterViewModel<T>? filterViewModel = null)
 	{
-		ItemsSource = new();
+		ItemsSource = [];
 		Items = CollectionViewSource.GetDefaultView(ItemsSource);
 
 		PropertyChanged += DataGridViewModel_PropertyChanged;
+
+		FilterViewModel = filterViewModel;
+		FilterViewModel?.PropertyChanged += Filter_PropertyChanged;
 	}
 
 	private void DataGridViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
 	{
-		if (e.PropertyName is nameof(Items) or nameof(SortDescriptions) or nameof(FilterValue))
+		if (e.PropertyName is nameof(Items) or nameof(SortDescriptions) or nameof(FilterValue) or nameof(FilterViewModel))
 		{
 			Items.Filter = CollectionFilter;
 
@@ -47,10 +53,16 @@ public partial class DataGridViewModel<T> : ObservableObject
 				Items.SortDescriptions.Add(sortDescription);
 			}
 		}
+
 		if (e.PropertyName is nameof(ItemsSource))
 		{
 			Items = CollectionViewSource.GetDefaultView(ItemsSource);
 		}
+	}
+
+	private void Filter_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		Items.Refresh();
 	}
 
 	#region Filtering
@@ -58,19 +70,30 @@ public partial class DataGridViewModel<T> : ObservableObject
 
 	private bool CollectionFilter(object item)
 	{
-		if (FilterValue is null) return true;
+		if (item is not T typedItem) return false;
+		
+		if (FilterValue is not null)
+		{
+			return FilterValue(typedItem);
+		}
 
-		return (item is T typedItem && FilterValue(typedItem));
+		if (FilterViewModel is not null)
+		{
+			return FilterViewModel.MatchesFilter(typedItem);
+		}
+
+		return true;
+
 	}
 	#endregion
 
 	#region Data manipulation
 	public void AddRange(IEnumerable<T> items)
 	{
-		List<T> newCollection = ItemsSource.ToList();
+		List<T> newCollection = [.. ItemsSource];
 		newCollection.AddRange(items);
 
-		ItemsSource = new(newCollection);
+		ItemsSource = [with(newCollection)];
 	}
 	#endregion
 
@@ -116,13 +139,13 @@ public partial class DataGridViewModel<T> : ObservableObject
 			column.Visibility = System.Windows.Visibility.Collapsed;
 
 			// Trigger PropertyChanged "manually"
-			ColumnProperties = new(ColumnProperties);
+			ColumnProperties = [with(ColumnProperties)];
 		}
 	}
 
 	[RelayCommand]
 	private void ClearSorting()
 	{
-		SortDescriptions = new();
+		SortDescriptions = [];
 	}
 }

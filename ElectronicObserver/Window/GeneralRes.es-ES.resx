@@ -439,19 +439,19 @@ Alcance: {20} / Velocidad: {21}
     <value>Derribado</value>
   </data>
   <data name="ShowDaily" xml:space="preserve">
-    <value>Diariamente (&amp;D)</value>
+    <value>_Diariamente</value>
   </data>
   <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>Mostrar solo en curso (&amp;R)</value>
+    <value>Mostrar solo en curso (_R)</value>
   </data>
   <data name="ShowMonthly" xml:space="preserve">
-    <value>Mostrar misiones mensuales (&amp;M)</value>
+    <value>Mostrar misiones _mensuales</value>
   </data>
   <data name="ShowOneTime" xml:space="preserve">
-    <value>Mostrar misiones únicas (&amp;O)</value>
+    <value>Mostrar misiones únicas (_S)</value>
   </data>
   <data name="ShowWeekly" xml:space="preserve">
-    <value>Semanal (\&amp;W)</value>
+    <value>Semanal (_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>Ubicación de salida</value>
@@ -690,7 +690,7 @@ Bauxita: {10:+0;-0} ( regen {11:+0;-0} - resurtido {12} ( {13} aviones ) )</valu
     <value>Cancelar</value>
   </data>
   <data name="ShowOther" xml:space="preserve">
-    <value>Más Opciones</value>
+    <value>Más _Opciones</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(No disponible)</value>

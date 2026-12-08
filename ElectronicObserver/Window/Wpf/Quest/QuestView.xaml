@@ -2,10 +2,11 @@
 	x:Class="ElectronicObserver.Window.Wpf.Quest.QuestView"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:local="clr-namespace:ElectronicObserver.Window.Wpf.Quest"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-	xmlns:system="clr-namespace:System;assembly=System.Runtime"
+	xmlns:persistentColumns="clr-namespace:ElectronicObserver.Behaviors.PersistentColumns"
 	xmlns:ui="http://schemas.modernwpf.com/2019"
 	x:Name="QuestControl"
 	d:DataContext="{d:DesignInstance local:QuestViewModel}"
@@ -53,38 +54,12 @@
 					IsChecked="{Binding DataContext.MenuMain_ShowOther}"
 					/>
 			</MenuItem>
-			<MenuItem Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter}">
-				<MenuItem
-					Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter_State}"
-					IsCheckable="True"
-					IsChecked="{Binding DataContext.StateColumn.Visible}"
-					/>
-				<MenuItem
-					Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter_Type}"
-					IsCheckable="True"
-					IsChecked="{Binding DataContext.TypeColumn.Visible}"
-					/>
-				<MenuItem
-					Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter_Category}"
-					IsCheckable="True"
-					IsChecked="{Binding DataContext.CategoryColumn.Visible}"
-					/>
-				<MenuItem
-					Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter_Name}"
-					IsCheckable="True"
-					IsChecked="{Binding DataContext.NameColumn.Visible}"
-					/>
-				<MenuItem
-					Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter_Progress}"
-					IsCheckable="True"
-					IsChecked="{Binding DataContext.ProgressColumn.Visible}"
-					/>
-				<MenuItem
-					Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter_FleetCheck}"
-					IsCheckable="True"
-					IsChecked="{Binding DataContext.FleetCheckColumn.Visible}"
-					/>
-			</MenuItem>
+			<MenuItem Command="{Binding DataContext.DataGridViewModel.OpenColumnSelectorCommand}" Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter}" />
+			<MenuItem
+				Header="{Binding DataContext.FormQuest.ShowFilter}"
+				IsCheckable="True"
+				IsChecked="{Binding DataContext.ShowFilter}"
+				/>
 			<Separator />
 			<MenuItem
 				Header="{Binding DataContext.FormQuest.ShowQuestCode}"
@@ -161,22 +136,67 @@
 		Background="Transparent"
 		ContextMenu="{StaticResource MainContextMenu}"
 		DataContext="{Binding ViewModel, ElementName=QuestControl}"
+		RowDefinitions="Auto *"
 		>
+		<Grid
+			Grid.Row="0"
+			RowDefinitions="Auto Auto"
+			Visibility="{Binding ShowFilter, Converter={StaticResource BooleanToVisibilityConverter}}"
+			>
+			<TextBox Grid.Row="0" Text="{Binding QuestFilter.Search, UpdateSourceTrigger=PropertyChanged}" />
+
+			<TextBlock
+				Grid.Row="0"
+				Margin="4 0"
+				VerticalAlignment="Center"
+				Foreground="Gray"
+				IsHitTestVisible="False"
+				Text="{Binding FormQuest.Search}"
+				>
+				<TextBlock.Style>
+					<Style TargetType="TextBlock">
+						<Setter Property="Visibility" Value="Collapsed" />
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding QuestFilter.Search}" Value="">
+								<Setter Property="Visibility" Value="Visible" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding QuestFilter.Search}" Value="{x:Null}">
+								<Setter Property="Visibility" Value="Visible" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</TextBlock.Style>
+			</TextBlock>
+
+			<WrapPanel Grid.Row="1">
+				<CheckBox Content="{Binding FormQuest.ShowInProgressOnly}" IsChecked="{Binding MenuMain_ShowRunningOnly}" />
+				<CheckBox Content="{Binding FormQuest.ShowOneTime}" IsChecked="{Binding MenuMain_ShowOnce}" />
+				<CheckBox Content="{Binding FormQuest.ShowDaily}" IsChecked="{Binding MenuMain_ShowDaily}" />
+				<CheckBox Content="{Binding FormQuest.ShowWeekly}" IsChecked="{Binding MenuMain_ShowWeekly}" />
+				<CheckBox Content="{Binding FormQuest.ShowMonthly}" IsChecked="{Binding MenuMain_ShowMonthly}" />
+				<CheckBox Content="{Binding FormQuest.ShowOther}" IsChecked="{Binding MenuMain_ShowOther}" />
+			</WrapPanel>
+		</Grid>
+
 		<DataGrid
-			x:Name="DataGrid"
+			Grid.Row="1"
+			d:DataContext="{d:DesignInstance local:QuestItemViewModel}"
 			AutoGenerateColumns="False"
 			CanUserAddRows="False"
 			CanUserDeleteRows="False"
-			CanUserReorderColumns="False"
 			CanUserResizeRows="False"
 			ColumnWidth="*"
 			HeadersVisibility="Column"
 			HorizontalScrollBarVisibility="Disabled"
 			IsReadOnly="True"
-			ItemsSource="{Binding View, IsAsync=True}"
+			ItemsSource="{Binding DataGridViewModel.Items, IsAsync=True}"
 			SelectedItem="{Binding SelectedQuest}"
 			SelectionMode="Single"
 			>
+			<b:Interaction.Behaviors>
+				<persistentColumns:PersistentColumnsBehavior ColumnProperties="{Binding DataGridViewModel.ColumnProperties}" SortDescriptions="{Binding DataGridViewModel.SortDescriptions}" />
+			</b:Interaction.Behaviors>
+
 			<DataGrid.ColumnHeaderStyle>
 				<Style BasedOn="{StaticResource DefaultDataGridColumnHeaderStyle}" TargetType="{x:Type DataGridColumnHeader}">
 					<Setter Property="Foreground" Value="{Binding DataContext.FontBrush, Source={StaticResource Proxy}}" />
@@ -216,11 +236,9 @@
 
 			<DataGrid.Columns>
 				<DataGridCheckBoxColumn
-					Width="{Binding DataContext.StateColumn.Width, Mode='TwoWay', Source={StaticResource Proxy}}"
+					Width="Auto"
 					Binding="{Binding QuestView_State}"
-					SortDirection="{Binding DataContext.StateColumn.SortDirection, Mode='TwoWay', Source={StaticResource Proxy}}"
 					SortMemberPath="StateSort"
-					Visibility="{Binding DataContext.StateColumn.Visible, Converter={StaticResource BooleanToVisibilityConverter}, Source={StaticResource Proxy}}"
 					>
 					<DataGridCheckBoxColumn.CellStyle>
 						<Style BasedOn="{StaticResource DefaultDataGridCellStyle}" TargetType="DataGridCell">
@@ -231,15 +249,13 @@
 				</DataGridCheckBoxColumn>
 
 				<DataGridTextColumn
-					Width="{Binding DataContext.TypeColumn.Width, Mode='TwoWay', Source={StaticResource Proxy}}"
+					Width="Auto"
 					Binding="{Binding QuestView_TypeDisplay}"
 					FontFamily="{Binding DataContext.Font, Source={StaticResource Proxy}}"
 					FontSize="{Binding DataContext.FontSize, Source={StaticResource Proxy}}"
 					Foreground="{Binding DataContext.FontBrush, Source={StaticResource Proxy}}"
 					Header="{Binding DataContext.FormQuest.QuestView_Type, Source={StaticResource Proxy}}"
-					SortDirection="{Binding DataContext.TypeColumn.SortDirection, Mode='TwoWay', Source={StaticResource Proxy}}"
 					SortMemberPath="QuestView_Type"
-					Visibility="{Binding DataContext.TypeColumn.Visible, Converter={StaticResource BooleanToVisibilityConverter}, Source={StaticResource Proxy}}"
 					>
 					<DataGridTextColumn.CellStyle>
 						<Style BasedOn="{StaticResource DefaultDataGridCellStyle}" TargetType="DataGridCell">
@@ -251,15 +267,13 @@
 				</DataGridTextColumn>
 
 				<DataGridTextColumn
-					Width="{Binding DataContext.CategoryColumn.Width, Mode='TwoWay', Source={StaticResource Proxy}}"
+					Width="Auto"
 					Binding="{Binding QuestView_CategoryDisplay}"
 					FontFamily="{Binding DataContext.Font, Source={StaticResource Proxy}}"
 					FontSize="{Binding DataContext.FontSize, Source={StaticResource Proxy}}"
 					Foreground="{Binding QuestView_CategoryForeground}"
 					Header="{Binding DataContext.FormQuest.QuestView_Category, Source={StaticResource Proxy}}"
-					SortDirection="{Binding DataContext.CategoryColumn.SortDirection, Mode='TwoWay', Source={StaticResource Proxy}}"
 					SortMemberPath="QuestView_Category"
-					Visibility="{Binding DataContext.CategoryColumn.Visible, Converter={StaticResource BooleanToVisibilityConverter}, Source={StaticResource Proxy}}"
 					>
 					<DataGridTextColumn.CellStyle>
 						<Style
@@ -283,15 +297,13 @@
 				</DataGridTextColumn>
 
 				<DataGridTextColumn
-					Width="{Binding DataContext.NameColumn.Width, Mode='TwoWay', Source={StaticResource Proxy}}"
+					Width="Auto"
 					Binding="{Binding QuestView_Name}"
 					FontFamily="{Binding DataContext.Font, Source={StaticResource Proxy}}"
 					FontSize="{Binding DataContext.FontSize, Source={StaticResource Proxy}}"
 					Foreground="{Binding DataContext.FontBrush, Source={StaticResource Proxy}}"
 					Header="{Binding DataContext.FormQuest.QuestView_Name, Source={StaticResource Proxy}}"
-					SortDirection="{Binding DataContext.NameColumn.SortDirection, Mode='TwoWay', Source={StaticResource Proxy}}"
 					SortMemberPath="QuestId"
-					Visibility="{Binding DataContext.NameColumn.Visible, Converter={StaticResource BooleanToVisibilityConverter}, Source={StaticResource Proxy}}"
 					>
 					<DataGridTextColumn.CellStyle>
 						<Style BasedOn="{StaticResource DefaultDataGridCellStyle}" TargetType="DataGridCell">
@@ -315,11 +327,9 @@
 				</DataGridTextColumn>
 
 				<DataGridTemplateColumn
-					Width="{Binding DataContext.ProgressColumn.Width, Mode='TwoWay', Source={StaticResource Proxy}}"
+					Width="Auto"
 					Header="{Binding DataContext.FormQuest.QuestView_Progress, Source={StaticResource Proxy}}"
-					SortDirection="{Binding DataContext.ProgressColumn.SortDirection, Mode='TwoWay', Source={StaticResource Proxy}}"
 					SortMemberPath="QuestView_Progress"
-					Visibility="{Binding DataContext.ProgressColumn.Visible, Converter={StaticResource BooleanToVisibilityConverter}, Source={StaticResource Proxy}}"
 					>
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate DataType="{x:Type local:QuestItemViewModel}">
@@ -349,12 +359,10 @@
 				</DataGridTemplateColumn>
 
 				<DataGridCheckBoxColumn
-					Width="{Binding DataContext.FleetCheckColumn.Width, Mode=TwoWay, Source={StaticResource Proxy}}"
+					Width="Auto"
 					Binding="{Binding MatchesCondition}"
 					Header="{Binding DataContext.FormQuest.QuestView_FleetCheck, Source={StaticResource Proxy}}"
-					SortDirection="{Binding DataContext.FleetCheckColumn.SortDirection, Mode=TwoWay, Source={StaticResource Proxy}}"
 					SortMemberPath="MatchesConditionSort"
-					Visibility="{Binding DataContext.FleetCheckColumn.Visible, Converter={StaticResource BooleanToVisibilityConverter}, Source={StaticResource Proxy}}"
 					>
 					<DataGridCheckBoxColumn.CellStyle>
 						<Style BasedOn="{StaticResource DefaultDataGridCellStyle}" TargetType="DataGridCell">

@@ -446,19 +446,19 @@ Are you sure?</value>
     <value>Shot Down</value>
   </data>
   <data name="ShowDaily" xml:space="preserve">
-    <value>Daily (&amp;D)</value>
+    <value>_Daily</value>
   </data>
   <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>Active quests (&amp;R)</value>
+    <value>Active quests (_R)</value>
   </data>
   <data name="ShowMonthly" xml:space="preserve">
-    <value>Monthly (&amp;M)</value>
+    <value>_Monthly</value>
   </data>
   <data name="ShowOneTime" xml:space="preserve">
-    <value>One-time (&amp;O)</value>
+    <value>One-time (_S)</value>
   </data>
   <data name="ShowWeekly" xml:space="preserve">
-    <value>Weekly (&amp;W)</value>
+    <value>Weekly (_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>Sortie Location</value>
@@ -699,7 +699,7 @@ Bauxite: {10:+0;-0} ( regen {11:+0;-0} - resupply {12} ( {13} planes ) )</value>
     <value>Cancel</value>
   </data>
   <data name="ShowOther" xml:space="preserve">
-    <value>Others</value>
+    <value>_Others</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(Not opened)</value>

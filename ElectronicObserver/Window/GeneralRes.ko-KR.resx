@@ -441,19 +441,19 @@
     <value>격추</value>
   </data>
   <data name="ShowDaily" xml:space="preserve">
-    <value>일일 임무 표시(&amp;D)</value>
+    <value>일일 임무 표시(_D)</value>
   </data>
   <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>수행 중만 표시(&amp;R)</value>
+    <value>수행 중만 표시(_R)</value>
   </data>
   <data name="ShowMonthly" xml:space="preserve">
-    <value>월간 임무 표시(&amp;M)</value>
+    <value>월간 임무 표시(_M)</value>
   </data>
   <data name="ShowOneTime" xml:space="preserve">
-    <value>일회성 임무 표시(&amp;O)</value>
+    <value>일회성 임무 표시(_S)</value>
   </data>
   <data name="ShowWeekly" xml:space="preserve">
-    <value>주간간 임무 표시(&amp;W)</value>
+    <value>주간간 임무 표시(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>출격지</value>
@@ -692,7 +692,7 @@
     <value>취소</value>
   </data>
   <data name="ShowOther" xml:space="preserve">
-    <value>그 외 임무를 표시(&amp;R)</value>
+    <value>그 외 임무를 표시(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(미개방)</value>

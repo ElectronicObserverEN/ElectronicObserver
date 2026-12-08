@@ -447,19 +447,19 @@
     <value>撃墜</value>
   </data>
   <data name="ShowDaily" xml:space="preserve">
-    <value>デイリー任務を表示(&amp;D)</value>
+    <value>デイリー任務を表示(_D)</value>
   </data>
   <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>遂行中のみ表示(&amp;R)</value>
+    <value>遂行中のみ表示(_R)</value>
   </data>
   <data name="ShowMonthly" xml:space="preserve">
-    <value>マンスリー任務を表示(&amp;M)</value>
+    <value>マンスリー任務を表示(_M)</value>
   </data>
   <data name="ShowOneTime" xml:space="preserve">
-    <value>一回限りの任務を表示(&amp;O)</value>
+    <value>一回限りの任務を表示(_S)</value>
   </data>
   <data name="ShowWeekly" xml:space="preserve">
-    <value>ウィークリー任務を表示(&amp;W)</value>
+    <value>ウィークリー任務を表示(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>出撃先</value>
@@ -700,7 +700,7 @@
     <value>キャンセル</value>
   </data>
   <data name="ShowOther" xml:space="preserve">
-    <value>その他の任務を表示(&amp;R)</value>
+    <value>その他の任務を表示(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(未開放)</value>
