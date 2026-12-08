@@ -128,6 +128,18 @@ public class SoftwareUpdater
 
 			await Task.WhenAll(taskList);
 
+			{
+				// hack: temp fix for updating from pre-5.4.4
+				string filename = GetFullPath("QuestTrackersV2.json", DataType.Data);
+				string path = Path.Combine(DataConstants.WorkingFolder, filename);
+
+				if (!File.Exists(path))
+				{
+					await DownloadData("QuestTrackersV2.json", DataType.Data);
+					needReload = true;
+				}
+			}
+
 			if (needReload)
 			{
 				await KCDatabase.Instance.Translation.Initialize();
@@ -327,8 +339,8 @@ public class SoftwareUpdater
 
 		return (new(), new());
 	}
-	
-	
+
+
 	private static string GetFullPath(string fileName, DataType type) => type switch
 	{
 		DataType.Translation => Path.Combine("Translations", CurrentTranslationLanguage, fileName),
