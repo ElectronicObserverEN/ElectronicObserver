@@ -13,12 +13,12 @@ public class FormQuestTranslationViewModel : TranslationBaseViewModel
 	public string QuestView_EndsOn => GeneralRes.QuestEndsOn;
 
 	public string MenuMain_QuestFilter => QuestResources.MenuMain_QuestFilter.Replace("_", "__").Replace("&", "_");
-	public string ShowInProgressOnly => GeneralRes.ShowInProgressOnly.Replace("_", "__").Replace("&", "_");
-	public string ShowOneTime => GeneralRes.ShowOneTime.Replace("_", "__").Replace("&", "_");
-	public string ShowDaily => GeneralRes.ShowDaily.Replace("_", "__").Replace("&", "_");
-	public string ShowWeekly => GeneralRes.ShowWeekly.Replace("_", "__").Replace("&", "_");
-	public string ShowMonthly => GeneralRes.ShowMonthly.Replace("_", "__").Replace("&", "_");
-	public string ShowOther => GeneralRes.ShowOther.Replace("_", "__").Replace("&", "_");
+	public string ShowInProgressOnly => GeneralRes.ShowInProgressOnly;
+	public string ShowOneTime => GeneralRes.ShowOneTime;
+	public string ShowDaily => GeneralRes.ShowDaily;
+	public string ShowWeekly => GeneralRes.ShowWeekly;
+	public string ShowMonthly => GeneralRes.ShowMonthly;
+	public string ShowOther => GeneralRes.ShowOther;
 
 	public string MenuMain_ColumnFilter => GeneralRes.FilterBy.Replace("_", "__").Replace("&", "_");
 	public string MenuMain_ColumnFilter_State => GeneralRes.InProgressFilter.Replace("_", "__").Replace("&", "_");
@@ -27,6 +27,9 @@ public class FormQuestTranslationViewModel : TranslationBaseViewModel
 	public string MenuMain_ColumnFilter_Name => GeneralRes.NameFilter.Replace("_", "__").Replace("&", "_");
 	public string MenuMain_ColumnFilter_Progress => GeneralRes.ProgressFilter.Replace("_", "__").Replace("&", "_");
 	public string MenuMain_ColumnFilter_FleetCheck => GeneralRes.FleetCheckFilter;
+
+	public string ShowFilter => QuestResources.ShowFilter;
+	public string Search => QuestResources.Search;
 
 	public string LookUpQuestOnDuckDuckGo => QuestResources.LookUpQuestOnDuckDuckGo.Replace("_", "__").Replace("&", "_");
 	public string LookUpQuestOnStartpage => QuestResources.LookUpQuestOnStartpage;

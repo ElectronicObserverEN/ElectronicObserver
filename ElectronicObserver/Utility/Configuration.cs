@@ -1155,6 +1155,7 @@ public sealed class Configuration
 		/// </summary>
 		public class ConfigFormQuest : ConfigPartBase
 		{
+			public bool ShowFilter { get; set; }
 
 			/// <summary>
 			/// 遂行中の任務のみ表示するか
@@ -1199,7 +1200,8 @@ public sealed class Configuration
 
 			public SerializableList<int>? ColumnSort { get; set; }
 
-			public List<SortDescription> SortDescriptions { get; set; } = new();
+			public List<SortDescription> SortDescriptions { get; set; } = [];
+			public List<int> DisplayIndexes { get; set; } = [];
 
 			/// <summary>
 			/// どの行をソートしていたか
@@ -1222,6 +1224,7 @@ public sealed class Configuration
 
 			public ConfigFormQuest()
 			{
+				ShowFilter = true;
 				ShowRunningOnly = false;
 				ShowOnce = true;
 				ShowDaily = true;

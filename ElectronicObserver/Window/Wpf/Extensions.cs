@@ -21,6 +21,8 @@ public static class Extensions
 		true => Visibility.Visible,
 		_ => Visibility.Collapsed,
 	};
+	
+	public static bool ToBoolean(this Visibility visibility) => visibility is Visibility.Visible;
 
 	public static SolidColorBrush ToBrush(this System.Drawing.Color color) =>
 		new(color.ToWpfColor());

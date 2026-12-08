@@ -202,4 +202,10 @@
   <data name="Row" xml:space="preserve">
     <value>列</value>
   </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>フィルターを表示</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>検索…</value>
+  </data>
 </root>

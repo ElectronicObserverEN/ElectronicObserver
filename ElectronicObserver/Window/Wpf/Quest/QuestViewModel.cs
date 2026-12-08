@@ -5,14 +5,14 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Forms;
 using System.Windows.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
 using DynaJson;
 using ElectronicObserver.Avalonia.QuestTrackerManager2;
+using ElectronicObserver.Common.Datagrid;
 using ElectronicObserver.Core.Services;
 using ElectronicObserver.Core.Types.Quests;
 using ElectronicObserver.Data;
@@ -35,9 +35,9 @@ public partial class QuestViewModel : AnchorableViewModel
 	public FormQuestTranslationViewModel FormQuest { get; }
 	private IClipboardService ClipboardService { get; }
 
-	private ObservableCollection<QuestItemViewModel> Quests { get; set; } = new();
-	public ICollectionView View { get; set; }
-	public List<SortDescription> SortDescriptions { get; set; }
+	public QuestFilterViewModel QuestFilter { get; } = new();
+	private ObservableCollection<QuestItemViewModel> Quests { get; } = [];
+	public DataGridViewModel<QuestItemViewModel> DataGridViewModel { get; }
 
 	public QuestItemViewModel? SelectedQuest { get; set; }
 
@@ -74,45 +74,27 @@ public partial class QuestViewModel : AnchorableViewModel
 
 	private bool IsLoaded { get; set; }
 
-	public bool MenuMain_ShowRunningOnly { get; set; }
-	public bool MenuMain_ShowOnce { get; set; }
-	public bool MenuMain_ShowDaily { get; set; }
-	public bool MenuMain_ShowWeekly { get; set; }
-	public bool MenuMain_ShowMonthly { get; set; }
-	public bool MenuMain_ShowOther { get; set; }
+	[ObservableProperty] public partial bool MenuMain_ShowRunningOnly { get; set; }
+	[ObservableProperty] public partial bool MenuMain_ShowOnce { get; set; }
+	[ObservableProperty] public partial bool MenuMain_ShowDaily { get; set; }
+	[ObservableProperty] public partial bool MenuMain_ShowWeekly { get; set; }
+	[ObservableProperty] public partial bool MenuMain_ShowMonthly { get; set; }
+	[ObservableProperty] public partial bool MenuMain_ShowOther { get; set; }
 
-	public bool ShowQuestCode { get; set; }
-
-	public ColumnViewModel StateColumn { get; } = new();
-	public ColumnViewModel TypeColumn { get; } = new();
-	public ColumnViewModel CategoryColumn { get; } = new();
-	public ColumnViewModel NameColumn { get; } = new();
-	public ColumnViewModel ProgressColumn { get; } = new();
-	public ColumnViewModel FleetCheckColumn { get; } = new();
-
-	private List<ColumnViewModel> Columns { get; }
+	[ObservableProperty] public partial bool ShowFilter { get; set; }
+	[ObservableProperty] public partial bool ShowQuestCode { get; set; }
 
 	public QuestViewModel() : base("Quest", "Quest", IconContent.FormQuest)
 	{
 		FormQuest = Ioc.Default.GetRequiredService<FormQuestTranslationViewModel>();
 		ClipboardService = Ioc.Default.GetRequiredService<IClipboardService>();
 
-		View = CollectionViewSource.GetDefaultView(Quests);
+		DataGridViewModel = new(Quests, QuestFilter);
 
 		Title = FormQuest.Title;
 		FormQuest.PropertyChanged += (_, _) => Title = FormQuest.Title;
 		KCDatabase.Instance.Quest.QuestUpdated += Updated;
 		SubscribeToApis();
-
-		Columns =
-		[
-			StateColumn,
-			TypeColumn,
-			CategoryColumn,
-			NameColumn,
-			ProgressColumn,
-			FleetCheckColumn,
-		];
 
 		ConfigurationChanged();
 
@@ -120,12 +102,6 @@ public partial class QuestViewModel : AnchorableViewModel
 
 		Configuration.Instance.ConfigurationChanged += ConfigurationChanged;
 		IsLoaded = true;
-
-		foreach (ColumnViewModel column in Columns)
-		{
-			column.PropertyChanged += ColumnVisibilityChanged;
-			column.PropertyChanged += ColumnWidthChanged;
-		}
 
 		PropertyChanged += VisibleQuestsChanged;
 
@@ -173,20 +149,6 @@ public partial class QuestViewModel : AnchorableViewModel
 
 	private void FleetChanged(string apiname, dynamic data) => Updated();
 
-	private void ColumnWidthChanged(object? sender, PropertyChangedEventArgs e)
-	{
-		if (e.PropertyName is not nameof(ColumnViewModel.Width)) return;
-
-		QuestView_ColumnWidthChanged();
-	}
-
-	private void ColumnVisibilityChanged(object? sender, PropertyChangedEventArgs e)
-	{
-		if (e.PropertyName is not nameof(ColumnViewModel.Visible)) return;
-
-		MenuMain_ColumnFilter_Click();
-	}
-
 	private void VisibleQuestsChanged(object? sender, PropertyChangedEventArgs e)
 	{
 		bool visibleQuestsChanged = e.PropertyName is
@@ -222,6 +184,7 @@ public partial class QuestViewModel : AnchorableViewModel
 		HeaderMinSize = c.FormQuest.HeaderMinSize;
 		RowMinSize = c.FormQuest.RowMinSize;
 
+		ShowFilter = c.FormQuest.ShowFilter;
 		MenuMain_ShowRunningOnly = c.FormQuest.ShowRunningOnly;
 		MenuMain_ShowOnce = c.FormQuest.ShowOnce;
 		MenuMain_ShowDaily = c.FormQuest.ShowDaily;
@@ -231,18 +194,30 @@ public partial class QuestViewModel : AnchorableViewModel
 
 		ShowQuestCode = c.FormQuest.ShowQuestCode;
 
-		foreach ((ColumnViewModel column, int i) in Columns.Select((column, i) => (column, i)))
-		{
-			bool visible = c.FormQuest.ColumnFilter?.List?.Skip(i).FirstOrDefault(true) ?? true;
-			int width = c.FormQuest.ColumnWidth?.List?.ElementAtOrDefault(i) ?? (int)column.Width.DisplayValue;
-			ListSortDirection? sortDirection = c.FormQuest.ColumnSort?.List?.Skip(i).FirstOrDefault(-1).ToSortDirection();
+		List<int> displayIndexes = c.FormQuest.DisplayIndexes;
+		List<bool> visibilities = c.FormQuest.ColumnFilter?.List ?? [];
+		List<int> widths = c.FormQuest.ColumnWidth?.List ?? [];
+		List<int> sorts = c.FormQuest.ColumnSort?.List ?? [];
 
-			column.Visible = visible;
-			column.Width = new DataGridLength(width);
-			column.SortDirection = sortDirection;
+		int maxCount = Math.Max(visibilities.Count, Math.Max(widths.Count, sorts.Count));
+
+		for (int i = 0; i < maxCount; i++)
+		{
+			int displayIndex = displayIndexes.Skip(i).FirstOrDefault(i);
+			bool visible = visibilities.Skip(i).FirstOrDefault(true);
+			int width = widths.Skip(i).FirstOrDefault();
+			ListSortDirection? sortDirection = sorts.Skip(i).FirstOrDefault(-1).ToSortDirection();
+
+			DataGridViewModel.ColumnProperties.Add(new()
+			{
+				Width = new(width),
+				DisplayIndex = displayIndex,
+				SortDirection = sortDirection,
+				Visibility = visible.ToVisibility(),
+			});
 		}
 
-		SortDescriptions = c.FormQuest.SortDescriptions;
+		DataGridViewModel.SortDescriptions = [.. c.FormQuest.SortDescriptions];
 
 		Updated();
 	}
@@ -251,19 +226,14 @@ public partial class QuestViewModel : AnchorableViewModel
 
 	private void SystemEvents_SystemShuttingDown()
 	{
-
 		try
 		{
-			/*
-			if (QuestView.SortedColumn != null)
-				Utility.Configuration.Config.FormQuest.SortParameter = QuestView.SortedColumn.Index << 1 | (QuestView.SortOrder == SortOrder.Ascending ? 0 : 1);
-
-			*/
-			Configuration.Config.FormQuest.ColumnWidth = Columns.Select(c => (int)c.Width.DisplayValue).ToList();
-			// ColumnSort only gives you a visual indication for sorting
-			// SortDescriptions do the actual sorting
-			Configuration.Config.FormQuest.ColumnSort = Columns.Select(c => c.SortDirection.ToSerializableValue()).ToList();
-			Configuration.Config.FormQuest.SortDescriptions = SortDescriptions;
+			Configuration.Config.FormQuest.ShowFilter = ShowFilter;
+			Configuration.Config.FormQuest.ColumnFilter = DataGridViewModel.ColumnProperties.Select(c => c.Visibility.ToBoolean()).ToList();
+			Configuration.Config.FormQuest.ColumnWidth = DataGridViewModel.ColumnProperties.Select(c => (int)c.Width.DisplayValue).ToList();
+			Configuration.Config.FormQuest.ColumnSort = DataGridViewModel.ColumnProperties.Select(c => c.SortDirection.ToSerializableValue()).ToList();
+			Configuration.Config.FormQuest.SortDescriptions = [.. DataGridViewModel.Items.SortDescriptions];
+			Configuration.Config.FormQuest.DisplayIndexes = [.. DataGridViewModel.ColumnProperties.Select(c => c.DisplayIndex)];
 		}
 		catch (Exception)
 		{
@@ -563,24 +533,6 @@ public partial class QuestViewModel : AnchorableViewModel
 				QuestView_Name = GeneralRes.AllComplete,
 			});
 		}
-
-		//更新時にソートする
-		// if (QuestView.SortedColumn != null)
-		// 	QuestView.Sort(QuestView.SortedColumn, QuestView.SortOrder == SortOrder.Ascending ? ListSortDirection.Ascending : ListSortDirection.Descending);
-
-		// Retain scroll position
-		// if (QuestView.FirstDisplayedScrollingRowIndex > 0 && QuestView.Rows.Count > scrollPos)
-		// 	QuestView.FirstDisplayedScrollingRowIndex = scrollPos;
-
-		// QuestView.ResumeLayout();
-		ICollectionView view = CollectionViewSource.GetDefaultView(Quests);
-
-		foreach (SortDescription description in SortDescriptions)
-		{
-			view.SortDescriptions.Add(description);
-		}
-
-		View = view;
 	}
 
 	[RelayCommand]
@@ -617,22 +569,6 @@ public partial class QuestViewModel : AnchorableViewModel
 			});
 		}
 
-	}
-
-
-	// todo: rename to SaveColumnVisibility
-	private void MenuMain_ColumnFilter_Click()
-	{
-		Configuration.Config.FormQuest.ColumnFilter ??= new();
-
-		Configuration.Config.FormQuest.ColumnFilter.List = [.. Columns.Select(c => c.Visible)];
-	}
-
-	private void QuestView_ColumnWidthChanged()
-	{
-		if (!IsLoaded) return;
-
-		Configuration.Config.FormQuest.ColumnWidth = Columns.Select(c => (int)c.Width.DisplayValue).ToList();
 	}
 
 	[RelayCommand]

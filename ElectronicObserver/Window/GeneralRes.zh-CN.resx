@@ -408,19 +408,19 @@ Cut In种类: {1} ({2})</value>
     <value>击坠</value>
   </data>
   <data name="ShowDaily" xml:space="preserve">
-    <value>显示每日任务(&amp;D)</value>
+    <value>显示每日任务(_D)</value>
   </data>
   <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>显示进行中任务(&amp;R)</value>
+    <value>显示进行中任务(_R)</value>
   </data>
   <data name="ShowMonthly" xml:space="preserve">
-    <value>显示月常任务(&amp;M)</value>
+    <value>显示月常任务(_M)</value>
   </data>
   <data name="ShowOneTime" xml:space="preserve">
-    <value>显示单次任务(&amp;O)</value>
+    <value>显示单次任务(_S)</value>
   </data>
   <data name="ShowWeekly" xml:space="preserve">
-    <value>显示周常任务(&amp;W)</value>
+    <value>显示周常任务(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>出击地</value>
@@ -628,7 +628,7 @@ Cut In种类: {1} ({2})</value>
     <value>取消</value>
   </data>
   <data name="ShowOther" xml:space="preserve">
-    <value>显示其他任务(&amp;R)</value>
+    <value>显示其他任务(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(未开放)</value>

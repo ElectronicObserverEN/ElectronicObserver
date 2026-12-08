@@ -441,19 +441,19 @@
     <value>擊墜</value>
   </data>
   <data name="ShowDaily" xml:space="preserve">
-    <value>顯示每日任務(&amp;D)</value>
+    <value>顯示每日任務(_D)</value>
   </data>
   <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>僅顯示執行中的任務(&amp;R)</value>
+    <value>僅顯示執行中的任務(_R)</value>
   </data>
   <data name="ShowMonthly" xml:space="preserve">
-    <value>顯示每月任(&amp;M)</value>
+    <value>顯示每月任(_M)</value>
   </data>
   <data name="ShowOneTime" xml:space="preserve">
-    <value>顯示一次性任務(&amp;O)</value>
+    <value>顯示一次性任務(_S)</value>
   </data>
   <data name="ShowWeekly" xml:space="preserve">
-    <value>顯示每週任務(&amp;W)</value>
+    <value>顯示每週任務(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>出擊地點</value>
@@ -694,7 +694,7 @@
     <value>取消</value>
   </data>
   <data name="ShowOther" xml:space="preserve">
-    <value>顯示其他任務(&amp;R)</value>
+    <value>顯示其他任務(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(未開放)</value>
