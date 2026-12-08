@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using ElectronicObserver.Avalonia.Translation;
 using ElectronicObserver.Core.Types;
 using ElectronicObserver.Data;
@@ -134,7 +135,7 @@ public class SoftwareUpdater
 			if (needReload)
 			{
 				await KCDatabase.Instance.Translation.Initialize();
-				KCDatabase.Instance.SystemQuestTrackerManager.Load();
+				await Application.Current.Dispatcher.InvokeAsync(KCDatabase.Instance.SystemQuestTrackerManager.Load);
 				Logger.Add(2, SoftwareInformationResources.TranslationFilesUpdated);
 			}
 
