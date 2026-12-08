@@ -21,8 +21,8 @@ public class SoftwareUpdateData
 	[JsonPropertyName("nodes")]
 	public int Destination { get; set; }
 
-	[JsonPropertyName("QuestTrackers")]
-	public int QuestTrackers { get; set; }
+	[JsonPropertyName("QuestTrackers2")]
+	public int QuestTrackers2 { get; set; }
 
 	[JsonPropertyName("QuestsMetadata")]
 	public int QuestsMetadata { get; set; }

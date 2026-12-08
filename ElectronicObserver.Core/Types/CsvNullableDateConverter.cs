@@ -17,6 +17,13 @@ public class CsvNullableDateConverter : JsonConverter<DateTime?>
 
 	public override void Write(Utf8JsonWriter writer, DateTime? value, JsonSerializerOptions options)
 	{
-		writer.WriteStringValue(value?.ToString("yyyy-MM-dd HH:mm:ss"));
+		if (value is DateTime date)
+		{
+			writer.WriteStringValue(DateTimeHelper.TimeToCSVString(date));
+		}
+		else
+		{
+			writer.WriteNullValue();
+		}
 	}
 }

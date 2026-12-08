@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
@@ -16,6 +17,11 @@ namespace ElectronicObserver.Utility;
 
 public class SoftwareUpdater
 {
+	private static JsonSerializerOptions JsonSerializerOptions { get; } = new()
+	{
+		WriteIndented = true,
+	};
+
 	private static bool WaitForRestart { get; set; }
 
 	public static SoftwareUpdateData CurrentDataVersion { get; set; } = new();
@@ -118,19 +124,9 @@ public class SoftwareUpdater
 
 			bool needReload = downloadList.Count > 0;
 
-			List<Task> taskList = new();
-
-			foreach ((string fileName, DataType type) in downloadList)
-			{
-				taskList.Add(Task.Run(() => DownloadData(fileName, type)));
-			}
+			List<Task> taskList = [.. downloadList.Select(item => Task.Run(() => DownloadData(item.FileName, item.Type)))];
 
 			await Task.WhenAll(taskList);
-
-			// it's possible that one of the other files fails to download (exception gets thrown)
-			// only update the update files after all files were downloaded successfully
-			await DownloadData("update.json", DataType.None);
-			await DownloadData("update.json", DataType.Translation);
 
 			if (needReload)
 			{
@@ -141,6 +137,11 @@ public class SoftwareUpdater
 
 			CurrentDataVersion = LatestDataVersion;
 			CurrentTranslationVersion = LatestTranslationVersion;
+
+			// only save known update metadata instead of the entire update.json
+			// this is to avoid older versions updating metadata without having the logic to download the actual data
+			await File.WriteAllTextAsync(DataUpdateFile, JsonSerializer.Serialize(CurrentDataVersion, JsonSerializerOptions));
+			await File.WriteAllTextAsync(TranslationUpdateFile, JsonSerializer.Serialize(CurrentTranslationVersion, JsonSerializerOptions));
 		}
 		catch (Exception e)
 		{
@@ -153,24 +154,36 @@ public class SoftwareUpdater
 		List<(string FileName, DataType Type)> downloadList = [];
 
 		if (CurrentTranslationVersion.Equipment != LatestTranslationVersion.Equipment)
+		{
 			downloadList.Add(("equipment.json", DataType.Translation));
+		}
 
 		if (CurrentTranslationVersion.Expedition != LatestTranslationVersion.Expedition)
+		{
 			downloadList.Add(("expedition.json", DataType.Translation));
+		}
 
 		if (CurrentDataVersion.Destination != LatestDataVersion.Destination)
+		{
 			downloadList.Add((("destination.json", DataType.Data)));
+		}
 
 		if (CurrentTranslationVersion.Operation != LatestTranslationVersion.Operation)
+		{
 			downloadList.Add(("operation.json", DataType.Translation));
+		}
 
 		if (CurrentTranslationVersion.Quest != LatestTranslationVersion.Quest)
+		{
 			downloadList.Add(("quest.json", DataType.Translation));
+		}
 
 		if (CurrentTranslationVersion.Ship != LatestTranslationVersion.Ship)
+		{
 			downloadList.Add(("ship.json", DataType.Translation));
+		}
 
-		if (CurrentDataVersion.QuestTrackers < LatestDataVersion.QuestTrackers)
+		if (CurrentDataVersion.QuestTrackers2 < LatestDataVersion.QuestTrackers2)
 		{
 			downloadList.Add(("QuestTrackersV2.json", DataType.Data));
 		}
@@ -209,7 +222,7 @@ public class SoftwareUpdater
 	/// <returns></returns>
 	private static async Task ReadRemoteAndLocalUpdateData()
 	{
-		using HttpClient client = new HttpClient();
+		using HttpClient client = new();
 		using HttpResponseMessage dataUpdateResponse = await client.GetAsync(DataUpdateURL);
 		using HttpResponseMessage translationUpdateResponse = await client.GetAsync(TranslationUpdateURL);
 
