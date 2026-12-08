@@ -206,7 +206,7 @@ public partial class QuestViewModel : AnchorableViewModel
 			int displayIndex = displayIndexes.Skip(i).FirstOrDefault(i);
 			bool visible = visibilities.Skip(i).FirstOrDefault(true);
 			int width = widths.Skip(i).FirstOrDefault();
-			ListSortDirection? sortDirection = sorts?.Skip(i).FirstOrDefault(-1).ToSortDirection();
+			ListSortDirection? sortDirection = sorts.Skip(i).FirstOrDefault(-1).ToSortDirection();
 
 			DataGridViewModel.ColumnProperties.Add(new()
 			{

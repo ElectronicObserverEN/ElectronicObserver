@@ -20,16 +20,16 @@ public partial class DataGridViewModel<T> : ObservableObject
 
 	public ICollectionView Items { get; private set; }
 	public ObservableCollection<T> ItemsSource { get; set; }
-	public DataGridFilterViewModel<T>? FilterViewModel { get; }
+	public IDataGridFilterViewModel<T>? FilterViewModel { get; }
 
 	public DataGridViewModel(
 		ObservableCollection<T> items,
-		DataGridFilterViewModel<T>? filterViewModel = null) : this(filterViewModel)
+		IDataGridFilterViewModel<T>? filterViewModel = null) : this(filterViewModel)
 	{
 		ItemsSource = items;
 	}
 
-	public DataGridViewModel(DataGridFilterViewModel<T>? filterViewModel = null)
+	public DataGridViewModel(IDataGridFilterViewModel<T>? filterViewModel = null)
 	{
 		ItemsSource = [];
 		Items = CollectionViewSource.GetDefaultView(ItemsSource);

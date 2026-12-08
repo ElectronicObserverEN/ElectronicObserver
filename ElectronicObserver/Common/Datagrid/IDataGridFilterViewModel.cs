@@ -2,7 +2,7 @@
 
 namespace ElectronicObserver.Common.Datagrid;
 
-public interface DataGridFilterViewModel<T> : INotifyPropertyChanged
+public interface IDataGridFilterViewModel<in T> : INotifyPropertyChanged
 {
 	bool MatchesFilter(T item);
 }

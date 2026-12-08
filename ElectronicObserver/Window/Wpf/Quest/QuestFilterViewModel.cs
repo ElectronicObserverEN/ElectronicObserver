@@ -4,7 +4,7 @@ using ElectronicObserver.Common.Datagrid;
 
 namespace ElectronicObserver.Window.Wpf.Quest;
 
-public sealed partial class QuestFilterViewModel : ObservableObject, DataGridFilterViewModel<QuestItemViewModel>
+public sealed partial class QuestFilterViewModel : ObservableObject, IDataGridFilterViewModel<QuestItemViewModel>
 {
 	[ObservableProperty] public partial string? Search { get; set; }
 
