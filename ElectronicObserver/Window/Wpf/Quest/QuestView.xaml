@@ -58,6 +58,7 @@
 			<MenuItem Command="{Binding DataContext.DataGridViewModel.OpenColumnSelectorCommand}" Header="{Binding DataContext.FormQuest.MenuMain_ColumnFilter}" />
 			<MenuItem
 				Header="{Binding DataContext.FormQuest.ShowFilter}"
+				InputGestureText="Ctrl+F"
 				IsCheckable="True"
 				IsChecked="{Binding DataContext.ShowFilter}"
 				/>
