@@ -80,6 +80,7 @@ using ElectronicObserver.Window.Tools.SortieRecordViewer.SortieDetail;
 using ElectronicObserver.Window.Wpf;
 using ElectronicObserver.Window.Wpf.EquipmentUpgradePlanViewer;
 using ElectronicObserver.Window.Wpf.ExpeditionCheck;
+using ElectronicObserver.Window.Wpf.Headquarters;
 using ElectronicObserver.Window.Wpf.SenkaLeaderboard;
 using ElectronicObserver.Window.Wpf.ShipTrainingPlanner;
 using Jot;
@@ -354,6 +355,7 @@ public partial class App
 			.AddSingleton<ITransportGaugeService, TransportGaugeService>()
 			.AddQuestTrackerManager2(db.Translation)
 			.AddSingleton<IGameStateProvider, GameStateProvider>()
+			.AddUseItemViewer()
 			// issue reporter
 			.AddSingleton<DataAndTranslationIssueReporter>()
 			.AddSingleton<FitBonusIssueReporter>()

@@ -7,9 +7,11 @@ using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks;
 using ElectronicObserver.Avalonia.Samples.QuestTrackerManager;
 using ElectronicObserver.Avalonia.Samples.UiBlocker;
+using ElectronicObserver.Avalonia.Samples.UseItemViewer;
 using ElectronicObserver.Avalonia.Services;
 using ElectronicObserver.Avalonia.Translation;
 using ElectronicObserver.Avalonia.UiBlocker;
+using ElectronicObserver.Avalonia.UseItemViewer;
 using ElectronicObserver.Core.Services;
 using ElectronicObserver.Core.Types;
 using ElectronicObserver.Core.Types.Data;
@@ -52,6 +54,8 @@ namespace ElectronicObserver.Avalonia.Samples;
 [Singleton<IUiBlockerService, UiBlockerService>]
 [Singleton<UiBlockerConfiguration>]
 [Singleton<UiBlockerManagerViewModel>]
+[Singleton<IUseItemProvider, UseItemProvider>]
+[Singleton<UseItemViewerViewModel>]
 public sealed partial class ServiceProvider
 {
 	public IClipboardService ClipboardService { get; set; } = null!;

@@ -1,0 +1,35 @@
+﻿<UserControl
+	x:Class="ElectronicObserver.Avalonia.UseItemViewer.UseItemInventoryControl"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:controls="clr-namespace:ElectronicObserver.Avalonia.Controls"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:useItemViewer="clr-namespace:ElectronicObserver.Avalonia.UseItemViewer"
+	d:DesignHeight="450"
+	d:DesignWidth="800"
+	x:DataType="useItemViewer:UseItem"
+	mc:Ignorable="d"
+	>
+	<Grid>
+		<controls:UseItemIcon
+			Width="75"
+			Height="75"
+			IconType="{Binding Id}"
+			/>
+
+		<Grid
+			x:Name="NumberGrid"
+			HorizontalAlignment="Right"
+			VerticalAlignment="Bottom"
+			>
+			<Image x:Name="CountBackgroundImage" />
+			<TextBlock
+				HorizontalAlignment="Center"
+				VerticalAlignment="Center"
+				FontSize="24"
+				Text="{Binding Count}"
+				/>
+		</Grid>
+	</Grid>
+</UserControl>

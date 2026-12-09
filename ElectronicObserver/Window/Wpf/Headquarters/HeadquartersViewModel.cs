@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
+using ElectronicObserver.Avalonia.UseItemViewer;
 using ElectronicObserver.Data;
 using ElectronicObserver.Observer;
 using ElectronicObserver.Resource;
@@ -649,13 +650,8 @@ public partial class HeadquartersViewModel : AnchorableViewModel
 	[RelayCommand]
 	private void ViewUseItems()
 	{
-		var db = KCDatabase.Instance;
-		var sb = new StringBuilder();
-		foreach (var item in db.UseItems.Values)
-		{
-			sb.Append(item.MasterUseItem.NameTranslated).Append(" x ").Append(item.Count).AppendLine();
-		}
+		UseItemViewerViewModel viewModel = Ioc.Default.GetRequiredService<UseItemViewerViewModel>();
 
-		MessageBox.Show(sb.ToString(), FormHeadquarters.ListOfOwnedItems, MessageBoxButton.OK, MessageBoxImage.Information);
+		new UseItemViewerWindow(viewModel).ShowDialog(App.Current!.MainWindow);
 	}
 }
