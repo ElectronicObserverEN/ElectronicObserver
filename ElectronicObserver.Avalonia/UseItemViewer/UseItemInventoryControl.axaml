@@ -27,7 +27,7 @@
 			<TextBlock
 				HorizontalAlignment="Center"
 				VerticalAlignment="Center"
-				FontSize="24"
+				FontSize="22"
 				Text="{Binding Count}"
 				/>
 		</Grid>
