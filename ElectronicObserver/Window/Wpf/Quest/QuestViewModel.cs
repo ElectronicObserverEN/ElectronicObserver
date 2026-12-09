@@ -536,6 +536,9 @@ public partial class QuestViewModel : AnchorableViewModel
 	}
 
 	[RelayCommand]
+	private void ToggleShowFilter() => ShowFilter = !ShowFilter;
+
+	[RelayCommand]
 	private void MenuMain_Initialize_Click()
 	{
 		if (MessageBox.Show(GeneralRes.InitializeQuestData, GeneralRes.InitQuestTitle,
