@@ -111,6 +111,7 @@ public class FleetItemViewModel : ObservableObject
 		if (ship is null)
 		{
 			Name.Tag = -1;
+			Name.Text = null;
 			return;
 		}
 
