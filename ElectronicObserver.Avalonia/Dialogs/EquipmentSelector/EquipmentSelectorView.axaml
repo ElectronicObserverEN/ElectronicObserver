@@ -34,10 +34,10 @@
 
 			<DataGrid.Columns>
 				<DataGridTextColumn
-                    x:DataType="local:EquipmentViewModel"
-                    Binding="{Binding Equipment.EquipmentID}"
-                    Header="ID"
-                    />
+					x:DataType="local:EquipmentViewModel"
+					Binding="{Binding Equipment.EquipmentID}"
+					Header="ID"
+					/>
 				<DataGridTemplateColumn SortMemberPath="Equipment.MasterEquipment.IconTypeTyped">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate DataType="local:EquipmentViewModel">

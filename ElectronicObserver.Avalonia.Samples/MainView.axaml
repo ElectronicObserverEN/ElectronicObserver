@@ -10,12 +10,17 @@
 	xmlns:questTrackerManager2="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2;assembly=ElectronicObserver.Avalonia"
 	xmlns:shipGroup="clr-namespace:ElectronicObserver.Avalonia.Samples.ShipGroup"
 	xmlns:uiBlocker="clr-namespace:ElectronicObserver.Avalonia.UiBlocker;assembly=ElectronicObserver.Avalonia"
+	xmlns:useItemViewer="clr-namespace:ElectronicObserver.Avalonia.UseItemViewer;assembly=ElectronicObserver.Avalonia"
 	d:DesignHeight="450"
 	d:DesignWidth="800"
 	x:DataType="local:MainViewModel"
 	mc:Ignorable="d"
 	>
 	<TabControl>
+		<TabItem Header="Use items">
+			<useItemViewer:UseItemViewerView DataContext="{Binding UseItemViewer}" />
+		</TabItem>
+
 		<TabItem Header="Blockers">
 			<uiBlocker:UiBlockerManagerView DataContext="{Binding UiBlockerManager}" />
 		</TabItem>
