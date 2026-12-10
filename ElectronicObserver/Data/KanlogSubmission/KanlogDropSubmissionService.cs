@@ -31,7 +31,7 @@ public class KanlogDropSubmissionService(
 		World = response.ApiMapareaId;
 		Map = response.ApiMapinfoNo;
 		Cell = response.ApiNo;
-		EventDifficulty = KcDatabase.Battle.Compass.MapInfo.EventDifficulty;
+		EventDifficulty = KcDatabase.Battle.Compass?.MapInfo.EventDifficulty;
 	}
 
 	public void ApiReqMap_NextOnResponseReceived(string apiname, dynamic data)
@@ -42,7 +42,7 @@ public class KanlogDropSubmissionService(
 		Cell = response.ApiNo;
 	}
 
-	public void BattleResult_ResponseReceived(string apiname, dynamic data)
+	public async void BattleResult_ResponseReceived(string apiname, dynamic data)
 	{
 		try
 		{
@@ -87,7 +87,7 @@ public class KanlogDropSubmissionService(
 				Its = ExtractItems(battle)
 			};
 
-			Client.DropAsync(Uri.EscapeDataString(Version), [drop]);
+			await Client.DropAsync(Uri.EscapeDataString(Version), [drop]);
 		}
 		catch (Exception e)
 		{
