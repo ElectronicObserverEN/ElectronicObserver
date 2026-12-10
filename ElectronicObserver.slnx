@@ -1,0 +1,60 @@
+<Solution>
+	<Configurations>
+		<BuildType Name="Browser Debug" />
+		<BuildType Name="Debug" />
+		<BuildType Name="Release" />
+		<Platform Name="Any CPU" />
+		<Platform Name="x64" />
+	</Configurations>
+	<Folder Name="/Solution Items/">
+		<File Path=".editorconfig" />
+		<File Path="Settings.XamlStyler" />
+	</Folder>
+	<Project Path="Avalonia.Win32.Interoperability/Avalonia.Win32.Interoperability.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="Browser/Browser.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+		<Platform Project="x64" />
+		<Build Solution="Browser Debug|x64" Project="false" />
+	</Project>
+	<Project Path="BrowserLibCore/BrowserLibCore.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+		<Platform Project="x64" />
+	</Project>
+	<Project Path="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="ElectronicObserver.Avalonia/ElectronicObserver.Avalonia.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="ElectronicObserver.Core/ElectronicObserver.Core.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="ElectronicObserver.KancolleApi.Types/ElectronicObserver.KancolleApi.Types.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="ElectronicObserver.KancolleApi/ElectronicObserver.KancolleApi.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="ElectronicObserver.SourceGenerators/ElectronicObserver.SourceGenerators.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="ElectronicObserver.TestData/ElectronicObserver.TestData.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+		<Platform Project="x64" />
+	</Project>
+	<Project Path="ElectronicObserver/ElectronicObserver.csproj">
+		<Platform Project="x64" />
+	</Project>
+	<Project Path="ElectronicObserverCoreTests/ElectronicObserverCoreTests.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="EOUpdater/EOUpdater.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+	</Project>
+	<Project Path="KancolleProgress/KancolleProgress.csproj">
+		<BuildType Solution="Browser Debug|*" Project="Debug" />
+		<Platform Project="x64" />
+	</Project>
+</Solution>
