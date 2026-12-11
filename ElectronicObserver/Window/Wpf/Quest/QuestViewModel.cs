@@ -133,17 +133,12 @@ public partial class QuestViewModel : AnchorableViewModel
 	{
 		APIObserver o = APIObserver.Instance;
 
-		o.ApiReqHensei_Change.RequestReceived += FleetChanged;
-		o.ApiReqKousyou_DestroyShip.RequestReceived += FleetChanged;
-		o.ApiReqKaisou_Remodeling.RequestReceived += FleetChanged;
-
 		o.ApiPort_Port.ResponseReceived += FleetChanged;
 		o.ApiGetMember_Ship2.ResponseReceived += FleetChanged;
-		o.ApiGetMember_Ship3.ResponseReceived += FleetChanged;
-		o.ApiReqKousyou_DestroyShip.ResponseReceived += FleetChanged;
+		o.ApiReqKousyou_DestroyShip.RequestReceived += FleetChanged;
+		o.ApiReqKaisou_Remodeling.RequestReceived += FleetChanged;
+		o.ApiReqHensei_Change.RequestReceived += FleetChanged;
 		o.ApiReqHensei_PresetSelect.ResponseReceived += FleetChanged;
-		o.ApiReqKaisou_SlotExchangeIndex.ResponseReceived += FleetChanged;
-		o.ApiReqKaisou_SlotDeprive.ResponseReceived += FleetChanged;
 		o.ApiReqKaisou_Marriage.ResponseReceived += FleetChanged;
 	}
 
