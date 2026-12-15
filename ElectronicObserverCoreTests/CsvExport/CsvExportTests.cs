@@ -372,7 +372,7 @@ public class CsvExportTests
 	public async Task SortieShipsExport(string eoJsonFileName)
 	{
 		Stream sortieRecordStream = File.OpenRead(Path.Join(BasePath, eoJsonFileName));
-		List<SortieRecord>? sortieRecords = await JsonSerializer.DeserializeAsync<List<SortieRecord>>(sortieRecordStream);
+		List<SortieRecord>? sortieRecords = await JsonSerializer.DeserializeAsync<List<SortieRecord>>(sortieRecordStream, cancellationToken: TestContext.Current.CancellationToken);
 
 		Assert.NotNull(sortieRecords);
 
@@ -380,7 +380,7 @@ public class CsvExportTests
 			.Select(s => new SortieRecordViewModel(s, DateTime.UtcNow, null!))
 			.ToObservableCollection();
 
-		List<SortieShipsExportModel> data = await DataExportHelper.SortieShips(sorties, null, new(), default);
+		List<SortieShipsExportModel> data = await DataExportHelper.SortieShips(sorties, null, new(), TestContext.Current.CancellationToken);
 
 		Assert.Equal(sortieRecords.Count, data.Count);
 		Assert.Equal(data.Count, data.DistinctBy(s => s.SortieId).Count());
