@@ -312,7 +312,6 @@ public partial class App
 			.AddSingleton<ExpeditionRecordViewerTranslationViewModel>()
 			.AddSingleton<DialogDropRecordViewerTranslationViewModel>()
 			.AddSingleton<DialogConstructionRecordViewerTranslationViewModel>()
-			.AddSingleton<DialogResourceChartTranslationViewModel>()
 			.AddSingleton<SenkaViewerTranslationViewModel>()
 			.AddSingleton<DialogEquipmentListTranslationViewModel>()
 			.AddSingleton<AirDefenseTranslationViewModel>()

@@ -1,0 +1,19 @@
+﻿<common:WindowBase
+	x:Class="ElectronicObserver.Window.Dialog.ResourceChart.ResourceChartWPF"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:common="clr-namespace:ElectronicObserver.Common"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:resourceChart="clr-namespace:ElectronicObserver.Avalonia.ResourceChart;assembly=ElectronicObserver.Avalonia"
+	xmlns:ui="http://schemas.modernwpf.com/2019"
+	x:Name="ResourceChart"
+	Title="{x:Static resourceChart:ResourceChartResources.ResourceChart}"
+	Width="950"
+	Height="600"
+	ui:WindowHelper.UseModernWindowStyle="True"
+	x:TypeArguments="resourceChart:ResourceChartViewModel"
+	mc:Ignorable="d"
+	>
+	<ContentControl Content="{Binding WpfAvaloniaHost, ElementName=ResourceChart}" />
+</common:WindowBase>

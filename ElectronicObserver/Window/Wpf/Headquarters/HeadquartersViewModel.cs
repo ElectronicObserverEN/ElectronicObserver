@@ -14,7 +14,7 @@ using ElectronicObserver.Resource.Record;
 using ElectronicObserver.Utility.Data;
 using ElectronicObserver.ViewModels;
 using ElectronicObserver.ViewModels.Translations;
-using ElectronicObserver.Window.Dialog.ResourceChartWPF;
+using ElectronicObserver.Window.Dialog.ResourceChart;
 
 namespace ElectronicObserver.Window.Wpf.Headquarters;
 
@@ -572,7 +572,7 @@ public partial class HeadquartersViewModel : AnchorableViewModel
 	[RelayCommand]
 	private void ShowResourceChart()
 	{
-		new ResourceChartWPF().Show(App.Current.MainWindow);
+		ResourceChartWindowFactory.Create().Show(App.Current!.MainWindow);
 	}
 
 	[RelayCommand]

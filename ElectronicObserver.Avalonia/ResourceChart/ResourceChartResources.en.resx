@@ -117,65 +117,109 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Menu_File" xml:space="preserve">
-    <value>文件(&amp;F)</value>
+  <data name="SaveImage" xml:space="preserve">
+    <value>Save as...</value>
   </data>
-  <data name="Menu_File_SaveImage" xml:space="preserve">
-    <value>保存图表图像(&amp;S)...</value>
+  <data name="ResourceChartType_Resource" xml:space="preserve">
+    <value>Resources</value>
   </data>
-  <data name="Menu_Graph" xml:space="preserve">
-    <value>选择图表(&amp;G)</value>
+  <data name="ResourceChartType_ResourceDiff" xml:space="preserve">
+    <value>Resources - delta</value>
   </data>
-  <data name="Menu_Graph_Resource" xml:space="preserve">
-    <value>资源(&amp;R)</value>
+  <data name="ResourceChartType_Material" xml:space="preserve">
+    <value>Materials</value>
   </data>
-  <data name="Menu_Graph_ResourceDiff" xml:space="preserve">
-    <value>资源(差值)(&amp;E)</value>
+  <data name="ResourceChartType_MaterialDiff" xml:space="preserve">
+    <value>Materials - delta</value>
   </data>
-  <data name="Menu_Graph_Material" xml:space="preserve">
-    <value>资材(&amp;M)</value>
+  <data name="ResourceChartType_Experience" xml:space="preserve">
+    <value>Experience</value>
   </data>
-  <data name="Menu_Graph_MaterialDiff" xml:space="preserve">
-    <value>资材(差值)(&amp;A)</value>
+  <data name="ResourceChartType_ExperienceDiff" xml:space="preserve">
+    <value>Experience - delta</value>
   </data>
-  <data name="Menu_Graph_Experience" xml:space="preserve">
-    <value>经验值(&amp;E)</value>
+  <data name="ShowAllData" xml:space="preserve">
+    <value>Display all data</value>
   </data>
-  <data name="Menu_Graph_ExperienceDiff" xml:space="preserve">
-    <value>经验值(差值)(&amp;X)</value>
-  </data>
-  <data name="Menu_Span" xml:space="preserve">
-    <value>范围(&amp;S)</value>
-  </data>
-  <data name="Menu_Option_ShowAllData" xml:space="preserve">
-    <value>显示所有数据</value>
-  </data>
-  <data name="Menu_Option_DivideByDay" xml:space="preserve">
-    <value>显示每日均值</value>
+  <data name="DivideByDay" xml:space="preserve">
+    <value>Show daily average</value>
   </data>
   <data name="SaveImageDialog" xml:space="preserve">
-    <value>保存图表</value>
-  </data>
-  <data name="RecordDataDoesNotExist" xml:space="preserve">
-    <value>记录数据不存在。
-请先移动到母港界面。</value>
+    <value>Save Chart As</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>错误</value>
+    <value>Error</value>
   </data>
   <data name="FailedToSaveResourceChartImage" xml:space="preserve">
-    <value>资源图表图片保存失败。</value>
+    <value>Failed to save resource chart image.</value>
   </data>
-  <data name="WeekFirst" xml:space="preserve">
-    <value>从周一开始 (_E)</value>
+  <data name="ResourceChartSpan_WeekFirst" xml:space="preserve">
+    <value>This week</value>
   </data>
-  <data name="MonthFirst" xml:space="preserve">
-    <value>从月初开始 (_O)</value>
+  <data name="ResourceChartSpan_MonthFirst" xml:space="preserve">
+    <value>This month</value>
   </data>
-  <data name="SeasonFirst" xml:space="preserve">
-    <value>从季初开始 (_N)</value>
+  <data name="ResourceChartSpan_SeasonFirst" xml:space="preserve">
+    <value>This season</value>
   </data>
-  <data name="YearFirst" xml:space="preserve">
-    <value>从年初开始 (_R)</value>
+  <data name="ResourceChartSpan_YearFirst" xml:space="preserve">
+    <value>This year</value>
+  </data>
+  <data name="ResourceChartSpan_Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="ResourceChartSpan_Week" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="ResourceChartSpan_Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="ResourceChartSpan_Season" xml:space="preserve">
+    <value>3 Months</value>
+  </data>
+  <data name="ResourceChartSpan_Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="ResourceChartSpan_All" xml:space="preserve">
+    <value>All Data</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>Ammo</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="Baux" xml:space="preserve">
+    <value>Bauxite</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>Instant Repair</value>
+  </data>
+  <data name="Flamethrower" xml:space="preserve">
+    <value>Instant Construction</value>
+  </data>
+  <data name="ImpMat" xml:space="preserve">
+    <value>Improvement Material</value>
+  </data>
+  <data name="DevMat" xml:space="preserve">
+    <value>Development Material</value>
+  </data>
+  <data name="Experience" xml:space="preserve">
+    <value>Experience </value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Option" xml:space="preserve">
+    <value>Option</value>
+  </data>
+  <data name="ResourceChart" xml:space="preserve">
+    <value>Resource Chart</value>
   </data>
 </root>

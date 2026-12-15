@@ -1,0 +1,147 @@
+<UserControl
+	x:Class="ElectronicObserver.Avalonia.ResourceChart.ResourceChartView"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:local="clr-namespace:ElectronicObserver.Avalonia.ResourceChart"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:scottPlot="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+	x:Name="ResourceChart"
+	d:DesignHeight="600"
+	d:DesignWidth="950"
+	x:DataType="local:ResourceChartViewModel"
+	mc:Ignorable="d"
+	>
+	<UserControl.Resources>
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.Fuel}" Color="#008000" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.Ammo}" Color="#FF8000" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.Steel}" Color="#808080" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.Bauxite}" Color="#FF0000" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.InstantRepair}" Color="#2080FF" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.InstantConstruction}" Color="#FF8000" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.DevelopmentMaterial}" Color="#0000FF" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.ModdingMaterial}" Color="#808080" />
+		<SolidColorBrush x:Key="{x:Static local:ColorKeys.Experience}" Color="#0000FF" />
+	</UserControl.Resources>
+
+	<Grid RowDefinitions="Auto *">
+		<StackPanel
+			Grid.Row="0"
+			Margin="4"
+			Spacing="4"
+			>
+			<StackPanel Orientation="Horizontal" Spacing="4">
+				<Button Click="SaveImage_Click" Content="{x:Static local:ResourceChartResources.SaveImage}" />
+				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ResourceChartResources.Start}" />
+				<CalendarDatePicker
+					DisplayDateEnd="{Binding MaxDate}"
+					DisplayDateStart="{Binding MinDate}"
+					SelectedDate="{Binding DateBegin}"
+					/>
+				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ResourceChartResources.End}" />
+				<CalendarDatePicker
+					DisplayDateEnd="{Binding MaxDate}"
+					DisplayDateStart="{Binding MinDate}"
+					SelectedDate="{Binding DateEnd}"
+					/>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal" Spacing="4">
+				<ComboBox ItemsSource="{Binding ChartTypes}" SelectedItem="{Binding SelectedChartType}">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Converter={x:Static local:Converters.ResourceChartTypeDisplayConverter}}" />
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+
+				<ComboBox ItemsSource="{Binding ChartSpans}" SelectedItem="{Binding SelectedChartSpan}">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Converter={x:Static local:Converters.ResourceChartSpanDisplayConverter}}" />
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+
+				<CheckBox
+					VerticalAlignment="Center"
+					Content="{x:Static local:ResourceChartResources.DivideByDay}"
+					IsChecked="{Binding DivideByDay}"
+					/>
+				<CheckBox
+					VerticalAlignment="Center"
+					Content="{x:Static local:ResourceChartResources.ShowAllData}"
+					IsChecked="{Binding ShowAllData}"
+					/>
+			</StackPanel>
+		</StackPanel>
+
+		<Grid ColumnDefinitions="* Auto" Row="1">
+			<scottPlot:AvaPlot
+				x:Name="ChartArea"
+				Grid.Column="0"
+				PointerExited="ChartArea_OnPointerExited"
+				/>
+
+			<StackPanel Grid.Column="1" Margin="10">
+				<StackPanel IsVisible="{Binding IsResourceChart}" Spacing="4">
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowFuel}"
+						Text="{x:Static local:ResourceChartResources.Fuel}"
+						Color="{StaticResource {x:Static local:ColorKeys.Fuel}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowAmmo}"
+						Text="{x:Static local:ResourceChartResources.Ammo}"
+						Color="{StaticResource {x:Static local:ColorKeys.Ammo}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowSteel}"
+						Text="{x:Static local:ResourceChartResources.Steel}"
+						Color="{StaticResource {x:Static local:ColorKeys.Steel}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowBauxite}"
+						Text="{x:Static local:ResourceChartResources.Baux}"
+						Color="{StaticResource {x:Static local:ColorKeys.Bauxite}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowInstantRepair}"
+						Text="{x:Static local:ResourceChartResources.Bucket}"
+						Color="{StaticResource {x:Static local:ColorKeys.InstantRepair}}"
+						/>
+				</StackPanel>
+
+				<StackPanel IsVisible="{Binding IsMaterialChart}" Spacing="4">
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowInstantConstruction}"
+						Text="{x:Static local:ResourceChartResources.Flamethrower}"
+						Color="{StaticResource {x:Static local:ColorKeys.InstantConstruction}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowInstantRepair}"
+						Text="{x:Static local:ResourceChartResources.Bucket}"
+						Color="{StaticResource {x:Static local:ColorKeys.InstantRepair}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowDevelopmentMaterial}"
+						Text="{x:Static local:ResourceChartResources.DevMat}"
+						Color="{StaticResource {x:Static local:ColorKeys.DevelopmentMaterial}}"
+						/>
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowModdingMaterial}"
+						Text="{x:Static local:ResourceChartResources.ImpMat}"
+						Color="{StaticResource {x:Static local:ColorKeys.ModdingMaterial}}"
+						/>
+				</StackPanel>
+
+				<StackPanel IsVisible="{Binding IsExperienceChart}" Spacing="4">
+					<local:ChartItemToggle
+						IsChecked="{Binding ShowExperience}"
+						Text="{x:Static local:ResourceChartResources.Experience}"
+						Color="{StaticResource {x:Static local:ColorKeys.Experience}}"
+						/>
+				</StackPanel>
+			</StackPanel>
+		</Grid>
+	</Grid>
+</UserControl>

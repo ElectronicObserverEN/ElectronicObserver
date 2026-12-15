@@ -117,40 +117,31 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Menu_File" xml:space="preserve">
-    <value>檔案(&amp;F)</value>
+  <data name="SaveImage" xml:space="preserve">
+    <value>儲存圖片...</value>
   </data>
-  <data name="Menu_File_SaveImage" xml:space="preserve">
-    <value>儲存圖片(&amp;S)...</value>
+  <data name="ResourceChartType_Resource" xml:space="preserve">
+    <value>資源</value>
   </data>
-  <data name="Menu_Graph" xml:space="preserve">
-    <value>選擇圖片(&amp;G)</value>
+  <data name="ResourceChartType_ResourceDiff" xml:space="preserve">
+    <value>資源(差值)</value>
   </data>
-  <data name="Menu_Graph_Resource" xml:space="preserve">
-    <value>資源(&amp;R)</value>
+  <data name="ResourceChartType_Material" xml:space="preserve">
+    <value>資材</value>
   </data>
-  <data name="Menu_Graph_ResourceDiff" xml:space="preserve">
-    <value>資源(差值)(&amp;E)</value>
+  <data name="ResourceChartType_MaterialDiff" xml:space="preserve">
+    <value>資材(差值)</value>
   </data>
-  <data name="Menu_Graph_Material" xml:space="preserve">
-    <value>資材(&amp;M)</value>
+  <data name="ResourceChartType_Experience" xml:space="preserve">
+    <value>經驗值</value>
   </data>
-  <data name="Menu_Graph_MaterialDiff" xml:space="preserve">
-    <value>資材(差值)(&amp;A)</value>
+  <data name="ResourceChartType_ExperienceDiff" xml:space="preserve">
+    <value>經驗值(差值)</value>
   </data>
-  <data name="Menu_Graph_Experience" xml:space="preserve">
-    <value>經驗值(&amp;E)</value>
-  </data>
-  <data name="Menu_Graph_ExperienceDiff" xml:space="preserve">
-    <value>經驗值(差值)(&amp;X)</value>
-  </data>
-  <data name="Menu_Span" xml:space="preserve">
-    <value>範圍(&amp;S)</value>
-  </data>
-  <data name="Menu_Option_ShowAllData" xml:space="preserve">
+  <data name="ShowAllData" xml:space="preserve">
     <value>顯示所有資料</value>
   </data>
-  <data name="Menu_Option_DivideByDay" xml:space="preserve">
+  <data name="DivideByDay" xml:space="preserve">
     <value>顯示每日平均值</value>
   </data>
   <data name="SaveImageDialog" xml:space="preserve">
@@ -166,16 +157,73 @@
   <data name="FailedToSaveResourceChartImage" xml:space="preserve">
     <value>儲存資源圖片失敗。</value>
   </data>
-  <data name="WeekFirst" xml:space="preserve">
-    <value>從星期一開始 (&amp;E)</value>
+  <data name="ResourceChartSpan_WeekFirst" xml:space="preserve">
+    <value>從星期一開始</value>
   </data>
-  <data name="MonthFirst" xml:space="preserve">
-    <value>從月初開始(&amp;O)</value>
+  <data name="ResourceChartSpan_MonthFirst" xml:space="preserve">
+    <value>從月初開始</value>
   </data>
-  <data name="SeasonFirst" xml:space="preserve">
-    <value>從季度初開始(&amp;N)</value>
+  <data name="ResourceChartSpan_SeasonFirst" xml:space="preserve">
+    <value>從季度初開始</value>
   </data>
-  <data name="YearFirst" xml:space="preserve">
-    <value>從年初開始(&amp;R)</value>
+  <data name="ResourceChartSpan_YearFirst" xml:space="preserve">
+    <value>從年初開始</value>
+  </data>
+  <data name="ResourceChartSpan_Day" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="ResourceChartSpan_Week" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="ResourceChartSpan_Month" xml:space="preserve">
+    <value>月份</value>
+  </data>
+  <data name="ResourceChartSpan_Season" xml:space="preserve">
+    <value>3個月</value>
+  </data>
+  <data name="ResourceChartSpan_Year" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="ResourceChartSpan_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>燃料</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>彈藥</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>鋼材</value>
+  </data>
+  <data name="Baux" xml:space="preserve">
+    <value>鋁土</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>高速修復材</value>
+  </data>
+  <data name="Flamethrower" xml:space="preserve">
+    <value>高速建造材</value>
+  </data>
+  <data name="ImpMat" xml:space="preserve">
+    <value>改修資材</value>
+  </data>
+  <data name="DevMat" xml:space="preserve">
+    <value>開發資材</value>
+  </data>
+  <data name="Experience" xml:space="preserve">
+    <value>經驗值</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="Option" xml:space="preserve">
+    <value>選項</value>
+  </data>
+  <data name="ResourceChart" xml:space="preserve">
+    <value>資源圖表</value>
   </data>
 </root>

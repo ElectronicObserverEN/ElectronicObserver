@@ -117,65 +117,109 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Menu_File" xml:space="preserve">
-    <value>파일(&amp;F)</value>
+  <data name="ResourceChartSpan_YearFirst" xml:space="preserve">
+    <value>Este Año</value>
   </data>
-  <data name="Menu_File_SaveImage" xml:space="preserve">
-    <value>차트 이미지를 저장(&amp;S)...</value>
+  <data name="ResourceChartSpan_WeekFirst" xml:space="preserve">
+    <value>Esta semana</value>
   </data>
-  <data name="Menu_Graph" xml:space="preserve">
-    <value>그래프의 선택(&amp;G)</value>
+  <data name="SaveImage" xml:space="preserve">
+    <value>Guardar Como...</value>
   </data>
-  <data name="Menu_Graph_Resource" xml:space="preserve">
-    <value>자원(&amp;R)</value>
+  <data name="ResourceChartType_Resource" xml:space="preserve">
+    <value>Recursos</value>
   </data>
-  <data name="Menu_Graph_ResourceDiff" xml:space="preserve">
-    <value>자원(차분)(&amp;E)</value>
+  <data name="ResourceChartType_ResourceDiff" xml:space="preserve">
+    <value>Recursos - delta</value>
   </data>
-  <data name="Menu_Graph_Material" xml:space="preserve">
-    <value>자재(&amp;M)</value>
+  <data name="ResourceChartType_Material" xml:space="preserve">
+    <value>Materiales</value>
   </data>
-  <data name="Menu_Graph_MaterialDiff" xml:space="preserve">
-    <value>자재(차분)(&amp;A)</value>
+  <data name="ResourceChartType_Experience" xml:space="preserve">
+    <value>Experiencia</value>
   </data>
-  <data name="Menu_Graph_Experience" xml:space="preserve">
-    <value>경험치(&amp;E)</value>
+  <data name="ResourceChartType_ExperienceDiff" xml:space="preserve">
+    <value>Experiencia - delta</value>
   </data>
-  <data name="Menu_Graph_ExperienceDiff" xml:space="preserve">
-    <value>경험치(차분)(&amp;X)</value>
+  <data name="ShowAllData" xml:space="preserve">
+    <value>Mostrar todos los datos</value>
   </data>
-  <data name="Menu_Span" xml:space="preserve">
-    <value>범위(&amp;S)</value>
+  <data name="DivideByDay" xml:space="preserve">
+    <value>Mostrar promedio diario</value>
   </data>
-  <data name="Menu_Option_ShowAllData" xml:space="preserve">
-    <value>전체 데이터를 표시</value>
+  <data name="ResourceChartSpan_MonthFirst" xml:space="preserve">
+    <value>Desde el inicio del mes</value>
   </data>
-  <data name="Menu_Option_DivideByDay" xml:space="preserve">
-    <value>일단위로 평균화</value>
-  </data>
-  <data name="SaveImageDialog" xml:space="preserve">
-    <value>차트를 저장</value>
-  </data>
-  <data name="RecordDataDoesNotExist" xml:space="preserve">
-    <value>기록 데이터가 존재하지 않습니다.
-모항에 한 번 이동해 주세요.</value>
+  <data name="ResourceChartSpan_SeasonFirst" xml:space="preserve">
+    <value>Desde el inicio de la temporada</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>에러</value>
+    <value>Error</value>
+  </data>
+  <data name="SaveImageDialog" xml:space="preserve">
+    <value>Guardar gráfico como</value>
   </data>
   <data name="FailedToSaveResourceChartImage" xml:space="preserve">
-    <value>자원 차트 이미지 보존에 실패했습니다.</value>
+    <value>Error al guardar la imagen del gráfico de recursos</value>
   </data>
-  <data name="WeekFirst" xml:space="preserve">
-    <value>월요일부터 (_E)</value>
+  <data name="ResourceChartType_MaterialDiff" xml:space="preserve">
+    <value>Materiales (diferencia)</value>
   </data>
-  <data name="MonthFirst" xml:space="preserve">
-    <value>월초부터 (_O)</value>
+  <data name="ResourceChartSpan_Day" xml:space="preserve">
+    <value>Día</value>
   </data>
-  <data name="SeasonFirst" xml:space="preserve">
-    <value>시즌 초부터 (_N)</value>
+  <data name="ResourceChartSpan_Week" xml:space="preserve">
+    <value>Semana</value>
   </data>
-  <data name="YearFirst" xml:space="preserve">
-    <value>연초부터 (_R)</value>
+  <data name="ResourceChartSpan_Month" xml:space="preserve">
+    <value>Mes</value>
+  </data>
+  <data name="ResourceChartSpan_Season" xml:space="preserve">
+    <value>3 Meses</value>
+  </data>
+  <data name="ResourceChartSpan_Year" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="ResourceChartSpan_All" xml:space="preserve">
+    <value>Todos los datos</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>Munición</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>Acero</value>
+  </data>
+  <data name="Baux" xml:space="preserve">
+    <value>Bauxita</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>Reparación instantánea</value>
+  </data>
+  <data name="Flamethrower" xml:space="preserve">
+    <value>Construcción instantánea</value>
+  </data>
+  <data name="ImpMat" xml:space="preserve">
+    <value>Material de mejora</value>
+  </data>
+  <data name="DevMat" xml:space="preserve">
+    <value>Material de desarrollo</value>
+  </data>
+  <data name="Experience" xml:space="preserve">
+    <value>Experiencia</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="Option" xml:space="preserve">
+    <value>Opción</value>
+  </data>
+  <data name="ResourceChart" xml:space="preserve">
+    <value>Gráfico de recursos</value>
   </data>
 </root>

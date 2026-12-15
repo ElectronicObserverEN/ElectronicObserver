@@ -32,7 +32,7 @@ using ElectronicObserver.ViewModels.Translations;
 using ElectronicObserver.Window;
 using ElectronicObserver.Window.Dialog;
 using ElectronicObserver.Window.Dialog.QuestTrackerManager;
-using ElectronicObserver.Window.Dialog.ResourceChartWPF;
+using ElectronicObserver.Window.Dialog.ResourceChart;
 using ElectronicObserver.Window.Dialog.VersionInformation;
 using ElectronicObserver.Window.Integrate;
 using ElectronicObserver.Window.Settings;
@@ -741,7 +741,7 @@ public partial class FormMainViewModel : ObservableObject
 	[RelayCommand]
 	private void OpenResourceChart()
 	{
-		new ResourceChartWPF().Show(Window);
+		ResourceChartWindowFactory.Create().Show(App.Current!.MainWindow);
 	}
 
 	[RelayCommand]

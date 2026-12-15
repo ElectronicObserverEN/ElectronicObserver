@@ -530,17 +530,11 @@
   <data name="WinRank" xml:space="preserve">
     <value>戰鬥結果判定</value>
   </data>
-  <data name="AllData" xml:space="preserve">
-    <value>全部(&amp;A)</value>
-  </data>
   <data name="Baux" xml:space="preserve">
     <value>鋁土</value>
   </data>
   <data name="Bucket" xml:space="preserve">
     <value>高速修復材</value>
-  </data>
-  <data name="Day" xml:space="preserve">
-    <value>日(&amp;D)</value>
   </data>
   <data name="DevMat" xml:space="preserve">
     <value>開發資材</value>
@@ -560,23 +554,8 @@
   <data name="Materials" xml:space="preserve">
     <value>資材</value>
   </data>
-  <data name="Month" xml:space="preserve">
-    <value>月份(&amp;M)</value>
-  </data>
-  <data name="ResourceChart" xml:space="preserve">
-    <value>資源圖表</value>
-  </data>
   <data name="Steel" xml:space="preserve">
     <value>鋼材</value>
-  </data>
-  <data name="ThreeMonths" xml:space="preserve">
-    <value>3個月(&amp;S)</value>
-  </data>
-  <data name="Week" xml:space="preserve">
-    <value>週(&amp;W)</value>
-  </data>
-  <data name="Year" xml:space="preserve">
-    <value>年(&amp;Y)</value>
   </data>
   <data name="AerialRecon" xml:space="preserve">
     <value>航空偵查</value>
