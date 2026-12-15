@@ -558,7 +558,6 @@ public partial class SortieRecordViewerViewModel : WindowViewModelBase
 		WriteIndented = true,
 		// keep japanese names readable
 		Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-		Converters = { new JsonStringEnumConverter() },
 	};
 
 	private static async Task SaveJsonFile<TElement>(string path, List<TElement> data)

@@ -10,8 +10,8 @@ public sealed record SortieShipExportModel
 	public required int Condition { get; init; }
 	public required int HpCurrent { get; init; }
 	public required int HpMax { get; init; }
-	public required string Speed { get; init; }
-	public required string Range { get; init; }
+	public required int Speed { get; init; }
+	public required int Range { get; init; }
 	public required SortieShipStatsExportModel TotalStats { get; init; }
 	public required SortieShipStatsExportModel BaseStats { get; init; }
 	public required int Accuracy { get; init; }

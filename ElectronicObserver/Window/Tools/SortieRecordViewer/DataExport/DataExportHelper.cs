@@ -990,8 +990,8 @@ public class DataExportHelper(ElectronicObserverContext db, ToolService toolServ
 		Condition = ship.Condition,
 		HpCurrent = ship.HPCurrent,
 		HpMax = ship.HPMax,
-		Speed = Constants.GetSpeed(ship.Speed),
-		Range = Constants.GetRange(ship.Range),
+		Speed = ship.Speed,
+		Range = ship.Range,
 		TotalStats = new()
 		{
 			Firepower = ship.FirepowerTotal,
