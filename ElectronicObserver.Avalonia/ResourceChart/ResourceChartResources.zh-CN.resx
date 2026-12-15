@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -117,65 +117,98 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Menu_File" xml:space="preserve">
-    <value>파일(&amp;F)</value>
+  <data name="SaveImage" xml:space="preserve">
+    <value>保存图表图像...</value>
   </data>
-  <data name="Menu_File_SaveImage" xml:space="preserve">
-    <value>차트 이미지를 저장(&amp;S)...</value>
+  <data name="ResourceChartType_Resource" xml:space="preserve">
+    <value>资源</value>
   </data>
-  <data name="Menu_Graph" xml:space="preserve">
-    <value>그래프의 선택(&amp;G)</value>
+  <data name="ResourceChartType_ResourceDiff" xml:space="preserve">
+    <value>资源(差值)</value>
   </data>
-  <data name="Menu_Graph_Resource" xml:space="preserve">
-    <value>자원(&amp;R)</value>
+  <data name="ResourceChartType_Material" xml:space="preserve">
+    <value>资材</value>
   </data>
-  <data name="Menu_Graph_ResourceDiff" xml:space="preserve">
-    <value>자원(차분)(&amp;E)</value>
+  <data name="ResourceChartType_MaterialDiff" xml:space="preserve">
+    <value>资材(差值)</value>
   </data>
-  <data name="Menu_Graph_Material" xml:space="preserve">
-    <value>자재(&amp;M)</value>
-  </data>
-  <data name="Menu_Graph_MaterialDiff" xml:space="preserve">
-    <value>자재(차분)(&amp;A)</value>
-  </data>
-  <data name="Menu_Graph_Experience" xml:space="preserve">
-    <value>경험치(&amp;E)</value>
+  <data name="ResourceChartType_Experience" xml:space="preserve">
+    <value>经验值</value>
   </data>
   <data name="Menu_Graph_ExperienceDiff" xml:space="preserve">
-    <value>경험치(차분)(&amp;X)</value>
+    <value>经验值(差值)</value>
   </data>
-  <data name="Menu_Span" xml:space="preserve">
-    <value>범위(&amp;S)</value>
+  <data name="ShowAllData" xml:space="preserve">
+    <value>显示所有数据</value>
   </data>
-  <data name="Menu_Option_ShowAllData" xml:space="preserve">
-    <value>전체 데이터를 표시</value>
-  </data>
-  <data name="Menu_Option_DivideByDay" xml:space="preserve">
-    <value>일단위로 평균화</value>
+  <data name="DivideByDay" xml:space="preserve">
+    <value>显示每日均值</value>
   </data>
   <data name="SaveImageDialog" xml:space="preserve">
-    <value>차트를 저장</value>
+    <value>保存图表</value>
   </data>
   <data name="RecordDataDoesNotExist" xml:space="preserve">
-    <value>기록 데이터가 존재하지 않습니다.
-모항에 한 번 이동해 주세요.</value>
+    <value>记录数据不存在。
+请先移动到母港界面。</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>에러</value>
+    <value>错误</value>
   </data>
   <data name="FailedToSaveResourceChartImage" xml:space="preserve">
-    <value>자원 차트 이미지 보존에 실패했습니다.</value>
+    <value>资源图表图片保存失败。</value>
   </data>
-  <data name="WeekFirst" xml:space="preserve">
-    <value>월요일부터 (_E)</value>
+  <data name="ResourceChartSpan_WeekFirst" xml:space="preserve">
+    <value>从周一开始</value>
   </data>
-  <data name="MonthFirst" xml:space="preserve">
-    <value>월초부터 (_O)</value>
+  <data name="ResourceChartSpan_MonthFirst" xml:space="preserve">
+    <value>从月初开始</value>
   </data>
-  <data name="SeasonFirst" xml:space="preserve">
-    <value>시즌 초부터 (_N)</value>
+  <data name="ResourceChartSpan_SeasonFirst" xml:space="preserve">
+    <value>从季初开始</value>
   </data>
-  <data name="YearFirst" xml:space="preserve">
-    <value>연초부터 (_R)</value>
+  <data name="ResourceChartSpan_YearFirst" xml:space="preserve">
+    <value>从年初开始</value>
+  </data>
+  <data name="ResourceChartSpan_Week" xml:space="preserve">
+    <value>周</value>
+  </data>
+  <data name="ResourceChartSpan_Season" xml:space="preserve">
+    <value>季度</value>
+  </data>
+  <data name="ResourceChartSpan_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>弹药</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>钢材</value>
+  </data>
+  <data name="Baux" xml:space="preserve">
+    <value>铝土</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>高速修复材</value>
+  </data>
+  <data name="DevMat" xml:space="preserve">
+    <value>开发资材</value>
+  </data>
+  <data name="ImpMat" xml:space="preserve">
+    <value>改修资材</value>
+  </data>
+  <data name="Experience" xml:space="preserve">
+    <value>经验值</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="Option" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="ResourceChart" xml:space="preserve">
+    <value>资源图表</value>
   </data>
 </root>

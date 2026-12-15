@@ -528,17 +528,11 @@ Alcance: {20} / Velocidad: {21}
   <data name="WinRank" xml:space="preserve">
     <value>Rango de batalla</value>
   </data>
-  <data name="AllData" xml:space="preserve">
-    <value>Todos los datos (\&amp;A)</value>
-  </data>
   <data name="Baux" xml:space="preserve">
     <value>Bauxita</value>
   </data>
   <data name="Bucket" xml:space="preserve">
     <value>Reparación instantánea</value>
-  </data>
-  <data name="Day" xml:space="preserve">
-    <value>Día (\&amp;D)</value>
   </data>
   <data name="DevMat" xml:space="preserve">
     <value>Material de desarrollo</value>
@@ -558,23 +552,8 @@ Alcance: {20} / Velocidad: {21}
   <data name="Materials" xml:space="preserve">
     <value>Materiales</value>
   </data>
-  <data name="Month" xml:space="preserve">
-    <value>Mes (&amp;M)</value>
-  </data>
-  <data name="ResourceChart" xml:space="preserve">
-    <value>Gráfico de recursos</value>
-  </data>
   <data name="Steel" xml:space="preserve">
     <value>Acero</value>
-  </data>
-  <data name="ThreeMonths" xml:space="preserve">
-    <value>3 Meses (&amp;S)</value>
-  </data>
-  <data name="Week" xml:space="preserve">
-    <value>&amp;Semana</value>
-  </data>
-  <data name="Year" xml:space="preserve">
-    <value>&amp;Año</value>
   </data>
   <data name="AerialRecon" xml:space="preserve">
     <value>Reconocimiento aéreo</value>

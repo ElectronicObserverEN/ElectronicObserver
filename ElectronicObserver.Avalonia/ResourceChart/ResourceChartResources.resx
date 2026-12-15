@@ -97,40 +97,31 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Menu_File" xml:space="preserve">
-    <value>ファイル(&amp;F)</value>
+  <data name="SaveImage" xml:space="preserve">
+    <value>チャート画像を保存...</value>
   </data>
-  <data name="Menu_File_SaveImage" xml:space="preserve">
-    <value>チャート画像を保存(&amp;S)...</value>
+  <data name="ResourceChartType_Resource" xml:space="preserve">
+    <value>資源</value>
   </data>
-  <data name="Menu_Graph" xml:space="preserve">
-    <value>グラフの選択(&amp;G)</value>
+  <data name="ResourceChartType_ResourceDiff" xml:space="preserve">
+    <value>資源(差分)</value>
   </data>
-  <data name="Menu_Graph_Resource" xml:space="preserve">
-    <value>資源(&amp;R)</value>
+  <data name="ResourceChartType_Material" xml:space="preserve">
+    <value>資材</value>
   </data>
-  <data name="Menu_Graph_ResourceDiff" xml:space="preserve">
-    <value>資源(差分)(&amp;E)</value>
+  <data name="ResourceChartType_MaterialDiff" xml:space="preserve">
+    <value>資材(差分)</value>
   </data>
-  <data name="Menu_Graph_Material" xml:space="preserve">
-    <value>資材(&amp;M)</value>
-  </data>
-  <data name="Menu_Graph_MaterialDiff" xml:space="preserve">
-    <value>資材(差分)(&amp;A)</value>
-  </data>
-  <data name="Menu_Graph_Experience" xml:space="preserve">
-    <value>経験値(&amp;E)</value>
+  <data name="ResourceChartType_Experience" xml:space="preserve">
+    <value>経験値</value>
   </data>
   <data name="Menu_Graph_ExperienceDiff" xml:space="preserve">
-    <value>経験値(差分)(&amp;X)</value>
+    <value>経験値(差分)</value>
   </data>
-  <data name="Menu_Span" xml:space="preserve">
-    <value>範囲(&amp;S)</value>
-  </data>
-  <data name="Menu_Option_ShowAllData" xml:space="preserve">
+  <data name="ShowAllData" xml:space="preserve">
     <value>全てのデータを表示する</value>
   </data>
-  <data name="Menu_Option_DivideByDay" xml:space="preserve">
+  <data name="DivideByDay" xml:space="preserve">
     <value>日単位で平均化</value>
   </data>
   <data name="SaveImageDialog" xml:space="preserve">
@@ -146,16 +137,73 @@
   <data name="FailedToSaveResourceChartImage" xml:space="preserve">
     <value>資源チャート画像の保存に失敗しました。</value>
   </data>
-  <data name="WeekFirst" xml:space="preserve">
-    <value>月曜から (_E)</value>
+  <data name="ResourceChartSpan_WeekFirst" xml:space="preserve">
+    <value>月曜から</value>
   </data>
-  <data name="MonthFirst" xml:space="preserve">
-    <value>月初から (_O)</value>
+  <data name="ResourceChartSpan_MonthFirst" xml:space="preserve">
+    <value>月初から</value>
   </data>
-  <data name="SeasonFirst" xml:space="preserve">
-    <value>3ヵ月の初めから (_N)</value>
+  <data name="ResourceChartSpan_SeasonFirst" xml:space="preserve">
+    <value>3ヵ月の初めから</value>
   </data>
-  <data name="YearFirst" xml:space="preserve">
-    <value>年初から (_R)</value>
+  <data name="ResourceChartSpan_YearFirst" xml:space="preserve">
+    <value>年初から</value>
+  </data>
+  <data name="ResourceChartSpan_Day" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="ResourceChartSpan_Week" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="ResourceChartSpan_Month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="ResourceChartSpan_Season" xml:space="preserve">
+    <value>3ヵ月</value>
+  </data>
+  <data name="ResourceChartSpan_Year" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="ResourceChartSpan_All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>燃料</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>弾薬</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>鋼材</value>
+  </data>
+  <data name="Baux" xml:space="preserve">
+    <value>ボーキ</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>高速修復材</value>
+  </data>
+  <data name="Flamethrower" xml:space="preserve">
+    <value>高速建造材</value>
+  </data>
+  <data name="ImpMat" xml:space="preserve">
+    <value>改修資材</value>
+  </data>
+  <data name="DevMat" xml:space="preserve">
+    <value>開発資材</value>
+  </data>
+  <data name="Experience" xml:space="preserve">
+    <value>経験値</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Option" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="ResourceChart" xml:space="preserve">
+    <value>資源チャート</value>
   </data>
 </root>
