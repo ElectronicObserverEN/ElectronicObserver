@@ -11,7 +11,7 @@ public static class Converters
 		ResourceChartType.Material => ResourceChartResources.ResourceChartType_Material,
 		ResourceChartType.MaterialDiff => ResourceChartResources.ResourceChartType_MaterialDiff,
 		ResourceChartType.Experience => ResourceChartResources.ResourceChartType_Experience,
-		ResourceChartType.ExperienceDiff => ResourceChartResources.ResourceChartType_ResourceDiff,
+		ResourceChartType.ExperienceDiff => ResourceChartResources.ResourceChartType_ExperienceDiff,
 
 		_ => "???",
 	};

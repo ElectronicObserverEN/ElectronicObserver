@@ -135,7 +135,7 @@
   <data name="ResourceChartType_Experience" xml:space="preserve">
     <value>经验值</value>
   </data>
-  <data name="Menu_Graph_ExperienceDiff" xml:space="preserve">
+  <data name="ResourceChartType_ExperienceDiff" xml:space="preserve">
     <value>经验值(差值)</value>
   </data>
   <data name="ShowAllData" xml:space="preserve">
