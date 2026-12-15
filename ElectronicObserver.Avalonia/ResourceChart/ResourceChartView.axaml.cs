@@ -455,6 +455,7 @@ public partial class ResourceChartView : UserControl
 
 			if (file?.TryGetLocalPath() is string path)
 			{
+				Tooltip.IsVisible = false;
 				Plot.Save(path, 1200, 800);
 			}
 		}
