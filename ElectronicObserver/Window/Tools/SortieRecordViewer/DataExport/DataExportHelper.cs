@@ -1022,7 +1022,7 @@ public class DataExportHelper(ElectronicObserverContext db, ToolService toolServ
 		ExpansionSlot = ship.ExpansionSlotInstance switch
 		{
 			null => null,
-			IEquipmentData equipment => MakeSortieShipEquipment(equipment, null),
+			{ } equipment => MakeSortieShipEquipment(equipment, null),
 		},
 	};
 
