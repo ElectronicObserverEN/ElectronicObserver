@@ -4,8 +4,8 @@ namespace ElectronicObserver.Window.Tools.SortieRecordViewer.DataExport;
 
 public sealed record SortieShipEquipmentExportModel
 {
-	public required int? Id { get; init; }
-	public required int? Level { get; init; }
+	public required int Id { get; init; }
+	public required int Level { get; init; }
 
 	/// <summary>
 	/// Only set when <see cref="Aircraft"/> is set.

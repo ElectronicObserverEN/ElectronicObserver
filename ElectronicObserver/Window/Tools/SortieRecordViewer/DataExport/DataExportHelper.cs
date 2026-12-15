@@ -1016,9 +1016,11 @@ public class DataExportHelper(ElectronicObserverContext db, ToolService toolServ
 		},
 		Accuracy = ship.AccuracyTotal,
 		Bombing = ship.BomberTotal,
-		Equipment = Enumerable.Range(0, ship.SlotSize)
-			.Select(i => MakeSortieShipEquipment(ship.SlotInstance.ElementAtOrDefault(i), ship.Aircraft.ElementAtOrDefault(i)))
+		Equipment = ship.SlotInstance
+			.OfType<IEquipmentData>()
+			.Select((eq, index)=> MakeSortieShipEquipment(eq, ship.Aircraft.ElementAtOrDefault(index)))
 			.ToList(),
+
 		ExpansionSlot = ship.ExpansionSlotInstance switch
 		{
 			null => null,
@@ -1026,16 +1028,16 @@ public class DataExportHelper(ElectronicObserverContext db, ToolService toolServ
 		},
 	};
 
-	private static SortieShipEquipmentExportModel MakeSortieShipEquipment(IEquipmentData? equipment, int? aircraft)
+	private static SortieShipEquipmentExportModel MakeSortieShipEquipment(IEquipmentData equipment, int? aircraft)
 	{
 		// aircraft count and proficiency are only relevant for slots that carry planes
-		bool hasAircraft = aircraft is > 0;
+		bool hasAircraft = aircraft > 0;
 
 		return new()
 		{
-			Id = (int?)equipment?.EquipmentId,
-			Level = equipment?.Level,
-			AircraftLevel = hasAircraft ? equipment?.AircraftLevel : null,
+			Id = (int)equipment.EquipmentId,
+			Level = equipment.Level,
+			AircraftLevel = hasAircraft ? equipment.AircraftLevel : null,
 			Aircraft = hasAircraft ? aircraft : null,
 		};
 	}
