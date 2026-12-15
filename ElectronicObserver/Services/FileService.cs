@@ -228,4 +228,25 @@ public class FileService
 			_ => null,
 		};
 	}
+
+	public string? ExportJson(string? path)
+	{
+		if (string.IsNullOrEmpty(path))
+		{
+			path = Directory.GetCurrentDirectory();
+		}
+
+		SaveFileDialog dialog = new()
+		{
+			Filter = "JSON|*.json|File|*",
+			DefaultExt = ".json",
+			InitialDirectory = path,
+		};
+
+		return dialog.ShowDialog(MainWindow) switch
+		{
+			true => dialog.FileName,
+			_ => null,
+		};
+	}
 }

@@ -2,10 +2,14 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -422,11 +426,45 @@ public partial class SortieRecordViewerViewModel : WindowViewModelBase
 			cancellationToken);
 	}
 
+	[RelayCommand(IncludeCancelCommand = true)]
+	private async Task ExportSortieShips(CancellationToken cancellationToken)
+	{
+		await ExportData(
+			DataExportHelper.SortieShips,
+			ExportSortieShipsCancelCommand,
+			() => FileService.ExportJson(Configuration.Config.Life.CsvExportPath),
+			SaveJsonFile,
+			CsvExportResources.JsonWasSavedSuccessfully,
+			CsvExportResources.FailedToSaveJson,
+			cancellationToken);
+	}
+
 	private async Task ExportCsv<TMap, TElement>(
 		Func<ObservableCollection<SortieRecordViewModel>, ExportFilterViewModel?, ExportProgressViewModel, CancellationToken, Task<List<TElement>>> processData,
 		ICommand cancellationCommand,
 		CancellationToken cancellationToken = default
 	) where TMap : CsvExportMap<TElement>, new()
+	{
+		await ExportData(
+			processData,
+			cancellationCommand,
+			() => FileService.ExportCsv(Configuration.Config.Life.CsvExportPath),
+			SaveCsvFile<TMap, TElement>,
+			CsvExportResources.CsvWasSavedSuccessfully,
+			CsvExportResources.FailedToSaveCsv,
+			cancellationToken);
+	}
+
+	[SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters", Justification = "Shared by all exports")]
+	private async Task ExportData<TElement>(
+		Func<ObservableCollection<SortieRecordViewModel>, ExportFilterViewModel?, ExportProgressViewModel, CancellationToken, Task<List<TElement>>> processData,
+		ICommand cancellationCommand,
+		Func<string?> selectPath,
+		Func<string, List<TElement>, Task> saveFile,
+		string successMessage,
+		string failureMessage,
+		CancellationToken cancellationToken = default
+	)
 	{
 		await App.Current!.Dispatcher.BeginInvoke(async () =>
 		{
@@ -441,7 +479,7 @@ public partial class SortieRecordViewerViewModel : WindowViewModelBase
 				_ = await ContentDialogService.ShowExportFilterAsync(ExportFilter);
 			}
 
-			string? path = FileService.ExportCsv(Configuration.Config.Life.CsvExportPath);
+			string? path = selectPath();
 
 			if (string.IsNullOrEmpty(path)) return;
 
@@ -465,8 +503,8 @@ public partial class SortieRecordViewerViewModel : WindowViewModelBase
 			{
 				if (processDataTask.IsCompleted)
 				{
-					List<TElement> dayShellingData = await processDataTask;
-					await SaveCsvFile<TMap, TElement>(path, dayShellingData);
+					List<TElement> data = await processDataTask;
+					await saveFile(path, data);
 				}
 				else
 				{
@@ -477,20 +515,20 @@ public partial class SortieRecordViewerViewModel : WindowViewModelBase
 
 				if (ContentDialogService is not null)
 				{
-					StatusBarText = CsvExportResources.CsvWasSavedSuccessfully;
+					StatusBarText = successMessage;
 				}
 			}
 			catch (Exception e)
 			{
 				if (ContentDialogService is not null)
 				{
-					await ContentDialogService.ShowNotificationAsync($"{CsvExportResources.FailedToSaveCsv}: {e.Message}{e.StackTrace}");
+					await ContentDialogService.ShowNotificationAsync($"{failureMessage}: {e.Message}{e.StackTrace}");
 				}
 			}
 		});
 	}
 
-	private static async Task SaveCsvFile<TMap, TElement>(string path, IEnumerable<TElement> data)
+	private static async Task SaveCsvFile<TMap, TElement>(string path, List<TElement> data)
 		where TMap : CsvExportMap<TElement>, new()
 	{
 		CsvWriterOptions config = new()
@@ -513,6 +551,20 @@ public partial class SortieRecordViewerViewModel : WindowViewModelBase
 		CsvRecordWriter.Register(_ => new TMap());
 		await csv.WriteRecordsAsync(data);
 		await csv.FlushAsync();
+	}
+
+	private static JsonSerializerOptions JsonExportOptions { get; } = new()
+	{
+		WriteIndented = true,
+		// keep japanese names readable
+		Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+		Converters = { new JsonStringEnumConverter() },
+	};
+
+	private static async Task SaveJsonFile<TElement>(string path, List<TElement> data)
+	{
+		await using FileStream stream = File.Create(path);
+		await JsonSerializer.SerializeAsync(stream, data, JsonExportOptions);
 	}
 
 	[RelayCommand]
