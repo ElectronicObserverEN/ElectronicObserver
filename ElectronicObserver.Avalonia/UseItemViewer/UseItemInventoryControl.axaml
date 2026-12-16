@@ -11,25 +11,27 @@
 	x:DataType="useItemViewer:UseItem"
 	mc:Ignorable="d"
 	>
-	<Grid>
-		<controls:UseItemIcon
-			Width="75"
-			Height="75"
-			IconType="{Binding Id}"
-			/>
-
-		<Grid
-			x:Name="NumberGrid"
-			HorizontalAlignment="Right"
-			VerticalAlignment="Bottom"
-			>
-			<Image x:Name="CountBackgroundImage" />
-			<TextBlock
-				HorizontalAlignment="Center"
-				VerticalAlignment="Center"
-				FontSize="22"
-				Text="{Binding Count}"
+	<Border Background="Transparent" ToolTip.Tip="{Binding Id, Converter={x:Static useItemViewer:Converters.ItemDisplayConverter}}">
+		<Grid>
+			<controls:UseItemIcon
+				Width="75"
+				Height="75"
+				IconType="{Binding Id}"
 				/>
+
+			<Grid
+				x:Name="NumberGrid"
+				HorizontalAlignment="Right"
+				VerticalAlignment="Bottom"
+				>
+				<Image x:Name="CountBackgroundImage" />
+				<TextBlock
+					HorizontalAlignment="Center"
+					VerticalAlignment="Center"
+					FontSize="22"
+					Text="{Binding Count}"
+					/>
+			</Grid>
 		</Grid>
-	</Grid>
+	</Border>
 </UserControl>

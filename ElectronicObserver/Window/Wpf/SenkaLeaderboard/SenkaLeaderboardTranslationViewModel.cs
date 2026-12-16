@@ -1,4 +1,5 @@
-﻿using ElectronicObserver.ViewModels.Translations;
+﻿using ElectronicObserver.Avalonia.UseItemViewer;
+using ElectronicObserver.ViewModels.Translations;
 
 namespace ElectronicObserver.Window.Wpf.SenkaLeaderboard;
 
@@ -11,6 +12,6 @@ public class SenkaLeaderboardTranslationViewModel : TranslationBaseViewModel
 	public string Rank => SenkaLeaderboardResources.Rank;
 	public string Admiral => SenkaLeaderboardResources.Admiral;
 	public string Senka => SenkaViewerResources.Senka;
-	public string Medal => HeadquartersResources.ItemNameFirstClassMedal;
+	public string Medal => UseItemResources.FirstClassMedal;
 	public string AdmiralComment => SenkaLeaderboardResources.AdmiralComment;
 }

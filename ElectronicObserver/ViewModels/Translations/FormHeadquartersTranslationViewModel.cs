@@ -1,4 +1,6 @@
-﻿namespace ElectronicObserver.ViewModels.Translations;
+﻿using ElectronicObserver.Avalonia.UseItemViewer;
+
+namespace ElectronicObserver.ViewModels.Translations;
 
 public class FormHeadquartersTranslationViewModel : TranslationBaseViewModel
 {
@@ -9,15 +11,15 @@ public class FormHeadquartersTranslationViewModel : TranslationBaseViewModel
 	public string ItemNameHQLevel => HeadquartersResources.ItemNameHQLevel;
 	public string ItemNameShipSlots => HeadquartersResources.ItemNameShipSlots;
 	public string ItemNameEquipmentSlots => HeadquartersResources.ItemNameEquipmentSlots;
-	public string ItemNameInstantRepair => HeadquartersResources.ItemNameInstantRepair;
-	public string ItemNameInstantConstruction => HeadquartersResources.ItemNameInstantConstruction;
-	public string ItemNameDevelopmentMaterial => HeadquartersResources.ItemNameDevelopmentMaterial;
-	public string ItemNameImproveMaterial => HeadquartersResources.ItemNameImproveMaterial;
-	public string ItemNameFurnitureCoin => HeadquartersResources.ItemNameFurnitureCoin;
-	public string ItemNameFuel => HeadquartersResources.ItemNameFuel;
-	public string ItemNameAmmo => HeadquartersResources.ItemNameAmmo;
-	public string ItemNameSteel => HeadquartersResources.ItemNameSteel;
-	public string ItemNameBauxite => HeadquartersResources.ItemNameBauxite;
+	public string ItemNameInstantRepair => UseItemResources.InstantRepair;
+	public string ItemNameInstantConstruction => UseItemResources.InstantConstruction;
+	public string ItemNameDevelopmentMaterial => UseItemResources.DevelopmentMaterial;
+	public string ItemNameImproveMaterial => UseItemResources.ImproveMaterial;
+	public string ItemNameFurnitureCoin => UseItemResources.FurnitureCoin;
+	public string ItemNameFuel => UseItemResources.Fuel;
+	public string ItemNameAmmo => UseItemResources.Ammo;
+	public string ItemNameSteel => UseItemResources.Steel;
+	public string ItemNameBauxite => UseItemResources.Bauxite;
 	public string ItemNameOtherItem => HeadquartersResources.ItemNameOtherItem;
 
 	public string AdmiralNameToolTipSortie => HeadquartersResources.AdmiralNameToolTipSortie;
@@ -42,10 +44,10 @@ public class FormHeadquartersTranslationViewModel : TranslationBaseViewModel
 	public string UnknownItem => HeadquartersResources.UnknownItem;
 	public string ListOfOwnedItems => HeadquartersResources.ListOfOwnedItems;
 
-	public string Rice => HeadquartersResources.Rice;
-	public string Umeboshi => HeadquartersResources.Umeboshi;
-	public string Nori => HeadquartersResources.Nori;
-	public string Tea => HeadquartersResources.Tea;
+	public string Rice => UseItemResources.Rice;
+	public string Umeboshi => UseItemResources.Umeboshi;
+	public string Nori => UseItemResources.Nori;
+	public string Tea => UseItemResources.Tea;
 
 	public string Sanma => HeadquartersResources.Sanma;
 	public string Iwashi => HeadquartersResources.Iwashi;
