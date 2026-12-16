@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InstantRepair" xml:space="preserve">
+    <value>고속 수복재</value>
+  </data>
+  <data name="InstantConstruction" xml:space="preserve">
+    <value>고속 건조재</value>
+  </data>
+  <data name="DevelopmentMaterial" xml:space="preserve">
+    <value>개발 자재</value>
+  </data>
+  <data name="ImproveMaterial" xml:space="preserve">
+    <value>개수 자재</value>
+  </data>
+  <data name="FurnitureCoin" xml:space="preserve">
+    <value>가구 코인</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>연료</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>탄약</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>강재</value>
+  </data>
+  <data name="Bauxite" xml:space="preserve">
+    <value>보크사이트</value>
+  </data>
+  <data name="ActionReport" xml:space="preserve">
+    <value>전투 상세</value>
+  </data>
+  <data name="CannedSaury" xml:space="preserve">
+    <value>꽁치 통조림</value>
+  </data>
+  <data name="CombatRation" xml:space="preserve">
+    <value>전투 식량</value>
+  </data>
+  <data name="CombatRationSpecialOnigiri" xml:space="preserve">
+    <value>전투 식량(특별한 주먹밥)</value>
+  </data>
+  <data name="ConstructionBattalion" xml:space="preserve">
+    <value>설영대</value>
+  </data>
+  <data name="DecorationMaterial" xml:space="preserve">
+    <value>장식 재료</value>
+  </data>
+  <data name="DockKey" xml:space="preserve">
+    <value>도크 개방 열쇠</value>
+  </data>
+  <data name="EmergencyRepairMaterial" xml:space="preserve">
+    <value>긴급 수리 자재</value>
+  </data>
+  <data name="FirstClassMedal" xml:space="preserve">
+    <value>갑종 훈장</value>
+  </data>
+  <data name="FurnitureBoxLarge" xml:space="preserve">
+    <value>가구 상자（대）</value>
+  </data>
+  <data name="FurnitureBoxMedium" xml:space="preserve">
+    <value>가구 상자（중）</value>
+  </data>
+  <data name="FurnitureBoxSmall" xml:space="preserve">
+    <value>가구 상자（소）</value>
+  </data>
+  <data name="FurnitureFairy" xml:space="preserve">
+    <value>특주 가구 장인</value>
+  </data>
+  <data name="HeadquartersPersonnel" xml:space="preserve">
+    <value>사령부 요원</value>
+  </data>
+  <data name="Hishimochi" xml:space="preserve">
+    <value>히시모치</value>
+  </data>
+  <data name="HoushouDinnerTicket" xml:space="preserve">
+    <value>호쇼씨의 저녁 식권</value>
+  </data>
+  <data name="MarriageRingAndPapers" xml:space="preserve">
+    <value>서류와 반지</value>
+  </data>
+  <data name="Medals" xml:space="preserve">
+    <value>훈장</value>
+  </data>
+  <data name="MoraleFoodIrako" xml:space="preserve">
+    <value>급양함「이라코」</value>
+  </data>
+  <data name="MoraleFoodMamiya" xml:space="preserve">
+    <value>급양함「마미야」</value>
+  </data>
+  <data name="NeTypeEngine" xml:space="preserve">
+    <value>네식 엔진</value>
+  </data>
+  <data name="NewModelAircraftBlueprint" xml:space="preserve">
+    <value>신형 항공기 설계도</value>
+  </data>
+  <data name="NewModelArmamentMaterials" xml:space="preserve">
+    <value>신형 병장 자재</value>
+  </data>
+  <data name="NewModelArtilleryArmamentMaterials" xml:space="preserve">
+    <value>신형포공병장자재</value>
+  </data>
+  <data name="NewModelAviationArmamentMaterials" xml:space="preserve">
+    <value>신형 항공병장 자재</value>
+  </data>
+  <data name="NewModelRocketDevelopmentMaterials" xml:space="preserve">
+    <value>신형분진장비개발자재</value>
+  </data>
+  <data name="PortExpensionSet" xml:space="preserve">
+    <value>모항 확장</value>
+  </data>
+  <data name="PresentBox" xml:space="preserve">
+    <value>선물 상자</value>
+  </data>
+  <data name="PrototypeFlightDeckCatapult" xml:space="preserve">
+    <value>시제 갑판용 캐터펄트</value>
+  </data>
+  <data name="ReinforcementExpansion" xml:space="preserve">
+    <value>보강 증설</value>
+  </data>
+  <data name="RemodelBlueprints" xml:space="preserve">
+    <value>개장 설계도</value>
+  </data>
+  <data name="RepairGoddess" xml:space="preserve">
+    <value>응급 수리 여신</value>
+  </data>
+  <data name="RepairTeam" xml:space="preserve">
+    <value>응급 수리 요원</value>
+  </data>
+  <data name="Sardine" xml:space="preserve">
+    <value>정어리</value>
+  </data>
+  <data name="Saury" xml:space="preserve">
+    <value>꽁치</value>
+  </data>
+  <data name="SetsubunBeans" xml:space="preserve">
+    <value>절분 콩</value>
+  </data>
+  <data name="ShoGoMedal" xml:space="preserve">
+    <value>쇼고 훈장</value>
+  </data>
+  <data name="SkilledCrewMember" xml:space="preserve">
+    <value>숙련 탑승원</value>
+  </data>
+  <data name="StraitMedal" xml:space="preserve">
+    <value>해협 훈장</value>
+  </data>
+  <data name="SubmarineSupplyMaterials" xml:space="preserve">
+    <value>잠수함 보급 물자</value>
+  </data>
+  <data name="UnderwayReplenishment" xml:space="preserve">
+    <value>해상 보급</value>
+  </data>
+  <data name="ValentineChocolate" xml:space="preserve">
+    <value>칸무스에게 받은 초콜릿</value>
+  </data>
+  <data name="XmasSelectGiftBox" xml:space="preserve">
+    <value>크리스마스 특별 선물 상자</value>
+  </data>
+  <data name="Rice" xml:space="preserve">
+    <value>쌀</value>
+  </data>
+  <data name="Umeboshi" xml:space="preserve">
+    <value>우메보시</value>
+  </data>
+  <data name="Nori" xml:space="preserve">
+    <value>김</value>
+  </data>
+  <data name="Tea" xml:space="preserve">
+    <value>차</value>
+  </data>
+  <data name="WhiteSash" xml:space="preserve">
+    <value>흰색 어깨띠</value>
+  </data>
+  <data name="Pumpkin" xml:space="preserve">
+    <value>호박</value>
+  </data>
+  <data name="TeruTeruBozu" xml:space="preserve">
+    <value>테루테루 보즈</value>
+  </data>
+  <data name="SeaColoredRibbon" xml:space="preserve">
+    <value>바다색 리본</value>
+  </data>
+  <data name="LatestOverseasWarshipTechnology" xml:space="preserve">
+    <value>해외함 최신 기술</value>
+  </data>
+  <data name="NightSkilledCrewMember" xml:space="preserve">
+    <value>야간 숙련 탑승원</value>
+  </data>
+  <data name="SpecialAviationRation" xml:space="preserve">
+    <value>항공대 특별증식</value>
+  </data>
+</root>

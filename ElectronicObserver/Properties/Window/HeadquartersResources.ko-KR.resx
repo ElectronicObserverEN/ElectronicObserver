@@ -180,36 +180,6 @@
   <data name="ItemNameEquipmentSlots" xml:space="preserve">
     <value>장비 수</value>
   </data>
-  <data name="ItemNameInstantRepair" xml:space="preserve">
-    <value>고속 수복재</value>
-  </data>
-  <data name="ItemNameInstantConstruction" xml:space="preserve">
-    <value>고속 건조재</value>
-  </data>
-  <data name="ItemNameDevelopmentMaterial" xml:space="preserve">
-    <value>개발 자재</value>
-  </data>
-  <data name="ItemNameImproveMaterial" xml:space="preserve">
-    <value>개수 자재</value>
-  </data>
-  <data name="ItemNameFurnitureCoin" xml:space="preserve">
-    <value>가구 코인</value>
-  </data>
-  <data name="ItemNameFuel" xml:space="preserve">
-    <value>연료</value>
-  </data>
-  <data name="ItemNameAmmo" xml:space="preserve">
-    <value>탄약</value>
-  </data>
-  <data name="ItemNameSteel" xml:space="preserve">
-    <value>강재</value>
-  </data>
-  <data name="ItemNameBauxite" xml:space="preserve">
-    <value>보크사이트</value>
-  </data>
-  <data name="ItemNameOtherItem" xml:space="preserve">
-    <value>임의 아이템</value>
-  </data>
   <data name="AdmiralNameToolTipSortie" xml:space="preserve">
     <value>출격 횟수: {0} / 출격 승리: {1} ({2:p2}) / 출격 패배: {3}</value>
   </data>
@@ -266,18 +236,6 @@
   <data name="UnknownItem" xml:space="preserve">
     <value>불명의 아이템 (ID: {0})</value>
   </data>
-  <data name="Rice" xml:space="preserve">
-    <value>쌀</value>
-  </data>
-  <data name="Umeboshi" xml:space="preserve">
-    <value>우메보시</value>
-  </data>
-  <data name="Nori" xml:space="preserve">
-    <value>김</value>
-  </data>
-  <data name="Tea" xml:space="preserve">
-    <value>차</value>
-  </data>
   <data name="Sanma" xml:space="preserve">
     <value>꽁치</value>
   </data>
@@ -290,147 +248,6 @@
   <data name="WrappingOffset" xml:space="preserve">
     <value>접기 오프셋</value>
   </data>
-  <data name="ItemNameActionReport" xml:space="preserve">
-    <value>전투 상세</value>
-  </data>
-  <data name="ItemNameCannedSaury" xml:space="preserve">
-    <value>꽁치 통조림</value>
-  </data>
-  <data name="ItemNameCombatRation" xml:space="preserve">
-    <value>전투 식량</value>
-  </data>
-  <data name="ItemNameCombatRationSpecialOnigiri" xml:space="preserve">
-    <value>전투 식량(특별한 주먹밥)</value>
-  </data>
-  <data name="ItemNameConstructionBattalion" xml:space="preserve">
-    <value>설영대</value>
-  </data>
-  <data name="ItemNameDecorationMaterial" xml:space="preserve">
-    <value>장식 재료</value>
-  </data>
-  <data name="ItemNameDockKey" xml:space="preserve">
-    <value>도크 개방 열쇠</value>
-  </data>
-  <data name="ItemNameEmergencyRepairMaterial" xml:space="preserve">
-    <value>긴급 수리 자재</value>
-  </data>
-  <data name="ItemNameFirstClassMedal" xml:space="preserve">
-    <value>갑종 훈장</value>
-  </data>
-  <data name="ItemNameFurnitureBoxLarge" xml:space="preserve">
-    <value>가구 상자（대）</value>
-  </data>
-  <data name="ItemNameFurnitureBoxMedium" xml:space="preserve">
-    <value>가구 상자（중）</value>
-  </data>
-  <data name="ItemNameFurnitureBoxSmall" xml:space="preserve">
-    <value>가구 상자（소）</value>
-  </data>
-  <data name="ItemNameFurnitureFairy" xml:space="preserve">
-    <value>특주 가구 장인</value>
-  </data>
-  <data name="ItemNameHeadquartersPersonnel" xml:space="preserve">
-    <value>사령부 요원</value>
-  </data>
-  <data name="ItemNameHishimochi" xml:space="preserve">
-    <value>히시모치</value>
-  </data>
-  <data name="ItemNameHoushouDinnerTicket" xml:space="preserve">
-    <value>호쇼씨의 저녁 식권</value>
-  </data>
-  <data name="ItemNameMarriageRingAndPapers" xml:space="preserve">
-    <value>서류와 반지</value>
-  </data>
-  <data name="ItemNameMedals" xml:space="preserve">
-    <value>훈장</value>
-  </data>
-  <data name="ItemNameMoraleFoodIrako" xml:space="preserve">
-    <value>급양함「이라코」</value>
-  </data>
-  <data name="ItemNameMoraleFoodMamiya" xml:space="preserve">
-    <value>급양함「마미야」</value>
-  </data>
-  <data name="ItemNameNeTypeEngine" xml:space="preserve">
-    <value>네식 엔진</value>
-  </data>
-  <data name="ItemNameNewModelAircraftBlueprint" xml:space="preserve">
-    <value>신형 항공기 설계도</value>
-  </data>
-  <data name="ItemNameNewModelArmamentMaterials" xml:space="preserve">
-    <value>신형 병장 자재</value>
-  </data>
-  <data name="ItemNameNewModelArtilleryArmamentMaterials" xml:space="preserve">
-    <value>신형포공병장자재</value>
-  </data>
-  <data name="ItemNameNewModelAviationArmamentMaterials" xml:space="preserve">
-    <value>신형 항공병장 자재</value>
-  </data>
-  <data name="ItemNameNewModelRocketDevelopmentMaterials" xml:space="preserve">
-    <value>신형분진장비개발자재</value>
-  </data>
-  <data name="ItemNamePortExpensionSet" xml:space="preserve">
-    <value>모항 확장</value>
-  </data>
-  <data name="ItemNamePresentBox" xml:space="preserve">
-    <value>선물 상자</value>
-  </data>
-  <data name="ItemNamePrototypeFlightDeckCatapult" xml:space="preserve">
-    <value>시제 갑판용 캐터펄트</value>
-  </data>
-  <data name="ItemNameReinforcementExpansion" xml:space="preserve">
-    <value>보강 증설</value>
-  </data>
-  <data name="ItemNameRemodelBlueprints" xml:space="preserve">
-    <value>개장 설계도</value>
-  </data>
-  <data name="ItemNameRepairGoddess" xml:space="preserve">
-    <value>응급 수리 여신</value>
-  </data>
-  <data name="ItemNameRepairTeam" xml:space="preserve">
-    <value>응급 수리 요원</value>
-  </data>
-  <data name="ItemNameSardine" xml:space="preserve">
-    <value>정어리</value>
-  </data>
-  <data name="ItemNameSaury" xml:space="preserve">
-    <value>꽁치</value>
-  </data>
-  <data name="ItemNameSetsubunBeans" xml:space="preserve">
-    <value>절분 콩</value>
-  </data>
-  <data name="ItemNameShoGoMedal" xml:space="preserve">
-    <value>쇼고 훈장</value>
-  </data>
-  <data name="ItemNameSkilledCrewMember" xml:space="preserve">
-    <value>숙련 탑승원</value>
-  </data>
-  <data name="ItemNameStraitMedal" xml:space="preserve">
-    <value>해협 훈장</value>
-  </data>
-  <data name="ItemNameSubmarineSupplyMaterials" xml:space="preserve">
-    <value>잠수함 보급 물자</value>
-  </data>
-  <data name="ItemNameUnderwayReplenishment" xml:space="preserve">
-    <value>해상 보급</value>
-  </data>
-  <data name="ItemNameValentineChocolate" xml:space="preserve">
-    <value>칸무스에게 받은 초콜릿</value>
-  </data>
-  <data name="ItemNameXmasSelectGiftBox" xml:space="preserve">
-    <value>크리스마스 특별 선물 상자</value>
-  </data>
-  <data name="Pumpkin" xml:space="preserve">
-    <value>호박</value>
-  </data>
-  <data name="TeruTeruBozu" xml:space="preserve">
-    <value>테루테루 보즈</value>
-  </data>
-  <data name="SeaColoredRibbon" xml:space="preserve">
-    <value>바다색 리본</value>
-  </data>
-  <data name="WhiteSash" xml:space="preserve">
-    <value>흰색 어깨띠</value>
-  </data>
   <data name="SenkaSession" xml:space="preserve">
     <value>이번 회차 전과</value>
   </data>
@@ -440,13 +257,7 @@
   <data name="SenkaMonth" xml:space="preserve">
     <value>이번 달 전과</value>
   </data>
-  <data name="LatestOverseasWarshipTechnology" xml:space="preserve">
-    <value>해외함 최신 기술</value>
-  </data>
-  <data name="NightSkilledCrewMember" xml:space="preserve">
-    <value>야간 숙련 탑승원</value>
-  </data>
-  <data name="SpecialAviationRation" xml:space="preserve">
-    <value>항공대 특별증식</value>
+  <data name="ItemNameOtherItem" xml:space="preserve">
+    <value>임의 아이템</value>
   </data>
 </root>

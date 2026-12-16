@@ -6,8 +6,8 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using ElectronicObserver.Avalonia.UseItemViewer;
 using ElectronicObserver.Common;
-using ElectronicObserver.Data;
 using Microsoft.Xaml.Behaviors;
 
 namespace ElectronicObserver.Behaviors.PersistentColumns;

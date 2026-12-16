@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InstantRepair" xml:space="preserve">
+    <value>Instant Repair</value>
+  </data>
+  <data name="InstantConstruction" xml:space="preserve">
+    <value>Instant Construction</value>
+  </data>
+  <data name="DevelopmentMaterial" xml:space="preserve">
+    <value>Development Material</value>
+  </data>
+  <data name="ImproveMaterial" xml:space="preserve">
+    <value>Improve Material</value>
+  </data>
+  <data name="FurnitureCoin" xml:space="preserve">
+    <value>Furniture Coin</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Ammo" xml:space="preserve">
+    <value>Ammo</value>
+  </data>
+  <data name="Steel" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="Bauxite" xml:space="preserve">
+    <value>Bauxite</value>
+  </data>
+  <data name="ActionReport" xml:space="preserve">
+    <value>Action Report</value>
+  </data>
+  <data name="CannedSaury" xml:space="preserve">
+    <value>Canned Saury</value>
+  </data>
+  <data name="CombatRation" xml:space="preserve">
+    <value>Combat Ration</value>
+  </data>
+  <data name="CombatRationSpecialOnigiri" xml:space="preserve">
+    <value>Combat Ration (Special Onigiri)</value>
+  </data>
+  <data name="ConstructionBattalion" xml:space="preserve">
+    <value>Construction Battalion</value>
+  </data>
+  <data name="DecorationMaterial" xml:space="preserve">
+    <value>Decoration Material</value>
+  </data>
+  <data name="DockKey" xml:space="preserve">
+    <value>Dock Key</value>
+  </data>
+  <data name="EmergencyRepairMaterial" xml:space="preserve">
+    <value>Emergency Repair Material</value>
+  </data>
+  <data name="FirstClassMedal" xml:space="preserve">
+    <value>First Class Medal</value>
+  </data>
+  <data name="FurnitureBoxLarge" xml:space="preserve">
+    <value>Furniture Box (Large)</value>
+  </data>
+  <data name="FurnitureBoxMedium" xml:space="preserve">
+    <value>Furniture Box (Medium)</value>
+  </data>
+  <data name="FurnitureBoxSmall" xml:space="preserve">
+    <value>Furniture Box (Small)</value>
+  </data>
+  <data name="FurnitureFairy" xml:space="preserve">
+    <value>Furniture Fairy</value>
+  </data>
+  <data name="HeadquartersPersonnel" xml:space="preserve">
+    <value>Headquarters Personnel</value>
+  </data>
+  <data name="Hishimochi" xml:space="preserve">
+    <value>Hishimochi</value>
+  </data>
+  <data name="HoushouDinnerTicket" xml:space="preserve">
+    <value>Houshou's Dinner Ticket</value>
+  </data>
+  <data name="MarriageRingAndPapers" xml:space="preserve">
+    <value>Marriage Ring and Papers</value>
+  </data>
+  <data name="Medals" xml:space="preserve">
+    <value>Medals</value>
+  </data>
+  <data name="MoraleFoodIrako" xml:space="preserve">
+    <value>Morale Food 'Irako'</value>
+  </data>
+  <data name="MoraleFoodMamiya" xml:space="preserve">
+    <value>Morale Food 'Mamiya'</value>
+  </data>
+  <data name="NeTypeEngine" xml:space="preserve">
+    <value>Ne-Type Engine</value>
+  </data>
+  <data name="NewModelAircraftBlueprint" xml:space="preserve">
+    <value>New Model Aircraft Blueprint</value>
+  </data>
+  <data name="NewModelArmamentMaterials" xml:space="preserve">
+    <value>New Model Armament Materials</value>
+  </data>
+  <data name="NewModelArtilleryArmamentMaterials" xml:space="preserve">
+    <value>New Model Artillery Armament Materials</value>
+  </data>
+  <data name="NewModelAviationArmamentMaterials" xml:space="preserve">
+    <value>New Model Aviation Armament Materials</value>
+  </data>
+  <data name="NewModelRocketDevelopmentMaterials" xml:space="preserve">
+    <value>New Model Rocket Development Materials</value>
+  </data>
+  <data name="PortExpensionSet" xml:space="preserve">
+    <value>Port expansion set</value>
+  </data>
+  <data name="PresentBox" xml:space="preserve">
+    <value>Present Box</value>
+  </data>
+  <data name="PrototypeFlightDeckCatapult" xml:space="preserve">
+    <value>Prototype Flight Deck Catapult</value>
+  </data>
+  <data name="ReinforcementExpansion" xml:space="preserve">
+    <value>Reinforcement Expansion</value>
+  </data>
+  <data name="RemodelBlueprints" xml:space="preserve">
+    <value>Remodel Blueprints</value>
+  </data>
+  <data name="RepairGoddess" xml:space="preserve">
+    <value>Repair Goddess</value>
+  </data>
+  <data name="RepairTeam" xml:space="preserve">
+    <value>Repair Team</value>
+  </data>
+  <data name="Sardine" xml:space="preserve">
+    <value>Sardine</value>
+  </data>
+  <data name="Saury" xml:space="preserve">
+    <value>Saury</value>
+  </data>
+  <data name="SetsubunBeans" xml:space="preserve">
+    <value>Setsubun Beans</value>
+  </data>
+  <data name="ShoGoMedal" xml:space="preserve">
+    <value>Sho-go Medal</value>
+  </data>
+  <data name="SkilledCrewMember" xml:space="preserve">
+    <value>Skilled Crew Member</value>
+  </data>
+  <data name="StraitMedal" xml:space="preserve">
+    <value>Strait Medal</value>
+  </data>
+  <data name="SubmarineSupplyMaterials" xml:space="preserve">
+    <value>Submarine Supply Materials</value>
+  </data>
+  <data name="UnderwayReplenishment" xml:space="preserve">
+    <value>Underway Replenishment</value>
+  </data>
+  <data name="ValentineChocolate" xml:space="preserve">
+    <value>Valentine Chocolate</value>
+  </data>
+  <data name="XmasSelectGiftBox" xml:space="preserve">
+    <value>Xmas Select Gift Box</value>
+  </data>
+  <data name="Rice" xml:space="preserve">
+    <value>Rice</value>
+  </data>
+  <data name="Umeboshi" xml:space="preserve">
+    <value>Umeboshi</value>
+  </data>
+  <data name="Nori" xml:space="preserve">
+    <value>Nori</value>
+  </data>
+  <data name="Tea" xml:space="preserve">
+    <value>Tea</value>
+  </data>
+  <data name="WhiteSash" xml:space="preserve">
+    <value>White Sash</value>
+  </data>
+  <data name="Pumpkin" xml:space="preserve">
+    <value>Pumpkin</value>
+  </data>
+  <data name="TeruTeruBozu" xml:space="preserve">
+    <value>Teru Teru Bōzu</value>
+  </data>
+  <data name="SeaColoredRibbon" xml:space="preserve">
+    <value>Sea Colored Ribbon</value>
+  </data>
+  <data name="HangarExpansion" xml:space="preserve">
+    <value>Hangar Expansion</value>
+  </data>
+  <data name="LatestOverseasWarshipTechnology" xml:space="preserve">
+    <value>Latest Overseas Warship Technology</value>
+  </data>
+  <data name="NightSkilledCrewMember" xml:space="preserve">
+    <value>Night Skilled Crew Member</value>
+  </data>
+  <data name="SpecialAviationRation" xml:space="preserve">
+    <value>Special Aviation Ration</value>
+  </data>
+  <data name="ArsenalExpansionKey" xml:space="preserve">
+    <value>Arsenal Expansion Key</value>
+  </data>
+  <data name="ArsenalResources" xml:space="preserve">
+    <value>Arsenal Resources</value>
+  </data>
+</root>

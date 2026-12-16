@@ -6,8 +6,8 @@ using System.Linq;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ElectronicObserver.Avalonia.UseItemViewer;
 using ElectronicObserver.Behaviors.PersistentColumns;
-using ElectronicObserver.Data;
 
 namespace ElectronicObserver.Common.Datagrid;
 

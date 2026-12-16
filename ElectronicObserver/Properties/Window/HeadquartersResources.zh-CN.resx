@@ -153,30 +153,6 @@
   <data name="ItemNameEquipmentSlots" xml:space="preserve">
     <value>装备数</value>
   </data>
-  <data name="ItemNameInstantRepair" xml:space="preserve">
-    <value>高速修复材</value>
-  </data>
-  <data name="ItemNameDevelopmentMaterial" xml:space="preserve">
-    <value>开发资材</value>
-  </data>
-  <data name="ItemNameImproveMaterial" xml:space="preserve">
-    <value>改修资材</value>
-  </data>
-  <data name="ItemNameFurnitureCoin" xml:space="preserve">
-    <value>家具币</value>
-  </data>
-  <data name="ItemNameAmmo" xml:space="preserve">
-    <value>弹药</value>
-  </data>
-  <data name="ItemNameSteel" xml:space="preserve">
-    <value>钢材</value>
-  </data>
-  <data name="ItemNameBauxite" xml:space="preserve">
-    <value>铝土</value>
-  </data>
-  <data name="ItemNameOtherItem" xml:space="preserve">
-    <value>任意道具</value>
-  </data>
   <data name="AdmiralNameToolTipSortie" xml:space="preserve">
     <value>出击次数: {0} / 出击胜利: {1} ({2:p2}) / 出击败北: {3}</value>
   </data>
@@ -227,12 +203,6 @@
   <data name="UnknownItem" xml:space="preserve">
     <value>未知道具 (ID: {0})</value>
   </data>
-  <data name="Rice" xml:space="preserve">
-    <value>大米</value>
-  </data>
-  <data name="Tea" xml:space="preserve">
-    <value>茶叶</value>
-  </data>
   <data name="Sanma" xml:space="preserve">
     <value>秋刀鱼</value>
   </data>
@@ -245,129 +215,6 @@
   <data name="WrappingOffset" xml:space="preserve">
     <value>换行偏移</value>
   </data>
-  <data name="ItemNameActionReport" xml:space="preserve">
-    <value>战斗详报</value>
-  </data>
-  <data name="ItemNameCannedSaury" xml:space="preserve">
-    <value>秋刀鱼罐头</value>
-  </data>
-  <data name="ItemNameCombatRation" xml:space="preserve">
-    <value>战斗粮食</value>
-  </data>
-  <data name="ItemNameCombatRationSpecialOnigiri" xml:space="preserve">
-    <value>战斗粮食(特制饭团)</value>
-  </data>
-  <data name="ItemNameConstructionBattalion" xml:space="preserve">
-    <value>设营队</value>
-  </data>
-  <data name="ItemNameDecorationMaterial" xml:space="preserve">
-    <value>装饰材料</value>
-  </data>
-  <data name="ItemNameDockKey" xml:space="preserve">
-    <value>功能解锁钥匙</value>
-  </data>
-  <data name="ItemNameEmergencyRepairMaterial" xml:space="preserve">
-    <value>紧急修理资材</value>
-  </data>
-  <data name="ItemNameFirstClassMedal" xml:space="preserve">
-    <value>甲种勋章</value>
-  </data>
-  <data name="ItemNameFurnitureFairy" xml:space="preserve">
-    <value>特注家具职人</value>
-  </data>
-  <data name="ItemNameHeadquartersPersonnel" xml:space="preserve">
-    <value>司令部要员</value>
-  </data>
-  <data name="ItemNameHishimochi" xml:space="preserve">
-    <value>菱饼</value>
-  </data>
-  <data name="ItemNameHoushouDinnerTicket" xml:space="preserve">
-    <value>凤翔小姐的晚餐券</value>
-  </data>
-  <data name="ItemNameMarriageRingAndPapers" xml:space="preserve">
-    <value>契约一份&amp;戒指</value>
-  </data>
-  <data name="ItemNameMedals" xml:space="preserve">
-    <value>勋章</value>
-  </data>
-  <data name="ItemNameMoraleFoodIrako" xml:space="preserve">
-    <value>给粮舰「伊良湖」</value>
-  </data>
-  <data name="ItemNameMoraleFoodMamiya" xml:space="preserve">
-    <value>给粮舰「间宫」</value>
-  </data>
-  <data name="ItemNameNeTypeEngine" xml:space="preserve">
-    <value>Ne式引擎</value>
-  </data>
-  <data name="ItemNameNewModelAircraftBlueprint" xml:space="preserve">
-    <value>新型航空器设计图</value>
-  </data>
-  <data name="ItemNameNewModelArmamentMaterials" xml:space="preserve">
-    <value>新型兵装资材</value>
-  </data>
-  <data name="ItemNameNewModelArtilleryArmamentMaterials" xml:space="preserve">
-    <value>新型火炮兵装资材</value>
-  </data>
-  <data name="ItemNameNewModelAviationArmamentMaterials" xml:space="preserve">
-    <value>新型航空兵装资材</value>
-  </data>
-  <data name="ItemNameNewModelRocketDevelopmentMaterials" xml:space="preserve">
-    <value>新型喷进装备开发资材</value>
-  </data>
-  <data name="ItemNamePortExpensionSet" xml:space="preserve">
-    <value>母港扩建</value>
-  </data>
-  <data name="ItemNamePresentBox" xml:space="preserve">
-    <value>礼物箱</value>
-  </data>
-  <data name="ItemNamePrototypeFlightDeckCatapult" xml:space="preserve">
-    <value>试制甲板用弹射器</value>
-  </data>
-  <data name="ItemNameReinforcementExpansion" xml:space="preserve">
-    <value>补强增设</value>
-  </data>
-  <data name="ItemNameRemodelBlueprints" xml:space="preserve">
-    <value>改装设计图</value>
-  </data>
-  <data name="ItemNameRepairGoddess" xml:space="preserve">
-    <value>应急修理女神</value>
-  </data>
-  <data name="ItemNameRepairTeam" xml:space="preserve">
-    <value>应急修理要员</value>
-  </data>
-  <data name="ItemNameSardine" xml:space="preserve">
-    <value>沙丁鱼</value>
-  </data>
-  <data name="ItemNameSaury" xml:space="preserve">
-    <value>秋刀鱼</value>
-  </data>
-  <data name="ItemNameSetsubunBeans" xml:space="preserve">
-    <value>节分豆</value>
-  </data>
-  <data name="ItemNameSkilledCrewMember" xml:space="preserve">
-    <value>熟练搭乘员</value>
-  </data>
-  <data name="ItemNameSubmarineSupplyMaterials" xml:space="preserve">
-    <value>潜水艇补给物资</value>
-  </data>
-  <data name="ItemNameUnderwayReplenishment" xml:space="preserve">
-    <value>洋上补给</value>
-  </data>
-  <data name="ItemNameValentineChocolate" xml:space="preserve">
-    <value>舰娘送的巧克力</value>
-  </data>
-  <data name="ItemNameXmasSelectGiftBox" xml:space="preserve">
-    <value>圣诞精选礼物箱</value>
-  </data>
-  <data name="TeruTeruBozu" xml:space="preserve">
-    <value>晴天娃娃</value>
-  </data>
-  <data name="SeaColoredRibbon" xml:space="preserve">
-    <value>海色缎带</value>
-  </data>
-  <data name="WhiteSash" xml:space="preserve">
-    <value>白襻</value>
-  </data>
   <data name="SenkaSession" xml:space="preserve">
     <value>本次战果</value>
   </data>
@@ -377,16 +224,7 @@
   <data name="SenkaMonth" xml:space="preserve">
     <value>本月战果</value>
   </data>
-  <data name="LatestOverseasWarshipTechnology" xml:space="preserve">
-    <value>海外舰最新技术</value>
-  </data>
-  <data name="NightSkilledCrewMember" xml:space="preserve">
-    <value>夜间熟练搭乘员</value>
-  </data>
-  <data name="SpecialAviationRation" xml:space="preserve">
-    <value>航空特别增加食</value>
-  </data>
-  <data name="ArsenalExpansionKey" xml:space="preserve">
-    <value>工厂扩建钥匙</value>
+  <data name="ItemNameOtherItem" xml:space="preserve">
+    <value>任意道具</value>
   </data>
 </root>
