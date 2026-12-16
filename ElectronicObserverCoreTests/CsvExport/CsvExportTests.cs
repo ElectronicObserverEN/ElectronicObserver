@@ -365,4 +365,39 @@ public class CsvExportTests
 
 		VerifyCsv(logbookLines, eoLines);
 	}
+
+	[Theory(DisplayName = "Sortie ships")]
+	[InlineData("砲撃戦1.json")]
+	[InlineData("夜戦2.json")]
+	public async Task SortieShipsExport(string eoJsonFileName)
+	{
+		Stream sortieRecordStream = File.OpenRead(Path.Join(BasePath, eoJsonFileName));
+		List<SortieRecord>? sortieRecords = await JsonSerializer.DeserializeAsync<List<SortieRecord>>(sortieRecordStream, cancellationToken: TestContext.Current.CancellationToken);
+
+		Assert.NotNull(sortieRecords);
+
+		ObservableCollection<SortieRecordViewModel> sorties = sortieRecords
+			.Select(s => new SortieRecordViewModel(s, DateTime.UtcNow, null!))
+			.ToObservableCollection();
+
+		List<SortieShipsExportModel> data = await DataExportHelper.SortieShips(sorties, null, new(), TestContext.Current.CancellationToken);
+
+		Assert.Equal(sortieRecords.Count, data.Count);
+		Assert.Equal(data.Count, data.DistinctBy(s => s.SortieId).Count());
+
+		Assert.All(data, sortie =>
+		{
+			Assert.NotEmpty(sortie.Ships);
+			// each ship appears only once per sortie
+			Assert.Equal(sortie.Ships.Count, sortie.Ships.DistinctBy(s => s.Id).Count());
+			Assert.All(sortie.Ships, ship => Assert.True(ship.Equipment.Count <= 5));
+		});
+
+		// round trip to make sure the models serialize
+		string json = JsonSerializer.Serialize(data);
+		List<SortieShipsExportModel>? deserialized = JsonSerializer.Deserialize<List<SortieShipsExportModel>>(json);
+
+		Assert.NotNull(deserialized);
+		Assert.Equal(data.Count, deserialized.Count);
+	}
 }

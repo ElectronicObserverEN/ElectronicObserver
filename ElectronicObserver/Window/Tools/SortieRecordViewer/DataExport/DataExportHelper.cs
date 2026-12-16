@@ -928,6 +928,120 @@ public class DataExportHelper(ElectronicObserverContext db, ToolService toolServ
 		return rankData;
 	}
 
+	public async Task<List<SortieShipsExportModel>> SortieShips(
+		ObservableCollection<SortieRecordViewModel> sorties,
+		ExportFilterViewModel? exportFilter,
+		ExportProgressViewModel exportProgress,
+		CancellationToken cancellationToken = default)
+	{
+		List<SortieShipsExportModel> data = await ProcessData(SortieShips, sorties, exportFilter, exportProgress, cancellationToken);
+
+		// parallel processing doesn't preserve order
+		return data
+			.OrderBy(s => s.Date)
+			.ThenBy(s => s.SortieId)
+			.ToList();
+	}
+
+	private static List<SortieShipsExportModel> SortieShips(
+		int? admiralLevel,
+		SortieDetailViewModel sortieDetail,
+		ExportFilterViewModel? exportFilter)
+	{
+		// only export sorties that visited at least one of the filtered cells
+		if (exportFilter is not null && !sortieDetail.Nodes.Any(exportFilter.MatchesFilter)) return [];
+
+		BattleFleets fleets = sortieDetail.FleetsBeforeSortie;
+
+		// escort fleet ships are indexed 7-12
+		IEnumerable<(IShipData Ship, int Index)> mainFleet = fleets.Fleet.MembersInstance
+			.Select((s, i) => (Ship: s, Index: i + 1))
+			.Where(s => s.Ship is not null)
+			.Select(s => (s.Ship!, s.Index));
+
+		IEnumerable<(IShipData Ship, int Index)> escortFleet = (fleets.EscortFleet?.MembersInstance ?? [])
+			.Select((s, i) => (Ship: s, Index: i + 7))
+			.Where(s => s.Ship is not null)
+			.Select(s => (s.Ship!, s.Index));
+
+		return
+		[
+			new()
+			{
+				SortieId = sortieDetail.SortieId,
+				Date = sortieDetail.StartTime!.Value.ToLocalTime(),
+				World = sortieDetail.World,
+				Map = sortieDetail.Map,
+				MapName = KCDatabase.Instance.MapInfo[sortieDetail.World * 10 + sortieDetail.Map]?.NameEN ?? "",
+				Ships = mainFleet
+					.Concat(escortFleet)
+					.DistinctBy(s => s.Ship)
+					.Select(s => MakeSortieShip(s.Ship, s.Index))
+					.ToList(),
+			},
+		];
+	}
+
+	private static SortieShipExportModel MakeSortieShip(IShipData ship, int index) => new()
+	{
+		Index = index,
+		Id = ship.ShipID,
+		Level = ship.Level,
+		Condition = ship.Condition,
+		HpCurrent = ship.HPCurrent,
+		HpMax = ship.HPMax,
+		Speed = ship.Speed,
+		Range = ship.Range,
+		TotalStats = new()
+		{
+			Firepower = ship.FirepowerTotal,
+			Torpedo = ship.TorpedoTotal,
+			AntiAir = ship.AATotal,
+			Armor = ship.ArmorTotal,
+			Evasion = ship.EvasionTotal,
+			ASW = ship.ASWTotal,
+			LOS = ship.LOSTotal,
+			Luck = ship.LuckTotal,
+		},
+		BaseStats = new()
+		{
+			Firepower = ship.FirepowerBase,
+			Torpedo = ship.TorpedoBase,
+			AntiAir = ship.AABase,
+			Armor = ship.ArmorBase,
+			Evasion = ship.EvasionBase,
+			ASW = ship.ASWBase,
+			LOS = ship.LOSBase,
+			Luck = ship.LuckBase,
+		},
+		Accuracy = ship.AccuracyTotal,
+		Bombing = ship.BomberTotal,
+		Equipment = ship.SlotInstance
+			.OfType<IEquipmentData>()
+			.Select((eq, index)=> MakeSortieShipEquipment(eq, ship.Aircraft.ElementAtOrDefault(index)))
+			.ToList(),
+
+		ExpansionSlot = ship.ExpansionSlotInstance switch
+		{
+			null => null,
+			{ } equipment => MakeSortieShipEquipment(equipment, null),
+		},
+	};
+
+	private static SortieShipEquipmentExportModel MakeSortieShipEquipment(IEquipmentData equipment, int? aircraft)
+	{
+		// aircraft count and proficiency are only relevant for slots that carry planes
+		bool hasAircraft = aircraft > 0;
+
+		return new()
+		{
+			Id = (int)equipment.EquipmentId,
+			Level = equipment.Level,
+			AircraftLevel = hasAircraft ? equipment.AircraftLevel : null,
+			Aircraft = hasAircraft ? aircraft : null,
+		};
+	}
+
 	/// <summary>
 	/// Makes data that's common between all csv exports.
 	/// This could potentially be split into metadata and battle metadata.

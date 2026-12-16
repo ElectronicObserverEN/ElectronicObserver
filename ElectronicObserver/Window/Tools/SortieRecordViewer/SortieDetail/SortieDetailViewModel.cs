@@ -54,6 +54,7 @@ public partial class SortieDetailViewModel : WindowViewModelBase
 	private ElectronicObserverContext Db { get; }
 	private SortieRecord Sortie { get; }
 
+	public int SortieId => Sortie.Id;
 	public DateTime? StartTime { get; set; }
 	public int World { get; }
 	public int Map { get; }

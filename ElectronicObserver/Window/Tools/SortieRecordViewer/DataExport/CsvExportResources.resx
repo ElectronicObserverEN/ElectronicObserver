@@ -612,4 +612,13 @@
   <data name="ArmorBreak" xml:space="preserve">
     <value>装甲破砕</value>
   </data>
+  <data name="SortieShips" xml:space="preserve">
+    <value>出撃艦</value>
+  </data>
+  <data name="JsonWasSavedSuccessfully" xml:space="preserve">
+    <value>JSONは正常に保存されました</value>
+  </data>
+  <data name="FailedToSaveJson" xml:space="preserve">
+    <value>JSON保存に失敗しました</value>
+  </data>
 </root>
