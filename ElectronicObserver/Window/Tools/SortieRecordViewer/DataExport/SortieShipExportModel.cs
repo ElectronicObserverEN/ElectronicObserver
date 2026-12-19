@@ -16,9 +16,7 @@ public sealed record SortieShipExportModel
 	public required SortieShipStatsExportModel BaseStats { get; init; }
 
 	public required bool EvasionDetermined { get; init; }
-
 	public required bool ASWDetermined { get; init; }
-
 	public required bool LOSDetermined { get; init; }
 
 	public required int Accuracy { get; init; }
