@@ -14,6 +14,11 @@ public sealed record SortieShipExportModel
 	public required int Range { get; init; }
 	public required SortieShipStatsExportModel TotalStats { get; init; }
 	public required SortieShipStatsExportModel BaseStats { get; init; }
+
+	public required bool EvasionDetermined { get; init; }
+	public required bool ASWDetermined { get; init; }
+	public required bool LOSDetermined { get; init; }
+
 	public required int Accuracy { get; init; }
 	public required int Bombing { get; init; }
 	public required List<SortieShipEquipmentExportModel> Equipment { get; init; }

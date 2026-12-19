@@ -1014,6 +1014,9 @@ public class DataExportHelper(ElectronicObserverContext db, ToolService toolServ
 			LOS = ship.LOSBase,
 			Luck = ship.LuckBase,
 		},
+		EvasionDetermined = ship.MasterShip.Evasion.IsDetermined,
+		ASWDetermined = ship.MasterShip.ASW.IsDetermined,
+		LOSDetermined = ship.MasterShip.LOS.IsDetermined,
 		Accuracy = ship.AccuracyTotal,
 		Bombing = ship.BomberTotal,
 		Equipment = ship.SlotInstance
