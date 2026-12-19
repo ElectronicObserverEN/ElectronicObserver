@@ -10,22 +10,22 @@ public static class Converters
 
 	public static string ToDisplay(this PositionPreset preset) => preset switch
 	{
-		PositionPreset.Custom => PositionPresetResources.Custom,
-		PositionPreset.Advance => PositionPresetResources.Advance,
-		PositionPreset.Retreat => PositionPresetResources.Retreat,
-		PositionPreset.LineAhead => PositionPresetResources.LineAhead,
-		PositionPreset.DoubleLine => PositionPresetResources.DoubleLine,
-		PositionPreset.Diamond => PositionPresetResources.Diamond,
-		PositionPreset.Echelon => PositionPresetResources.Echelon,
-		PositionPreset.EchelonEvent => PositionPresetResources.EchelonEvent,
-		PositionPreset.LineAbreast => PositionPresetResources.LineAbreast,
-		PositionPreset.LineAbreastEvent => PositionPresetResources.LineAbreastEvent,
-		PositionPreset.Vanguard => PositionPresetResources.Vanguard,
-		PositionPreset.FirstPatrolFormation => PositionPresetResources.FirstPatrolFormation,
-		PositionPreset.SecondPatrolFormation => PositionPresetResources.SecondPatrolFormation,
-		PositionPreset.ThirdPatrolFormation => PositionPresetResources.ThirdPatrolFormation,
-		PositionPreset.FourthPatrolFormation => PositionPresetResources.FourthPatrolFormation,
-		PositionPreset.Fullscreen => PositionPresetResources.Fullscreen,
+		PositionPreset.Custom => PositionPresetResources.Instance.Custom,
+		PositionPreset.Advance => PositionPresetResources.Instance.Advance,
+		PositionPreset.Retreat => PositionPresetResources.Instance.Retreat,
+		PositionPreset.LineAhead => PositionPresetResources.Instance.LineAhead,
+		PositionPreset.DoubleLine => PositionPresetResources.Instance.DoubleLine,
+		PositionPreset.Diamond => PositionPresetResources.Instance.Diamond,
+		PositionPreset.Echelon => PositionPresetResources.Instance.Echelon,
+		PositionPreset.EchelonEvent => PositionPresetResources.Instance.EchelonEvent,
+		PositionPreset.LineAbreast => PositionPresetResources.Instance.LineAbreast,
+		PositionPreset.LineAbreastEvent => PositionPresetResources.Instance.LineAbreastEvent,
+		PositionPreset.Vanguard => PositionPresetResources.Instance.Vanguard,
+		PositionPreset.FirstPatrolFormation => PositionPresetResources.Instance.FirstPatrolFormation,
+		PositionPreset.SecondPatrolFormation => PositionPresetResources.Instance.SecondPatrolFormation,
+		PositionPreset.ThirdPatrolFormation => PositionPresetResources.Instance.ThirdPatrolFormation,
+		PositionPreset.FourthPatrolFormation => PositionPresetResources.Instance.FourthPatrolFormation,
+		PositionPreset.Fullscreen => PositionPresetResources.Instance.Fullscreen,
 
 		_ => "???",
 	};
@@ -35,10 +35,10 @@ public static class Converters
 
 	public static string ToDisplay(this UiBlockerTrigger trigger) => trigger switch
 	{
-		UiBlockerTrigger.Port => UiBlockerTriggerResources.Port,
-		UiBlockerTrigger.SortieAdvance => UiBlockerTriggerResources.SortieAdvance,
-		UiBlockerTrigger.BattleStarted => UiBlockerTriggerResources.BattleStarted,
-		UiBlockerTrigger.BattleEnded => UiBlockerTriggerResources.BattleEnded,
+		UiBlockerTrigger.Port => UiBlockerTriggerResources.Instance.Port,
+		UiBlockerTrigger.SortieAdvance => UiBlockerTriggerResources.Instance.SortieAdvance,
+		UiBlockerTrigger.BattleStarted => UiBlockerTriggerResources.Instance.BattleStarted,
+		UiBlockerTrigger.BattleEnded => UiBlockerTriggerResources.Instance.BattleEnded,
 
 		_ => "???",
 	};
@@ -47,18 +47,18 @@ public static class Converters
 
 	public static string ToDisplay(this ConditionType condition) => condition switch
 	{
-		ConditionType.CanShipSink => ConditionTypeResources.CanShipSink,
-		ConditionType.DoubleLineTouch => ConditionTypeResources.DoubleLineTouch,
-		ConditionType.EchelonTouch => ConditionTypeResources.EchelonTouch,
-		ConditionType.SecondPatrolFormationTouch => ConditionTypeResources.SecondPatrolFormationTouch,
-		ConditionType.FourthPatrolFormationTouch => ConditionTypeResources.FourthPatrolFormationTouch,
-		ConditionType.IsBattleNode => ConditionTypeResources.IsBattleNode,
-		ConditionType.IsBoss => ConditionTypeResources.IsBoss,
-		ConditionType.IsEvent => ConditionTypeResources.IsEvent,
-		ConditionType.IsCombinedFleet => ConditionTypeResources.IsCombinedFleet,
-		ConditionType.BattleRankAtMost => ConditionTypeResources.BattleRankAtMost,
-		ConditionType.BattleRankAtLeast => ConditionTypeResources.BattleRankAtLeast,
-		ConditionType.Location => ConditionTypeResources.Location,
+		ConditionType.CanShipSink => ConditionTypeResources.Instance.CanShipSink,
+		ConditionType.DoubleLineTouch => ConditionTypeResources.Instance.DoubleLineTouch,
+		ConditionType.EchelonTouch => ConditionTypeResources.Instance.EchelonTouch,
+		ConditionType.SecondPatrolFormationTouch => ConditionTypeResources.Instance.SecondPatrolFormationTouch,
+		ConditionType.FourthPatrolFormationTouch => ConditionTypeResources.Instance.FourthPatrolFormationTouch,
+		ConditionType.IsBattleNode => ConditionTypeResources.Instance.IsBattleNode,
+		ConditionType.IsBoss => ConditionTypeResources.Instance.IsBoss,
+		ConditionType.IsEvent => ConditionTypeResources.Instance.IsEvent,
+		ConditionType.IsCombinedFleet => ConditionTypeResources.Instance.IsCombinedFleet,
+		ConditionType.BattleRankAtMost => ConditionTypeResources.Instance.BattleRankAtMost,
+		ConditionType.BattleRankAtLeast => ConditionTypeResources.Instance.BattleRankAtLeast,
+		ConditionType.Location => ConditionTypeResources.Instance.Location,
 
 		_ => "???",
 	};

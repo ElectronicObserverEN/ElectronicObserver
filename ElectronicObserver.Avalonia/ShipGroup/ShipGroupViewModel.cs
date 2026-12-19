@@ -83,9 +83,9 @@ public partial class ShipGroupViewModel : ObservableObject
 			long expSum = SelectedShips.Sum(s => (long)s.ExpTotal);
 			double expAverage = expSum / Math.Max(membersCount, 1.0);
 
-			ShipCountText = string.Format(ShipGroupResources.SelectedShips, selectedShipCount, Items.Count);
-			LevelTotalText = string.Format(ShipGroupResources.TotalAndAverageLevel, levelSum, levelAverage);
-			LevelAverageText = string.Format(ShipGroupResources.TotalAndAverageExp, expSum, expAverage);
+			ShipCountText = string.Format(ShipGroupResources.Instance.SelectedShips, selectedShipCount, Items.Count);
+			LevelTotalText = string.Format(ShipGroupResources.Instance.TotalAndAverageLevel, levelSum, levelAverage);
+			LevelAverageText = string.Format(ShipGroupResources.Instance.TotalAndAverageExp, expSum, expAverage);
 		}
 		else
 		{
@@ -95,9 +95,9 @@ public partial class ShipGroupViewModel : ObservableObject
 			long expSum = Items.Sum(s => (long)s.ExpTotal);
 			double expAverage = expSum / Math.Max(membersCount, 1.0);
 
-			ShipCountText = string.Format(ShipGroupResources.ShipCount, Items.Count);
-			LevelTotalText = string.Format(ShipGroupResources.TotalAndAverageLevel, levelSum, levelAverage);
-			LevelAverageText = string.Format(ShipGroupResources.TotalAndAverageExp, expSum, expAverage);
+			ShipCountText = string.Format(ShipGroupResources.Instance.ShipCount, Items.Count);
+			LevelTotalText = string.Format(ShipGroupResources.Instance.TotalAndAverageLevel, levelSum, levelAverage);
+			LevelAverageText = string.Format(ShipGroupResources.Instance.TotalAndAverageExp, expSum, expAverage);
 		}
 	}
 

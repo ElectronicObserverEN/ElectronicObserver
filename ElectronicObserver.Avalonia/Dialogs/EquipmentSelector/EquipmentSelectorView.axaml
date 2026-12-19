@@ -48,32 +48,32 @@
 				<DataGridTextColumn
 					x:DataType="local:EquipmentViewModel"
 					Binding="{Binding Equipment.Name}"
-					Header="{x:Static equipmentFilter:EquipmentFilterResources.Name}"
+					Header="{Binding Name, Source={x:Static equipmentFilter:EquipmentFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:EquipmentViewModel"
 					Binding="{Binding Equipment.Level}"
-					Header="{x:Static equipmentFilter:EquipmentFilterResources.Level}"
+					Header="{Binding Level, Source={x:Static equipmentFilter:EquipmentFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:EquipmentViewModel"
 					Binding="{Binding Equipment.AircraftLevel}"
-					Header="{x:Static equipmentFilter:EquipmentFilterResources.AircraftLevel}"
+					Header="{Binding AircraftLevel, Source={x:Static equipmentFilter:EquipmentFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:EquipmentViewModel"
 					Binding="{Binding Equipment.MasterEquipment.Firepower}"
-					Header="{x:Static equipmentFilter:EquipmentFilterResources.Firepower}"
+					Header="{Binding Firepower, Source={x:Static equipmentFilter:EquipmentFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:EquipmentViewModel"
 					Binding="{Binding Equipment.MasterEquipment.Torpedo}"
-					Header="{x:Static equipmentFilter:EquipmentFilterResources.Torpedo}"
+					Header="{Binding Torpedo, Source={x:Static equipmentFilter:EquipmentFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:EquipmentViewModel"
 					Binding="{Binding Equipment.MasterEquipment.AA}"
-					Header="{x:Static equipmentFilter:EquipmentFilterResources.AntiAir}"
+					Header="{Binding AntiAir, Source={x:Static equipmentFilter:EquipmentFilterResources.Instance}}"
 					/>
 			</DataGrid.Columns>
 		</DataGrid>

@@ -40,7 +40,7 @@
 			<Button
 				Margin="4 0"
 				Command="{Binding ToggleEquipmentTypesCommand}"
-				Content="{x:Static local:EquipmentFilterResources.TypeToggle}"
+				Content="{Binding TypeToggle, Source={x:Static local:EquipmentFilterResources.Instance}}"
 				/>
 		</StackPanel>
 	</StackPanel>

@@ -77,7 +77,7 @@
 				>
 				<Expander.Header>
 					<StackPanel Orientation="Horizontal">
-						<Button Command="{Binding CopyTrackerCommand}" Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.Copy}" />
+						<Button Command="{Binding CopyTrackerCommand}" Content="{Binding Copy, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}" />
 						<TextBlock Text="{Binding QuestDisplay}" />
 					</StackPanel>
 				</Expander.Header>
@@ -89,7 +89,7 @@
 
 					<StackPanel Orientation="Horizontal">
 						<ComboBox ItemsSource="{Binding TaskTypes}" SelectedItem="{Binding SelectedTaskType}" />
-						<Button Command="{Binding AddTaskCommand}" Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.AddTask}" />
+						<Button Command="{Binding AddTaskCommand}" Content="{Binding AddTask, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}" />
 					</StackPanel>
 
 					<ItemsControl ItemsSource="{Binding Tasks}">
@@ -100,7 +100,7 @@
 									<Button
 										Command="{Binding $parent[ItemsControl].((questTrackerManager2:TrackerViewModelV2)DataContext).RemoveTaskCommand}"
 										CommandParameter="{Binding}"
-										Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.RemoveTask}"
+										Content="{Binding RemoveTask, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}"
 										Theme="{StaticResource RemoveButton}"
 										/>
 								</StackPanel>
@@ -257,9 +257,9 @@
 	<Border Margin="4">
 		<Grid RowDefinitions="Auto,Auto,*">
 			<Menu Grid.Row="0">
-				<MenuItem Header="{x:Static questTrackerManager2:QuestTrackerManagerResources.File}">
-					<MenuItem Command="{Binding CopyTrackersToClipboardCommand}" Header="{x:Static questTrackerManager2:QuestTrackerManagerResources.CopyTrackersToClipboard}" />
-					<MenuItem Command="{Binding LoadTrackerFromClipboardCommand}" Header="{x:Static questTrackerManager2:QuestTrackerManagerResources.Load}" />
+				<MenuItem Header="{Binding File, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}">
+					<MenuItem Command="{Binding CopyTrackersToClipboardCommand}" Header="{Binding CopyTrackersToClipboard, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}" />
+					<MenuItem Command="{Binding LoadTrackerFromClipboardCommand}" Header="{Binding Load, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}" />
 				</MenuItem>
 			</Menu>
 

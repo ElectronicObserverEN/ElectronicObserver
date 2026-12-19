@@ -59,8 +59,8 @@ public static class Converters
 
 	public static string ToDisplay(LogicalOperator logicalOperator) => logicalOperator switch
 	{
-		LogicalOperator.And => QuestTrackerManagerResources.Operator_And,
-		LogicalOperator.Or => QuestTrackerManagerResources.Operator_Or,
+		LogicalOperator.And => QuestTrackerManagerResources.Instance.Operator_And,
+		LogicalOperator.Or => QuestTrackerManagerResources.Instance.Operator_Or,
 
 		_ => "???",
 	};
@@ -69,9 +69,9 @@ public static class Converters
 
 	public static string ToDisplay(RemodelComparison remodelComparison) => remodelComparison switch
 	{
-		RemodelComparison.Any => QuestTrackerManagerResources.RemodelComparisonType_Any,
-		RemodelComparison.AtLeast => QuestTrackerManagerResources.RemodelComparisonType_AtLeast,
-		RemodelComparison.Exact => QuestTrackerManagerResources.RemodelComparisonType_Exact,
+		RemodelComparison.Any => QuestTrackerManagerResources.Instance.RemodelComparisonType_Any,
+		RemodelComparison.AtLeast => QuestTrackerManagerResources.Instance.RemodelComparisonType_AtLeast,
+		RemodelComparison.Exact => QuestTrackerManagerResources.Instance.RemodelComparisonType_Exact,
 
 		_ => "???",
 	};
@@ -81,8 +81,8 @@ public static class Converters
 
 	public static string ToDisplay(PositionViewModel? position) => position?.Position switch
 	{
-		1 => QuestTrackerManagerResources.Flagship,
-		int i => $"{QuestTrackerManagerResources.Position}：{i}",
+		1 => QuestTrackerManagerResources.Instance.Flagship,
+		int i => $"{QuestTrackerManagerResources.Instance.Position}：{i}",
 
 		_ => "???",
 	};
@@ -91,16 +91,16 @@ public static class Converters
 
 	private static string ToDisplay(ConditionType conditionType) => conditionType switch
 	{
-		ConditionType.Group => QuestTrackerManagerResources.ConditionType_Group,
-		ConditionType.Not => QuestTrackerManagerResources.ConditionType_Not,
-		ConditionType.Reference => QuestTrackerManagerResources.ConditionType_Reference,
-		ConditionType.ShipId => QuestTrackerManagerResources.ConditionType_Ship,
-		ConditionType.ShipType => QuestTrackerManagerResources.ConditionType_ShipType,
-		ConditionType.ShipClass => QuestTrackerManagerResources.ConditionType_ShipClass,
-		ConditionType.ShipPosition => QuestTrackerManagerResources.ConditionType_ShipPosition,
-		ConditionType.ShipCount => QuestTrackerManagerResources.ConditionType_ShipCount,
-		ConditionType.ShipLevel => QuestTrackerManagerResources.ConditionType_ShipLevel,
-		ConditionType.ShipNationality => QuestTrackerManagerResources.ConditionType_ShipNationality,
+		ConditionType.Group => QuestTrackerManagerResources.Instance.ConditionType_Group,
+		ConditionType.Not => QuestTrackerManagerResources.Instance.ConditionType_Not,
+		ConditionType.Reference => QuestTrackerManagerResources.Instance.ConditionType_Reference,
+		ConditionType.ShipId => QuestTrackerManagerResources.Instance.ConditionType_Ship,
+		ConditionType.ShipType => QuestTrackerManagerResources.Instance.ConditionType_ShipType,
+		ConditionType.ShipClass => QuestTrackerManagerResources.Instance.ConditionType_ShipClass,
+		ConditionType.ShipPosition => QuestTrackerManagerResources.Instance.ConditionType_ShipPosition,
+		ConditionType.ShipCount => QuestTrackerManagerResources.Instance.ConditionType_ShipCount,
+		ConditionType.ShipLevel => QuestTrackerManagerResources.Instance.ConditionType_ShipLevel,
+		ConditionType.ShipNationality => QuestTrackerManagerResources.Instance.ConditionType_ShipNationality,
 
 		_ => "???",
 	};
@@ -254,28 +254,28 @@ public static class Converters
 
 	public static string ToDisplay(TaskType taskType) => taskType switch
 	{
-		TaskType.BossKill => QuestTrackerManagerResources.QuestTaskType_BossKill,
-		TaskType.Expedition => QuestTrackerManagerResources.QuestTaskType_Expedition,
-		TaskType.BattleNodeId => QuestTrackerManagerResources.QuestTaskType_BattleNodeId,
-		TaskType.NodeReach => QuestTrackerManagerResources.QuestTaskType_NodeReach,
-		TaskType.MapFirstClear => QuestTrackerManagerResources.QuestTaskType_MapFirstClear,
-		TaskType.Exercise => QuestTrackerManagerResources.QuestTaskType_Exercise,
-		TaskType.EquipmentScrap => QuestTrackerManagerResources.QuestTaskType_EquipmentScrap,
-		TaskType.EquipmentCategoryScrap => QuestTrackerManagerResources.QuestTaskType_EquipmentCategoryScrap,
-		TaskType.EquipmentCardTypeScrap => QuestTrackerManagerResources.QuestTaskType_EquipmentCardTypeScrap,
-		TaskType.EquipmentIconTypeScrap => QuestTrackerManagerResources.QuestTaskType_EquipmentIconTypeScrap,
+		TaskType.BossKill => QuestTrackerManagerResources.Instance.QuestTaskType_BossKill,
+		TaskType.Expedition => QuestTrackerManagerResources.Instance.QuestTaskType_Expedition,
+		TaskType.BattleNodeId => QuestTrackerManagerResources.Instance.QuestTaskType_BattleNodeId,
+		TaskType.NodeReach => QuestTrackerManagerResources.Instance.QuestTaskType_NodeReach,
+		TaskType.MapFirstClear => QuestTrackerManagerResources.Instance.QuestTaskType_MapFirstClear,
+		TaskType.Exercise => QuestTrackerManagerResources.Instance.QuestTaskType_Exercise,
+		TaskType.EquipmentScrap => QuestTrackerManagerResources.Instance.QuestTaskType_EquipmentScrap,
+		TaskType.EquipmentCategoryScrap => QuestTrackerManagerResources.Instance.QuestTaskType_EquipmentCategoryScrap,
+		TaskType.EquipmentCardTypeScrap => QuestTrackerManagerResources.Instance.QuestTaskType_EquipmentCardTypeScrap,
+		TaskType.EquipmentIconTypeScrap => QuestTrackerManagerResources.Instance.QuestTaskType_EquipmentIconTypeScrap,
 
-		TaskType.World1Map6ResourceNode => QuestTrackerManagerResources.QuestTaskType_World1Map6ResourceNode,
-		TaskType.World5Map6Boss1 => QuestTrackerManagerResources.QuestTaskType_5_6_1,
-		TaskType.World5Map6Boss2 => QuestTrackerManagerResources.QuestTaskType_5_6_2,
-		TaskType.World5Map6Boss3 => QuestTrackerManagerResources.QuestTaskType_5_6_3,
-		TaskType.World7Map2Boss1 => QuestTrackerManagerResources.QuestTaskType_7_2_1,
-		TaskType.World7Map2Boss2 => QuestTrackerManagerResources.QuestTaskType_7_2_2,
-		TaskType.World7Map3Boss1 => QuestTrackerManagerResources.QuestTaskType_7_3_1,
-		TaskType.World7Map3Boss2 => QuestTrackerManagerResources.QuestTaskType_7_3_2,
-		TaskType.World7Map5Boss1 => QuestTrackerManagerResources.QuestTaskType_7_5_1,
-		TaskType.World7Map5Boss2 => QuestTrackerManagerResources.QuestTaskType_7_5_2,
-		TaskType.World7Map5Boss3 => QuestTrackerManagerResources.QuestTaskType_7_5_3,
+		TaskType.World1Map6ResourceNode => QuestTrackerManagerResources.Instance.QuestTaskType_World1Map6ResourceNode,
+		TaskType.World5Map6Boss1 => QuestTrackerManagerResources.Instance.QuestTaskType_5_6_1,
+		TaskType.World5Map6Boss2 => QuestTrackerManagerResources.Instance.QuestTaskType_5_6_2,
+		TaskType.World5Map6Boss3 => QuestTrackerManagerResources.Instance.QuestTaskType_5_6_3,
+		TaskType.World7Map2Boss1 => QuestTrackerManagerResources.Instance.QuestTaskType_7_2_1,
+		TaskType.World7Map2Boss2 => QuestTrackerManagerResources.Instance.QuestTaskType_7_2_2,
+		TaskType.World7Map3Boss1 => QuestTrackerManagerResources.Instance.QuestTaskType_7_3_1,
+		TaskType.World7Map3Boss2 => QuestTrackerManagerResources.Instance.QuestTaskType_7_3_2,
+		TaskType.World7Map5Boss1 => QuestTrackerManagerResources.Instance.QuestTaskType_7_5_1,
+		TaskType.World7Map5Boss2 => QuestTrackerManagerResources.Instance.QuestTaskType_7_5_2,
+		TaskType.World7Map5Boss3 => QuestTrackerManagerResources.Instance.QuestTaskType_7_5_3,
 
 		_ => "???",
 	};

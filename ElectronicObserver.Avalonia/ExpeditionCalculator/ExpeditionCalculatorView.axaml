@@ -33,7 +33,7 @@
 		<CheckBox
 			Grid.Row="0"
 			Margin="4 0"
-			Content="{x:Static local:ExpeditionCalculatorResources.Monthly}"
+			Content="{Binding Monthly, Source={x:Static local:ExpeditionCalculatorResources.Instance}}"
 			IsChecked="{Binding ShowMonthlyExpeditions}"
 			IsThreeState="True"
 			/>
@@ -41,12 +41,12 @@
 		<StackPanel Grid.Row="1" Orientation="Horizontal">
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ExpeditionCalculatorResources.AllSparkled}"
+				Content="{Binding AllSparkled, Source={x:Static local:ExpeditionCalculatorResources.Instance}}"
 				IsChecked="{Binding FleetInfo.AllSparkled}"
 				/>
 
 			<StackPanel Margin="4 0" Orientation="Horizontal">
-				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ExpeditionCalculatorResources.SparkleCount}" />
+				<TextBlock VerticalAlignment="Center" Text="{Binding SparkleCount, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
 
 				<NumericUpDown
 					VerticalAlignment="Center"
@@ -58,7 +58,7 @@
 			</StackPanel>
 
 			<StackPanel Margin="4 0" Orientation="Horizontal">
-				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ExpeditionCalculatorResources.DrumCount}" />
+				<TextBlock VerticalAlignment="Center" Text="{Binding DrumCount, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
 
 				<NumericUpDown
 					VerticalAlignment="Center"
@@ -69,7 +69,7 @@
 			</StackPanel>
 
 			<StackPanel Margin="4 0" Orientation="Horizontal">
-				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ExpeditionCalculatorResources.FlagshipLevel}" />
+				<TextBlock VerticalAlignment="Center" Text="{Binding FlagshipLevel, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
 
 				<NumericUpDown
 					VerticalAlignment="Center"
@@ -94,15 +94,15 @@
 			ItemsSource="{Binding Expeditions}"
 			>
 			<DataGrid.Columns>
-				<DataGridTextColumn Binding="{Binding Score}" Header="{x:Static local:ExpeditionCalculatorResources.Score}" />
+				<DataGridTextColumn Binding="{Binding Score}" Header="{Binding Score, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
 				<DataGridTextColumn Binding="{Binding DisplayId}" Header="ID" />
-				<DataGridTextColumn Binding="{Binding Duration, StringFormat=hh\\:mm}" Header="{x:Static local:ExpeditionCalculatorResources.Duration}" />
-				<DataGridTextColumn Binding="{Binding Fuel}" Header="{x:Static local:ExpeditionCalculatorResources.Fuel}" />
-				<DataGridTextColumn Binding="{Binding Ammo}" Header="{x:Static local:ExpeditionCalculatorResources.Ammo}" />
-				<DataGridTextColumn Binding="{Binding Steel}" Header="{x:Static local:ExpeditionCalculatorResources.Steel}" />
-				<DataGridTextColumn Binding="{Binding Bauxite}" Header="{x:Static local:ExpeditionCalculatorResources.Bauxite}" />
+				<DataGridTextColumn Binding="{Binding Duration, StringFormat=hh\\:mm}" Header="{Binding Duration, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
+				<DataGridTextColumn Binding="{Binding Fuel}" Header="{Binding Fuel, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
+				<DataGridTextColumn Binding="{Binding Ammo}" Header="{Binding Ammo, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
+				<DataGridTextColumn Binding="{Binding Steel}" Header="{Binding Steel, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
+				<DataGridTextColumn Binding="{Binding Bauxite}" Header="{Binding Bauxite, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
 
-				<DataGridTemplateColumn Header="{x:Static local:ExpeditionCalculatorResources.Item1}">
+				<DataGridTemplateColumn Header="{Binding Item1, Source={x:Static local:ExpeditionCalculatorResources.Instance}}">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate DataType="local:ExpeditionViewModel">
 							<ContentControl Content="{Binding Item1}" />
@@ -110,7 +110,7 @@
 					</DataGridTemplateColumn.CellTemplate>
 				</DataGridTemplateColumn>
 
-				<DataGridTemplateColumn Header="{x:Static local:ExpeditionCalculatorResources.Item2}">
+				<DataGridTemplateColumn Header="{Binding Item2, Source={x:Static local:ExpeditionCalculatorResources.Instance}}">
 					<DataGridTemplateColumn.CellTemplate>
 						<DataTemplate DataType="local:ExpeditionViewModel">
 							<ContentControl Content="{Binding Item2}" />
@@ -118,7 +118,7 @@
 					</DataGridTemplateColumn.CellTemplate>
 				</DataGridTemplateColumn>
 
-				<DataGridTextColumn Binding="{Binding GreatSuccessRate, StringFormat={}{0:p2}}" Header="{x:Static local:ExpeditionCalculatorResources.GreatSuccess}" />
+				<DataGridTextColumn Binding="{Binding GreatSuccessRate, StringFormat={}{0:p2}}" Header="{Binding GreatSuccess, Source={x:Static local:ExpeditionCalculatorResources.Instance}}" />
 			</DataGrid.Columns>
 		</DataGrid>
 	</Grid>

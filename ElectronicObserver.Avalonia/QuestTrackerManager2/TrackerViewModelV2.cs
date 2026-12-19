@@ -42,7 +42,7 @@ public partial class TrackerViewModelV2 : ObservableObject, ITrackerViewModel
 	public int QuestId => Model.QuestId;
 	public int State => QuestProvider.TryGetQuest(QuestId)?.State ?? 0;
 	public string? Code => QuestProvider.TryGetQuest(QuestId)?.Code;
-	public string Name => QuestProvider.TryGetQuest(QuestId)?.Name ?? QuestTrackerManagerResources.UnknownQuest;
+	public string Name => QuestProvider.TryGetQuest(QuestId)?.Name ?? QuestTrackerManagerResources.Instance.UnknownQuest;
 	public string? Description => QuestProvider.TryGetQuest(QuestId)?.Description;
 
 	public QuestResetType QuestResetType =>

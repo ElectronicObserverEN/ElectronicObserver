@@ -6,6 +6,7 @@ using System.Timers;
 using System.Windows;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
+using ElectronicObserver.Avalonia.Translation;
 using ElectronicObserver.Common;
 using ElectronicObserver.Core;
 using ElectronicObserver.Utility;
@@ -25,6 +26,7 @@ namespace ElectronicObserver.Window.Settings;
 public partial class ConfigurationViewModel : WindowViewModelBase
 {
 	public ConfigurationTranslationViewModel Translation { get; }
+	private TranslationService TranslationService { get; }
 
 	public ConfigurationConnectionViewModel Connection { get; }
 	public ConfigurationUIViewModel UI { get; }
@@ -61,6 +63,7 @@ public partial class ConfigurationViewModel : WindowViewModelBase
 	public ConfigurationViewModel()
 	{
 		Translation = Ioc.Default.GetRequiredService<ConfigurationTranslationViewModel>();
+		TranslationService = Ioc.Default.GetRequiredService<TranslationService>();
 
 		Connection = new(Configuration.Config.Connection);
 		UI = new(Configuration.Config.UI);
@@ -127,6 +130,7 @@ public partial class ConfigurationViewModel : WindowViewModelBase
 		if (!TrySaveConfigurations()) return;
 
 		Configuration.Instance.OnConfigurationChanged();
+		TranslationService.NotifyLanguageChanged(UI.Culture);
 		DialogResult = true;
 	}
 

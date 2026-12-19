@@ -9,7 +9,7 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	xmlns:translations="clr-namespace:ElectronicObserver.Translations"
 	xmlns:ui="http://schemas.modernwpf.com/2019"
-	Title="{x:Static avaloniaTranslations:ShipGroupResources.DataGridSettings}"
+	Title="{Binding DataGridSettings, Source={x:Static avaloniaTranslations:ShipGroupResources.Instance}}"
 	Width="800"
 	Height="450"
 	d:DataContext="{d:DesignInstance local:DataGridSettingsViewModel}"

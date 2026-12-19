@@ -129,6 +129,6 @@ public class ProgressPractice : ProgressData
 
 	public override string GetClearCondition()
 	{
-		return QuestTracking.Exercise + (WinOnly ? QuestTracking.ClearConditionVictories : "×") + ProgressMax;
+		return QuestTracking.Instance.Exercise + (WinOnly ? QuestTracking.Instance.ClearConditionVictories : "×") + ProgressMax;
 	}
 }

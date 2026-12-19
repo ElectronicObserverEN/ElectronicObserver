@@ -12,6 +12,6 @@ public class SenkaLeaderboardTranslationViewModel : TranslationBaseViewModel
 	public string Rank => SenkaLeaderboardResources.Rank;
 	public string Admiral => SenkaLeaderboardResources.Admiral;
 	public string Senka => SenkaViewerResources.Senka;
-	public string Medal => UseItemResources.FirstClassMedal;
+	public string Medal => UseItemResources.Instance.FirstClassMedal;
 	public string AdmiralComment => SenkaLeaderboardResources.AdmiralComment;
 }

@@ -100,12 +100,12 @@ public sealed partial class QuestTrackerManager2ViewModel : ObservableObject, IQ
 
 		if (clashingTrackers.Count > 0)
 		{
-			string warning = string.Format(QuestTrackerManagerResources.TrackerOverwrite, string.Join("\n", Trackers
+			string warning = string.Format(QuestTrackerManagerResources.Instance.TrackerOverwrite, string.Join("\n", Trackers
 				.Where(t => clashingTrackers.Select(x => x.QuestId).Contains(t.QuestId))
 				.Select(t => t.Model.QuestId)));
 
 			// todo: implement a proper dialog service for this
-			// if (MessageBox.Show(warning, QuestTrackerManagerResources.Warning, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+			// if (MessageBox.Show(warning, QuestTrackerManagerResources.Instance.Warning, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
 			{
 				foreach (TrackerModelV2 tracker in clashingTrackers)
 				{

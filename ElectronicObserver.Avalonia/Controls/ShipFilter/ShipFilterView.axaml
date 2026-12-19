@@ -34,7 +34,7 @@
 				<TextBlock
 					Margin="2 0"
 					VerticalAlignment="Center"
-					Text="{x:Static local:ShipFilterResources.Name}"
+					Text="{Binding Name, Source={x:Static local:ShipFilterResources.Instance}}"
 					/>
 				<TextBox
 					MinWidth="80"
@@ -46,60 +46,60 @@
 			<local:NumberRange
 				Maximum="{Binding AswMax}"
 				Minimum="{Binding AswMin}"
-				Text="{x:Static local:ShipFilterResources.Asw}"
+				Text="{Binding Asw, Source={x:Static local:ShipFilterResources.Instance}}"
 				/>
 
 			<local:NumberRange
 				Maximum="{Binding LuckMax}"
 				Minimum="{Binding LuckMin}"
-				Text="{x:Static local:ShipFilterResources.Luck}"
+				Text="{Binding Luck, Source={x:Static local:ShipFilterResources.Instance}}"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.Daihatsu}"
+				Content="{Binding Daihatsu, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding CanEquipDaihatsu}"
 				IsThreeState="True"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.Tank}"
+				Content="{Binding Tank, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding CanEquipTank}"
 				IsThreeState="True"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.Fcf}"
+				Content="{Binding Fcf, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding CanEquipFcf}"
 				IsThreeState="True"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.Bulge}"
+				Content="{Binding Bulge, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding CanEquipBulge}"
 				IsThreeState="True"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.SeaplaneFighter}"
+				Content="{Binding SeaplaneFighter, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding CanEquipSeaplaneFighter}"
 				IsThreeState="True"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.Expansion}"
+				Content="{Binding Expansion, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding IsExpansionSlotAvailable}"
 				IsThreeState="True"
 				/>
 
 			<CheckBox
 				Margin="4 0"
-				Content="{x:Static local:ShipFilterResources.FinalRemodel}"
+				Content="{Binding FinalRemodel, Source={x:Static local:ShipFilterResources.Instance}}"
 				IsChecked="{Binding FinalRemodel}"
 				/>
 		</WrapPanel>

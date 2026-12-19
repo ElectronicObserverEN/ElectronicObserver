@@ -26,13 +26,13 @@ public sealed class TaskDisplayerService(IKCDatabase kcDatabase)
 		MapFirstClearTaskViewModel m => $"{m.Progress}/{m.Count} {MapFirstClearCondition(m)}",
 		ExerciseTaskViewModel e => $"{e.Progress}/{e.Count} {ExerciseCondition(e)}",
 		EquipmentScrapTaskViewModel e =>
-			$"{e.Progress}/{e.Count} {e.SelectedEquipment?.NameEN}{QuestTracking.Discard}{e.Count}{QuestTracking.NumberOfPieces}",
+			$"{e.Progress}/{e.Count} {e.SelectedEquipment?.NameEN}{QuestTracking.Instance.Discard}{e.Count}{QuestTracking.Instance.NumberOfPieces}",
 		EquipmentCategoryScrapTaskViewModel e =>
-			$"{e.Progress}/{e.Count} {Converters.ToDisplay(e.Category, KcDatabase)}{QuestTracking.Discard}{e.Count}{QuestTracking.NumberOfPieces}",
+			$"{e.Progress}/{e.Count} {Converters.ToDisplay(e.Category, KcDatabase)}{QuestTracking.Instance.Discard}{e.Count}{QuestTracking.Instance.NumberOfPieces}",
 		EquipmentCardTypeScrapTaskViewModel e =>
-			$"{e.Progress}/{e.Count} {QuestTracking.Illust}[{Converters.ToDisplay(e.CardType)}]{QuestTracking.Discard}{e.Count}{QuestTracking.NumberOfPieces}",
+			$"{e.Progress}/{e.Count} {QuestTracking.Instance.Illust}[{Converters.ToDisplay(e.CardType)}]{QuestTracking.Instance.Discard}{e.Count}{QuestTracking.Instance.NumberOfPieces}",
 		EquipmentIconTypeScrapTaskViewModel e =>
-			$"{e.Progress}/{e.Count} {QuestTracking.Icon}[{Converters.ToDisplay(e.IconType)}]{QuestTracking.Discard}{e.Count}{QuestTracking.NumberOfPieces}",
+			$"{e.Progress}/{e.Count} {QuestTracking.Instance.Icon}[{Converters.ToDisplay(e.IconType)}]{QuestTracking.Instance.Discard}{e.Count}{QuestTracking.Instance.NumberOfPieces}",
 
 		_ => string.Empty,
 	};
@@ -42,7 +42,7 @@ public sealed class TaskDisplayerService(IKCDatabase kcDatabase)
 		StringBuilder sb = new();
 
 		sb.Append(task.Map.Display);
-		sb.Append(QuestTracking.ClearConditionBoss);
+		sb.Append(QuestTracking.Instance.ClearConditionBoss);
 		sb.Append(RankCondition(task.Rank));
 		sb.Append(task.Count);
 
@@ -71,24 +71,24 @@ public sealed class TaskDisplayerService(IKCDatabase kcDatabase)
 
 		sb.Append(task.Map.Display);
 		sb.Append(NodesDisplay(task.Name, task.NodeIds));
-		sb.Append(QuestTracking.Reach);
+		sb.Append(QuestTracking.Instance.Reach);
 		sb.Append(task.Count);
 
 		return sb.ToString();
 	}
 
 	private static string MapFirstClearCondition(MapFirstClearTaskViewModel task) =>
-		$"{task.Map.Display}{QuestTracking.MapFirstClear}{task.Count}";
+		$"{task.Map.Display}{QuestTracking.Instance.MapFirstClear}{task.Count}";
 
 	private static string ExerciseCondition(ExerciseTaskViewModel task)
 	{
 		StringBuilder sb = new();
 
-		sb.Append(QuestTracking.Exercise);
+		sb.Append(QuestTracking.Instance.Exercise);
 		sb.Append(task.Rank switch
 		{
-			BattleRank.D or BattleRank.C => $"{task.Rank}{QuestTracking.ClearConditionOrHigher}",
-			>= BattleRank.B => $"{task.Rank}{QuestTracking.ClearConditionRankVictories}",
+			BattleRank.D or BattleRank.C => $"{task.Rank}{QuestTracking.Instance.ClearConditionOrHigher}",
+			>= BattleRank.B => $"{task.Rank}{QuestTracking.Instance.ClearConditionRankVictories}",
 			_ => "×",
 		});
 		sb.Append(task.Count);
@@ -98,12 +98,12 @@ public sealed class TaskDisplayerService(IKCDatabase kcDatabase)
 
 	private static string RankCondition(BattleRank rank) => rank switch
 	{
-		BattleRank.Any => QuestTracking.ClearConditionClear,
-		BattleRank.D or BattleRank.C => $"{rank}{QuestTracking.ClearConditionOrHigher}",
+		BattleRank.Any => QuestTracking.Instance.ClearConditionClear,
+		BattleRank.D or BattleRank.C => $"{rank}{QuestTracking.Instance.ClearConditionOrHigher}",
 		BattleRank.B => "",
-		BattleRank.A or BattleRank.S or BattleRank.SS => $"{rank}{QuestTracking.ClearConditionRankVictories}",
+		BattleRank.A or BattleRank.S or BattleRank.SS => $"{rank}{QuestTracking.Instance.ClearConditionRankVictories}",
 
-		_ => QuestTracking.ClearConditionBattle,
+		_ => QuestTracking.Instance.ClearConditionBattle,
 	};
 
 	private static string NodesDisplay(string? name, IEnumerable<NodeIdViewModel> nodeIds)

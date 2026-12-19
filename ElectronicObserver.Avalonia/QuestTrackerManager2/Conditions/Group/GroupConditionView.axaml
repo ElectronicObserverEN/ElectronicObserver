@@ -20,7 +20,7 @@
 
 			<StackPanel Orientation="Horizontal">
 				<ComboBox ItemsSource="{Binding ConditionTypes}" SelectedItem="{Binding ConditionType}" />
-				<Button Command="{Binding AddConditionCommand}" Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.AddCondition}" />
+				<Button Command="{Binding AddConditionCommand}" Content="{Binding AddCondition, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}" />
 			</StackPanel>
 
 			<ItemsControl ItemsSource="{Binding Conditions}">
@@ -31,7 +31,7 @@
 							<Button
 								Command="{Binding $parent[ItemsControl].((group:GroupConditionViewModel)DataContext).RemoveConditionCommand}"
 								CommandParameter="{Binding}"
-								Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.RemoveCondition}"
+								Content="{Binding RemoveCondition, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}"
 								Theme="{StaticResource RemoveButton}"
 								/>
 						</StackPanel>

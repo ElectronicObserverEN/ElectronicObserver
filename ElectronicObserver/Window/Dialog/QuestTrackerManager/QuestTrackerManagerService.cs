@@ -61,7 +61,7 @@ public class QuestTrackerManagerService
 			manager.LastTrackerSave = DateTime.Now;
 
 			manager.Save();
-			Utility.Logger.Add(1, QuestTracking.AutoSavedProgress);
+			Utility.Logger.Add(1, QuestTracking.Instance.AutoSavedProgress);
 		}
 	}
 

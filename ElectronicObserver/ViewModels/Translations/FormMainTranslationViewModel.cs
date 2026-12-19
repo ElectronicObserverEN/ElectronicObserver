@@ -86,11 +86,11 @@ public class FormMainTranslationViewModel : TranslationBaseViewModel
 	public string StripMenu_Tool_ExpeditionCheck => MainResources.Tool_ExpeditionCheck.Replace("_", "__").Replace("&", "_");
 	public string StripMenu_Tool_KancolleProgress => KancolleProgressResources.Title;
 	public string StripMenu_Tool_ExtraBrowser => MainResources.Tool_ExtraBrowser.Replace("_", "__").Replace("&", "_");
-	public string StripMenu_Tool_QuestTrackerManager => QuestTrackerManagerResources.Title;
+	public string StripMenu_Tool_QuestTrackerManager => QuestTrackerManagerResources.Instance.Title;
 	public string EventLockPlannerTitle => EventLockPlannerResources.Title;
 	public string EquipmentUpgradePlannerTitle => EquipmentUpgradePlannerResources.Title;
-	public string ExpeditionCalculatorTitle => ExpeditionCalculatorResources.Title;
-	public string UiBlocker => UiBlockerResources.UiBlocker;
+	public string ExpeditionCalculatorTitle => ExpeditionCalculatorResources.Instance.Title;
+	public string UiBlocker => UiBlockerResources.Instance.UiBlocker;
 
 	public string StripMenu_Debug => MainResources.Debug.Replace("_", "__").Replace("&", "_");
 	public string StripMenu_Debug_LoadAPIFromFile => MainResources.Debug_LoadAPIFromFile.Replace("_", "__").Replace("&", "_");

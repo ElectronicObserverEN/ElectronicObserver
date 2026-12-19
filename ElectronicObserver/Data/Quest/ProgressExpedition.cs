@@ -47,7 +47,7 @@ public class ProgressExpedition : ProgressData
 		}
 		else
 		{
-			sb.Append(QuestTracking.Expedition);
+			sb.Append(QuestTracking.Instance.Expedition);
 		}
 		sb.Append(ProgressMax);
 

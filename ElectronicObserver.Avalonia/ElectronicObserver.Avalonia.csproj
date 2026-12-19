@@ -48,9 +48,10 @@
 	<PropertyGroup>
 		<ResXGenerator_GenerateCode>true</ResXGenerator_GenerateCode>
 		<ResXGenerator_PublicClass>true</ResXGenerator_PublicClass>
+		<ResXGenerator_PartialClass>true</ResXGenerator_PartialClass>
+		<ResXGenerator_StaticClass>false</ResXGenerator_StaticClass>
+		<ResXGenerator_StaticMembers>false</ResXGenerator_StaticMembers>
 		<ResXGenerator_NullForgivingOperators>true</ResXGenerator_NullForgivingOperators>
-		<ResXGenerator_StaticClass>true</ResXGenerator_StaticClass>
-		<ResXGenerator_StaticMembers>true</ResXGenerator_StaticMembers>
 	</PropertyGroup>
 
 </Project>

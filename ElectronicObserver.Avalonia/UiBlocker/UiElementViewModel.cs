@@ -47,8 +47,8 @@ public sealed partial class UiElementViewModel : ObservableObject
 
 	public static string ConditionTypeDisplay(ConditionViewModel condition) => condition switch
 	{
-		{ Type: ConditionType.Location, SelectedMapOption: { } map, Model.CellIds: [] } => $"{ConditionTypeResources.Location} {map.AreaId}-{map.InfoId}",
-		{ Type: ConditionType.Location, SelectedMapOption: { } map } => $"{ConditionTypeResources.Location} {map.AreaId}-{map.InfoId} ({string.Join(", ", condition.Nodes.Where(n => n.IsChecked).Select(n => n.Letter))})",
+		{ Type: ConditionType.Location, SelectedMapOption: { } map, Model.CellIds: [] } => $"{ConditionTypeResources.Instance.Location} {map.AreaId}-{map.InfoId}",
+		{ Type: ConditionType.Location, SelectedMapOption: { } map } => $"{ConditionTypeResources.Instance.Location} {map.AreaId}-{map.InfoId} ({string.Join(", ", condition.Nodes.Where(n => n.IsChecked).Select(n => n.Letter))})",
 
 		{ Type: ConditionType.BattleRankAtLeast or ConditionType.BattleRankAtMost, Rank: { } rank } => $"{condition.Type.ToDisplay()} {rank.ToDisplay()}",
 		

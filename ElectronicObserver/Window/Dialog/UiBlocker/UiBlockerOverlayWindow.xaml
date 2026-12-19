@@ -13,7 +13,7 @@
 	WindowStyle="None"
 	mc:Ignorable="d"
 	>
-	<Border Background="{Binding BackgroundColor, Converter={StaticResource HexToBrushConverter}, Mode=OneWay}" ToolTip="{x:Static uiBlocker:UiBlockerResources.BlockerBypassToolTip}">
+	<Border Background="{Binding BackgroundColor, Converter={StaticResource HexToBrushConverter}, Mode=OneWay}" ToolTip="{Binding BlockerBypassToolTip, Source={x:Static uiBlocker:UiBlockerResources.Instance}}">
 		<Image
 			HorizontalAlignment="Center"
 			VerticalAlignment="Center"

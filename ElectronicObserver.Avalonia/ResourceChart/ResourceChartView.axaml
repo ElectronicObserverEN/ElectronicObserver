@@ -31,14 +31,14 @@
 			Spacing="4"
 			>
 			<StackPanel Orientation="Horizontal" Spacing="4">
-				<Button Click="SaveImage_Click" Content="{x:Static local:ResourceChartResources.SaveImage}" />
-				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ResourceChartResources.Start}" />
+				<Button Click="SaveImage_Click" Content="{Binding SaveImage, Source={x:Static local:ResourceChartResources.Instance}}" />
+				<TextBlock VerticalAlignment="Center" Text="{Binding Start, Source={x:Static local:ResourceChartResources.Instance}}" />
 				<CalendarDatePicker
 					DisplayDateEnd="{Binding MaxDate}"
 					DisplayDateStart="{Binding MinDate}"
 					SelectedDate="{Binding DateBegin}"
 					/>
-				<TextBlock VerticalAlignment="Center" Text="{x:Static local:ResourceChartResources.End}" />
+				<TextBlock VerticalAlignment="Center" Text="{Binding End, Source={x:Static local:ResourceChartResources.Instance}}" />
 				<CalendarDatePicker
 					DisplayDateEnd="{Binding MaxDate}"
 					DisplayDateStart="{Binding MinDate}"
@@ -64,12 +64,12 @@
 
 				<CheckBox
 					VerticalAlignment="Center"
-					Content="{x:Static local:ResourceChartResources.DivideByDay}"
+					Content="{Binding DivideByDay, Source={x:Static local:ResourceChartResources.Instance}}"
 					IsChecked="{Binding DivideByDay}"
 					/>
 				<CheckBox
 					VerticalAlignment="Center"
-					Content="{x:Static local:ResourceChartResources.ShowAllData}"
+					Content="{Binding ShowAllData, Source={x:Static local:ResourceChartResources.Instance}}"
 					IsChecked="{Binding ShowAllData}"
 					/>
 			</StackPanel>
@@ -86,27 +86,27 @@
 				<StackPanel IsVisible="{Binding IsResourceChart}" Spacing="4">
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowFuel}"
-						Text="{x:Static local:ResourceChartResources.Fuel}"
+						Text="{Binding Fuel, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.Fuel}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowAmmo}"
-						Text="{x:Static local:ResourceChartResources.Ammo}"
+						Text="{Binding Ammo, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.Ammo}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowSteel}"
-						Text="{x:Static local:ResourceChartResources.Steel}"
+						Text="{Binding Steel, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.Steel}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowBauxite}"
-						Text="{x:Static local:ResourceChartResources.Baux}"
+						Text="{Binding Baux, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.Bauxite}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowInstantRepair}"
-						Text="{x:Static local:ResourceChartResources.Bucket}"
+						Text="{Binding Bucket, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.InstantRepair}}"
 						/>
 				</StackPanel>
@@ -114,22 +114,22 @@
 				<StackPanel IsVisible="{Binding IsMaterialChart}" Spacing="4">
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowInstantConstruction}"
-						Text="{x:Static local:ResourceChartResources.Flamethrower}"
+						Text="{Binding Flamethrower, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.InstantConstruction}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowInstantRepair}"
-						Text="{x:Static local:ResourceChartResources.Bucket}"
+						Text="{Binding Bucket, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.InstantRepair}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowDevelopmentMaterial}"
-						Text="{x:Static local:ResourceChartResources.DevMat}"
+						Text="{Binding DevMat, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.DevelopmentMaterial}}"
 						/>
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowModdingMaterial}"
-						Text="{x:Static local:ResourceChartResources.ImpMat}"
+						Text="{Binding ImpMat, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.ModdingMaterial}}"
 						/>
 				</StackPanel>
@@ -137,7 +137,7 @@
 				<StackPanel IsVisible="{Binding IsExperienceChart}" Spacing="4">
 					<local:ChartItemToggle
 						IsChecked="{Binding ShowExperience}"
-						Text="{x:Static local:ResourceChartResources.Experience}"
+						Text="{Binding Experience, Source={x:Static local:ResourceChartResources.Instance}}"
 						Color="{StaticResource {x:Static local:ColorKeys.Experience}}"
 						/>
 				</StackPanel>

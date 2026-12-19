@@ -534,28 +534,28 @@ public static class SystemUiBlockers
 
 	public static string? GetName(Guid id) => id switch
 	{
-		_ when id == TaihaBlocker.Id => DefaultUiBlockerResources.Taiha,
-		_ when id == DoubleLineTouchBlocker.Id => DefaultUiBlockerResources.DoubleLineTouch,
-		_ when id == EchelonTouchBlocker.Id => DefaultUiBlockerResources.EchelonTouch,
-		_ when id == SecondPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.SecondPatrolFormationTouch,
-		_ when id == FourthPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.FourthPatrolFormationTouch,
-		_ when id == BossSBlocker.Id => DefaultUiBlockerResources.BossS,
-		_ when id == Leveling5_2Blocker.Id => DefaultUiBlockerResources.Leveling5_2,
-		_ when id == Leveling5_3_PBlocker.Id => DefaultUiBlockerResources.Leveling5_3_P,
+		_ when id == TaihaBlocker.Id => DefaultUiBlockerResources.Instance.Taiha,
+		_ when id == DoubleLineTouchBlocker.Id => DefaultUiBlockerResources.Instance.DoubleLineTouch,
+		_ when id == EchelonTouchBlocker.Id => DefaultUiBlockerResources.Instance.EchelonTouch,
+		_ when id == SecondPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.Instance.SecondPatrolFormationTouch,
+		_ when id == FourthPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.Instance.FourthPatrolFormationTouch,
+		_ when id == BossSBlocker.Id => DefaultUiBlockerResources.Instance.BossS,
+		_ when id == Leveling5_2Blocker.Id => DefaultUiBlockerResources.Instance.Leveling5_2,
+		_ when id == Leveling5_3_PBlocker.Id => DefaultUiBlockerResources.Instance.Leveling5_3_P,
 
 		_ => null,
 	};
 
 	public static string? GetDescription(Guid id) => id switch
 	{
-		_ when id == TaihaBlocker.Id => DefaultUiBlockerResources.Taiha_Description,
-		_ when id == DoubleLineTouchBlocker.Id => DefaultUiBlockerResources.DoubleLineTouch_Description,
-		_ when id == EchelonTouchBlocker.Id => DefaultUiBlockerResources.EchelonTouch_Description,
-		_ when id == SecondPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.SecondPatrolFormationTouch_Description,
-		_ when id == FourthPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.FourthPatrolFormationTouch_Description,
-		_ when id == BossSBlocker.Id => DefaultUiBlockerResources.BossS_Description,
-		_ when id == Leveling5_2Blocker.Id => DefaultUiBlockerResources.Leveling5_2_Description,
-		_ when id == Leveling5_3_PBlocker.Id => DefaultUiBlockerResources.Leveling5_3_P_Description,
+		_ when id == TaihaBlocker.Id => DefaultUiBlockerResources.Instance.Taiha_Description,
+		_ when id == DoubleLineTouchBlocker.Id => DefaultUiBlockerResources.Instance.DoubleLineTouch_Description,
+		_ when id == EchelonTouchBlocker.Id => DefaultUiBlockerResources.Instance.EchelonTouch_Description,
+		_ when id == SecondPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.Instance.SecondPatrolFormationTouch_Description,
+		_ when id == FourthPatrolFormationTouchBlocker.Id => DefaultUiBlockerResources.Instance.FourthPatrolFormationTouch_Description,
+		_ when id == BossSBlocker.Id => DefaultUiBlockerResources.Instance.BossS_Description,
+		_ when id == Leveling5_2Blocker.Id => DefaultUiBlockerResources.Instance.Leveling5_2_Description,
+		_ when id == Leveling5_3_PBlocker.Id => DefaultUiBlockerResources.Instance.Leveling5_3_P_Description,
 
 		_ => null,
 	};

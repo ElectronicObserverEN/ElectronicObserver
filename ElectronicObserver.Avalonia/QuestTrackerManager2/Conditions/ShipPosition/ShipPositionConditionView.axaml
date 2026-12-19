@@ -33,14 +33,14 @@
 
 			<StackPanel IsVisible="{Binding Condition, Converter={x:Static ObjectConverters.IsNull}}" Orientation="Horizontal">
 				<ComboBox ItemsSource="{Binding ConditionTypes}" SelectedItem="{Binding ConditionType}" />
-				<Button Command="{Binding CreateConditionCommand}" Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.AddCondition}" />
+				<Button Command="{Binding CreateConditionCommand}" Content="{Binding AddCondition, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}" />
 			</StackPanel>
 
 			<StackPanel IsVisible="{Binding Condition, Converter={x:Static ObjectConverters.IsNotNull}}" Orientation="Horizontal">
 				<ContentControl Content="{Binding Condition}" />
 				<Button
 					Command="{Binding RemoveConditionCommand}"
-					Content="{x:Static questTrackerManager2:QuestTrackerManagerResources.RemoveCondition}"
+					Content="{Binding RemoveCondition, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}"
 					Theme="{StaticResource RemoveButton}"
 					/>
 			</StackPanel>
