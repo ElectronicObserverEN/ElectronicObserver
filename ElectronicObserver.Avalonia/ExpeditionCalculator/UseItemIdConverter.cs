@@ -10,18 +10,18 @@ public class UseItemIdConverter : IValueConverter
 	{
 		return value switch
 		{
-			UseItemId.Fuel => ExpeditionCalculatorResources.Fuel,
-			UseItemId.Ammo => ExpeditionCalculatorResources.Ammo,
-			UseItemId.Steel => ExpeditionCalculatorResources.Steel,
-			UseItemId.Bauxite => ExpeditionCalculatorResources.Bauxite,
-			UseItemId.InstantRepair => ExpeditionCalculatorResources.InstantRepair,
-			UseItemId.InstantConstruction => ExpeditionCalculatorResources.InstantConstruction,
-			UseItemId.DevelopmentMaterial => ExpeditionCalculatorResources.DevelopmentMaterial,
-			UseItemId.ImproveMaterial => ExpeditionCalculatorResources.ImproveMaterial,
-			UseItemId.FurnitureBoxSmall => ExpeditionCalculatorResources.FurnitureBoxSmall,
-			UseItemId.FurnitureBoxMedium => ExpeditionCalculatorResources.FurnitureBoxMedium,
-			UseItemId.FurnitureBoxLarge => ExpeditionCalculatorResources.FurnitureBoxLarge,
-			UseItemId.MoraleFoodIrako => ExpeditionCalculatorResources.MoraleFoodIrako,
+			UseItemId.Fuel => ExpeditionCalculatorResources.Instance.Fuel,
+			UseItemId.Ammo => ExpeditionCalculatorResources.Instance.Ammo,
+			UseItemId.Steel => ExpeditionCalculatorResources.Instance.Steel,
+			UseItemId.Bauxite => ExpeditionCalculatorResources.Instance.Bauxite,
+			UseItemId.InstantRepair => ExpeditionCalculatorResources.Instance.InstantRepair,
+			UseItemId.InstantConstruction => ExpeditionCalculatorResources.Instance.InstantConstruction,
+			UseItemId.DevelopmentMaterial => ExpeditionCalculatorResources.Instance.DevelopmentMaterial,
+			UseItemId.ImproveMaterial => ExpeditionCalculatorResources.Instance.ImproveMaterial,
+			UseItemId.FurnitureBoxSmall => ExpeditionCalculatorResources.Instance.FurnitureBoxSmall,
+			UseItemId.FurnitureBoxMedium => ExpeditionCalculatorResources.Instance.FurnitureBoxMedium,
+			UseItemId.FurnitureBoxLarge => ExpeditionCalculatorResources.Instance.FurnitureBoxLarge,
+			UseItemId.MoraleFoodIrako => ExpeditionCalculatorResources.Instance.MoraleFoodIrako,
 			_ => "???",
 		};
 	}

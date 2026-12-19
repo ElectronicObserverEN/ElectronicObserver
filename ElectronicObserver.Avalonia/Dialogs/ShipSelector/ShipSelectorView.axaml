@@ -43,7 +43,7 @@
 				<DataGridTextColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding Ship.Name}"
-					Header="{x:Static shipFilter:ShipFilterResources.Name}"
+					Header="{Binding Name, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:ShipViewModel"
@@ -53,52 +53,52 @@
 				<DataGridTextColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding Ship.FirepowerBase}"
-					Header="{x:Static local:ShipSelectorResources.Firepower}"
+					Header="{Binding Firepower, Source={x:Static local:ShipSelectorResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding NightPowerBase}"
-					Header="{x:Static local:ShipSelectorResources.NightBattlePower}"
+					Header="{Binding NightBattlePower, Source={x:Static local:ShipSelectorResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding Ship.ASWBase}"
-					Header="{x:Static shipFilter:ShipFilterResources.Asw}"
+					Header="{Binding Asw, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridTextColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding Ship.LuckTotal}"
-					Header="{x:Static shipFilter:ShipFilterResources.Luck}"
+					Header="{Binding Luck, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridCheckBoxColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding CanEquipDaihatsu}"
-					Header="{x:Static shipFilter:ShipFilterResources.Daihatsu}"
+					Header="{Binding Daihatsu, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridCheckBoxColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding CanEquipTank}"
-					Header="{x:Static shipFilter:ShipFilterResources.Tank}"
+					Header="{Binding Tank, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridCheckBoxColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding CanEquipFcf}"
-					Header="{x:Static shipFilter:ShipFilterResources.Fcf}"
+					Header="{Binding Fcf, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridCheckBoxColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding CanEquipBulge}"
-					Header="{x:Static shipFilter:ShipFilterResources.Bulge}"
+					Header="{Binding Bulge, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridCheckBoxColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding CanEquipSeaplaneFighter}"
-					Header="{x:Static shipFilter:ShipFilterResources.SeaplaneFighter}"
+					Header="{Binding SeaplaneFighter, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 				<DataGridCheckBoxColumn
 					x:DataType="local:ShipViewModel"
 					Binding="{Binding IsExpansionSlotAvailable}"
-					Header="{x:Static shipFilter:ShipFilterResources.Expansion}"
+					Header="{Binding Expansion, Source={x:Static shipFilter:ShipFilterResources.Instance}}"
 					/>
 			</DataGrid.Columns>
 		</DataGrid>

@@ -329,6 +329,7 @@ public partial class App
 			.AddSingleton<ElectronicObserverApiTranslationViewModel>()
 			.AddSingleton<BonodereSubmissionTranslationViewModel>()
 			.AddSingleton<SenkaLeaderboardTranslationViewModel>()
+			.AddTranslations(Configuration.Config.UI.Culture)
 			// tools
 			.AddSingleton<ShipTrainingPlanViewerViewModel>()
 			.AddSingleton<PhaseFactory>()

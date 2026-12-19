@@ -109,7 +109,7 @@ public class ProgressSpecialBattle : ProgressBattle
 		var sb = new StringBuilder(base.GetClearCondition());
 
 		if (GaugeIndex != -1)
-			sb.AppendFormat(QuestTracking.GaugeIndex, GaugeIndex);
+			sb.AppendFormat(QuestTracking.Instance.GaugeIndex, GaugeIndex);
 
 		return sb.ToString();
 	}

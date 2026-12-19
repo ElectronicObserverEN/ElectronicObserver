@@ -38,7 +38,7 @@
 			<StackPanel Spacing="12">
 
 				<StackPanel Spacing="4">
-					<TextBlock Opacity="0.7" Text="{x:Static resources:UiBlockerResources.Position}" />
+					<TextBlock Opacity="0.7" Text="{Binding Position, Source={x:Static resources:UiBlockerResources.Instance}}" />
 
 					<StackPanel Orientation="Horizontal">
 						<ComboBox
@@ -57,7 +57,7 @@
 						<Button
 							Margin="4 0"
 							Command="{Binding ApplyPresetCommand}"
-							Content="{x:Static resources:UiBlockerResources.Default}"
+							Content="{Binding Default, Source={x:Static resources:UiBlockerResources.Instance}}"
 							/>
 					</StackPanel>
 
@@ -66,25 +66,25 @@
 							Grid.Row="0"
 							Grid.Column="0"
 							Opacity="0.7"
-							Text="{x:Static resources:UiBlockerResources.Top}"
+							Text="{Binding Top, Source={x:Static resources:UiBlockerResources.Instance}}"
 							/>
 						<TextBlock
 							Grid.Row="0"
 							Grid.Column="1"
 							Opacity="0.7"
-							Text="{x:Static resources:UiBlockerResources.Left}"
+							Text="{Binding Left, Source={x:Static resources:UiBlockerResources.Instance}}"
 							/>
 						<TextBlock
 							Grid.Row="0"
 							Grid.Column="2"
 							Opacity="0.7"
-							Text="{x:Static resources:UiBlockerResources.Width}"
+							Text="{Binding Width, Source={x:Static resources:UiBlockerResources.Instance}}"
 							/>
 						<TextBlock
 							Grid.Row="0"
 							Grid.Column="3"
 							Opacity="0.7"
-							Text="{x:Static resources:UiBlockerResources.Height}"
+							Text="{Binding Height, Source={x:Static resources:UiBlockerResources.Instance}}"
 							/>
 
 						<NumericUpDown
@@ -127,7 +127,7 @@
 				</StackPanel>
 
 				<StackPanel Spacing="4">
-					<TextBlock Opacity="0.7" Text="{x:Static resources:UiBlockerResources.Background}" />
+					<TextBlock Opacity="0.7" Text="{Binding Background, Source={x:Static resources:UiBlockerResources.Instance}}" />
 
 					<ColorPicker
 						Width="100"
@@ -139,7 +139,7 @@
 					<Grid ColumnDefinitions="* Auto">
 						<TextBox
 							Grid.Column="0"
-							PlaceholderText="{x:Static resources:UiBlockerResources.Image}"
+							PlaceholderText="{Binding Image, Source={x:Static resources:UiBlockerResources.Instance}}"
 							Text="{Binding ImagePath}"
 							/>
 
@@ -152,7 +152,7 @@
 				</StackPanel>
 
 				<StackPanel Spacing="4">
-					<TextBlock Opacity="0.7" Text="{x:Static resources:UiBlockerResources.ShowTriggerNote}" />
+					<TextBlock Opacity="0.7" Text="{Binding ShowTriggerNote, Source={x:Static resources:UiBlockerResources.Instance}}" />
 					<ItemsControl ItemsSource="{Binding ShowTriggers}">
 						<ItemsControl.ItemsPanel>
 							<ItemsPanelTemplate>
@@ -161,7 +161,7 @@
 						</ItemsControl.ItemsPanel>
 					</ItemsControl>
 
-					<TextBlock Opacity="0.7" Text="{x:Static resources:UiBlockerResources.HideTriggerNote}" />
+					<TextBlock Opacity="0.7" Text="{Binding HideTriggerNote, Source={x:Static resources:UiBlockerResources.Instance}}" />
 					<ItemsControl ItemsSource="{Binding HideTriggers}">
 						<ItemsControl.ItemsPanel>
 							<ItemsPanelTemplate>
@@ -172,7 +172,7 @@
 				</StackPanel>
 
 				<StackPanel Spacing="4">
-					<TextBlock Opacity="0.7" Text="{x:Static resources:UiBlockerResources.ShowConditionNote}" />
+					<TextBlock Opacity="0.7" Text="{Binding ShowConditionNote, Source={x:Static resources:UiBlockerResources.Instance}}" />
 
 					<ItemsControl ItemsSource="{Binding Conditions}">
 						<ItemsControl.ItemTemplate>
@@ -185,7 +185,7 @@
 					<Button
 						HorizontalAlignment="Left"
 						Command="{Binding AddConditionCommand}"
-						Content="{x:Static resources:UiBlockerResources.AddCondition}"
+						Content="{Binding AddCondition, Source={x:Static resources:UiBlockerResources.Instance}}"
 						/>
 				</StackPanel>
 

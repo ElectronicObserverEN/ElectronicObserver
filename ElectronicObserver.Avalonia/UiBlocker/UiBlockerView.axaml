@@ -13,24 +13,24 @@
 			<TextBlock
 				IsVisible="{Binding IsSystem}"
 				Opacity="0.7"
-				Text="{x:Static resources:UiBlockerResources.SystemBlockerNote}"
+				Text="{Binding SystemBlockerNote, Source={x:Static resources:UiBlockerResources.Instance}}"
 				TextWrapping="Wrap"
 				/>
 
-			<CheckBox Content="{x:Static resources:UiBlockerResources.Enabled}" IsChecked="{Binding IsEnabled}" />
+			<CheckBox Content="{Binding Enabled, Source={x:Static resources:UiBlockerResources.Instance}}" IsChecked="{Binding IsEnabled}" />
 
 			<StackPanel Spacing="12">
 
 				<TextBox
 					IsReadOnly="{Binding IsSystem}"
-					PlaceholderText="{x:Static resources:UiBlockerResources.Name}"
+					PlaceholderText="{Binding Name, Source={x:Static resources:UiBlockerResources.Instance}}"
 					Text="{Binding Name}"
 					/>
 				<TextBox
 					MinHeight="48"
 					AcceptsReturn="True"
 					IsReadOnly="{Binding IsSystem}"
-					PlaceholderText="{x:Static resources:UiBlockerResources.Description}"
+					PlaceholderText="{Binding Description, Source={x:Static resources:UiBlockerResources.Instance}}"
 					Text="{Binding Description}"
 					TextWrapping="Wrap"
 					/>
@@ -38,7 +38,7 @@
 				<Button
 					Margin="0"
 					Command="{Binding AddUiElementCommand}"
-					Content="{x:Static resources:UiBlockerResources.AddElement}"
+					Content="{Binding AddElement, Source={x:Static resources:UiBlockerResources.Instance}}"
 					IsEnabled="{Binding IsEditable}"
 					/>
 

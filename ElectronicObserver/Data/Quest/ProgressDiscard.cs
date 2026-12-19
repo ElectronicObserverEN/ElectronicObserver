@@ -131,15 +131,15 @@ public class ProgressDiscard : ProgressData
 				case -1:
 					return KCDatabase.Instance.MasterEquipments[s].NameEN;
 				case 1:
-					return $"{QuestTracking.Illust}[{s}]";
+					return $"{QuestTracking.Instance.Illust}[{s}]";
 				case 2:
 					return KCDatabase.Instance.EquipmentTypes[s].NameEN;
 				case 3:
-					return $"{QuestTracking.Icon}[{s}]";
+					return $"{QuestTracking.Instance.Icon}[{s}]";
 				default:
 					return $"???[{s}]";
 			}
-		}))) + QuestTracking.Discard + ProgressMax + (CountsAmount ? QuestTracking.NumberOfPieces : QuestTracking.NumberOfTimes);
+		}))) + QuestTracking.Instance.Discard + ProgressMax + (CountsAmount ? QuestTracking.Instance.NumberOfPieces : QuestTracking.Instance.NumberOfTimes);
 	}
 
 

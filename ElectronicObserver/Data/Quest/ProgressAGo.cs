@@ -233,18 +233,18 @@ public class ProgressAGo(QuestData quest) : ProgressData(quest, 0)
 	{
 		var list = new List<DSPair>
 		{
-			new DSPair(Math.Min((double)sortieCount / sortieMax, 1.0), string.Format(QuestTracking.AGoSorties, sortieCount, sortieMax)),
-			new DSPair(Math.Min((double)sWinCount / sWinMax, 1.0), string.Format(QuestTracking.AGoSRanks, sWinCount, sWinMax)),
-			new DSPair(Math.Min((double)bossCount / bossMax, 1.0), string.Format(QuestTracking.AGoBossEncounters, bossCount, bossMax)),
-			new DSPair(Math.Min((double)bossWinCount / bossWinMax, 1.0), string.Format(QuestTracking.AGoBossVictories, bossWinCount, bossWinMax))
+			new DSPair(Math.Min((double)sortieCount / sortieMax, 1.0), string.Format(QuestTracking.Instance.AGoSorties, sortieCount, sortieMax)),
+			new DSPair(Math.Min((double)sWinCount / sWinMax, 1.0), string.Format(QuestTracking.Instance.AGoSRanks, sWinCount, sWinMax)),
+			new DSPair(Math.Min((double)bossCount / bossMax, 1.0), string.Format(QuestTracking.Instance.AGoBossEncounters, bossCount, bossMax)),
+			new DSPair(Math.Min((double)bossWinCount / bossWinMax, 1.0), string.Format(QuestTracking.Instance.AGoBossVictories, bossWinCount, bossWinMax))
 		};
 
 		var slist = list.Where(elem => elem.Key < 1.0).OrderBy(elem => elem.Key).Select(elem => elem.Value);
-		return string.Format("{0}\n ({1:p1})", slist.Count() > 0 ? string.Join(" \n", slist) : $"{QuestTracking.Complete}!", ProgressPercentage);
+		return string.Format("{0}\n ({1:p1})", slist.Count() > 0 ? string.Join(" \n", slist) : $"{QuestTracking.Instance.Complete}!", ProgressPercentage);
 	}
 
 	public override string GetClearCondition()
 	{
-		return string.Format(QuestTracking.AGoClearCondition, sortieMax, sWinMax, bossMax, bossWinMax);
+		return string.Format(QuestTracking.Instance.AGoClearCondition, sortieMax, sWinMax, bossMax, bossWinMax);
 	}
 }

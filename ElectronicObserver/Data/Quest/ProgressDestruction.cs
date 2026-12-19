@@ -23,6 +23,6 @@ public class ProgressDestruction : ProgressData
 
 	public override string GetClearCondition()
 	{
-		return QuestTracking.Dismantlement + ProgressMax;
+		return QuestTracking.Instance.Dismantlement + ProgressMax;
 	}
 }

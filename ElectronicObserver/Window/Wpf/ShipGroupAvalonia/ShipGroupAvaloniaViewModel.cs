@@ -19,7 +19,6 @@ using ElectronicObserver.Dialogs.TextInput;
 using ElectronicObserver.Observer;
 using ElectronicObserver.Resource;
 using ElectronicObserver.Utility;
-using ElectronicObserver.Utility.Mathematics;
 using ElectronicObserver.ViewModels;
 using ElectronicObserver.Window.Dialog;
 using HanumanInstitute.MvvmDialogs;
@@ -68,8 +67,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 			Content = ShipGroupView,
 		};
 
-		Title = ShipGroupResources.Title;
-		ShipGroupViewModel.FormShipGroup.PropertyChanged += (_, _) => Title = ShipGroupResources.Title;
+		Title = ShipGroupResources.Instance.Title;
+		ShipGroupViewModel.FormShipGroup.PropertyChanged += (_, _) => Title = ShipGroupResources.Instance.Title;
 
 		Configuration.ConfigurationData config = Configuration.Config;
 
@@ -104,7 +103,7 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 		// 空(≒初期状態)の時、おなじみ全所属艦を追加
 		if (groups.ShipGroups.Count == 0)
 		{
-			Logger.Add(3, string.Format(ShipGroupResources.GroupNotFound, ShipGroupManager.DefaultFilePath));
+			Logger.Add(3, string.Format(ShipGroupResources.Instance.GroupNotFound, ShipGroupManager.DefaultFilePath));
 
 			ShipGroupData group = KCDatabase.Instance.ShipGroup.Add();
 			group.Name = GeneralRes.AllAssignedShips;
@@ -187,8 +186,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 	{
 		TextInputViewModel textInput = new()
 		{
-			Title = ShipGroupResources.DialogGroupAddTitle,
-			Description = ShipGroupResources.DialogGroupAddDescription,
+			Title = ShipGroupResources.Instance.DialogGroupAddTitle,
+			Description = ShipGroupResources.Instance.DialogGroupAddDescription,
 		};
 
 		bool? result = await DialogService.ShowDialogAsync(App.MainViewModel, textInput);
@@ -213,8 +212,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 	{
 		TextInputViewModel textInput = new()
 		{
-			Title = ShipGroupResources.DialogGroupCopyTitle,
-			Description = ShipGroupResources.DialogGroupCopyDescription,
+			Title = ShipGroupResources.Instance.DialogGroupCopyTitle,
+			Description = ShipGroupResources.Instance.DialogGroupCopyDescription,
 		};
 
 		bool? result = await DialogService.ShowDialogAsync(App.MainViewModel, textInput);
@@ -235,8 +234,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 	{
 		TextInputViewModel textInput = new()
 		{
-			Title = ShipGroupResources.DialogGroupRenameTitle,
-			Description = ShipGroupResources.DialogGroupRenameDescription,
+			Title = ShipGroupResources.Instance.DialogGroupRenameTitle,
+			Description = ShipGroupResources.Instance.DialogGroupRenameDescription,
 			Text = group.Name,
 		};
 
@@ -249,8 +248,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 
 	private void DeleteGroup(ShipGroupItem group)
 	{
-		if (MessageBox.Show(string.Format(ShipGroupResources.DialogGroupDeleteDescription, group.Name),
-			ShipGroupResources.DialogGroupDeleteTitle,
+		if (MessageBox.Show(string.Format(ShipGroupResources.Instance.DialogGroupDeleteDescription, group.Name),
+			ShipGroupResources.Instance.DialogGroupDeleteTitle,
 			MessageBoxButtons.YesNo,
 			MessageBoxIcon.Question,
 			MessageBoxDefaultButton.Button2) != DialogResult.Yes)
@@ -273,8 +272,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 
 	private void AddToGroup()
 	{
-		using DialogTextSelect dialog = new(ShipGroupResources.DialogGroupAddToGroupTitle,
-			ShipGroupResources.DialogGroupAddToGroupDescription,
+		using DialogTextSelect dialog = new(ShipGroupResources.Instance.DialogGroupAddToGroupTitle,
+			ShipGroupResources.Instance.DialogGroupAddToGroupDescription,
 			KCDatabase.Instance.ShipGroup.ShipGroups.Values.ToArray());
 
 		if (dialog.ShowDialog(App.Current!.MainWindow!) is not DialogResult.OK) return;
@@ -301,8 +300,8 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 
 		TextInputViewModel textInput = new()
 		{
-			Title = ShipGroupResources.DialogGroupAddTitle,
-			Description = ShipGroupResources.DialogGroupAddDescription,
+			Title = ShipGroupResources.Instance.DialogGroupAddTitle,
+			Description = ShipGroupResources.Instance.DialogGroupAddDescription,
 		};
 
 		bool? result = await DialogService.ShowDialogAsync(App.MainViewModel, textInput);
@@ -340,7 +339,7 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 	{
 		if (SelectedGroup?.Group is not ShipGroupData group)
 		{
-			MessageBox.Show(ShipGroupResources.DialogGroupCanNotBeModifiedDescription, ShipGroupResources.DialogErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			MessageBox.Show(ShipGroupResources.Instance.DialogGroupCanNotBeModifiedDescription, ShipGroupResources.Instance.DialogErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			return;
 		}
 
@@ -370,7 +369,7 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 		}
 		catch (Exception ex)
 		{
-			ErrorReporter.SendErrorReport(ex, ShipGroupResources.FilterDialogError);
+			ErrorReporter.SendErrorReport(ex, ShipGroupResources.Instance.FilterDialogError);
 		}
 	}
 
@@ -583,12 +582,12 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 				}
 			}
 
-			Logger.Add(2, string.Format(ShipGroupResources.ExportToCsvSuccess, dialog.OutputPath));
+			Logger.Add(2, string.Format(ShipGroupResources.Instance.ExportToCsvSuccess, dialog.OutputPath));
 		}
 		catch (Exception ex)
 		{
-			ErrorReporter.SendErrorReport(ex, ShipGroupResources.ExportToCsvFail);
-			MessageBox.Show(ShipGroupResources.ExportToCsvFail + "\r\n" + ex.Message, ShipGroupResources.DialogErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			ErrorReporter.SendErrorReport(ex, ShipGroupResources.Instance.ExportToCsvFail);
+			MessageBox.Show(ShipGroupResources.Instance.ExportToCsvFail + "\r\n" + ex.Message, ShipGroupResources.Instance.DialogErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 	}
 
@@ -599,14 +598,14 @@ public sealed class ShipGroupAvaloniaViewModel : AnchorableViewModel
 			return (index >= ship.SlotSize && ship.Slot[index] == -1) switch
 			{
 				true => "",
-				_ => ship.SlotInstance[index]?.NameWithLevel ?? ShipGroupResources.None,
+				_ => ship.SlotInstance[index]?.NameWithLevel ?? ShipGroupResources.Instance.None,
 			};
 		}
 
 		return ship.ExpansionSlot switch
 		{
 			0 => "",
-			_ => ship.ExpansionSlotInstance?.NameWithLevel ?? ShipGroupResources.None,
+			_ => ship.ExpansionSlotInstance?.NameWithLevel ?? ShipGroupResources.Instance.None,
 		};
 	}
 

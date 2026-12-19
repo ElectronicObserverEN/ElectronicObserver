@@ -435,7 +435,7 @@ public partial class QuestViewModel : AnchorableViewModel
 
 					row.MatchesConditionToolTip = fleetResults.Any(r => r.HasUnknownCondition) switch
 					{
-						true => QuestTrackerManagerResources.UnknownCondition,
+						true => QuestTrackerManagerResources.Instance.UnknownCondition,
 						_ => string.Join("\r\n", fleetResults.Select(r => string.Format(
 							r.Matches switch
 							{

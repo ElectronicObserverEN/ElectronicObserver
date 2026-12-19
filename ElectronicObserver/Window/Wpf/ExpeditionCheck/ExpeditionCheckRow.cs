@@ -110,7 +110,7 @@ public class ExpeditionCheckRow
 
 	private string GreatSuccessRate(MissionClearCondition.MissionClearConditionResult result)
 	{
-		string unknownGreatSuccess = $"{ExpeditionCalculatorResources.GreatSuccess} ???";
+		string unknownGreatSuccess = $"{ExpeditionCalculatorResources.Instance.GreatSuccess} ???";
 
 		if (result.TargetFleet is not IFleetData fleet) return unknownGreatSuccess;
 		if (fleet.MembersInstance.FirstOrDefault() is not IShipData flagship) return unknownGreatSuccess;
@@ -134,6 +134,6 @@ public class ExpeditionCheckRow
 
 		double greatSuccessRate = fleetInfo.GreatSuccessRate(expedition);
 
-		return $"{ExpeditionCalculatorResources.GreatSuccess} {greatSuccessRate:P2}";
+		return $"{ExpeditionCalculatorResources.Instance.GreatSuccess} {greatSuccessRate:P2}";
 	}
 }

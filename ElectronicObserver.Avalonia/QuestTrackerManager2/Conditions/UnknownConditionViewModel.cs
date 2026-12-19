@@ -4,5 +4,5 @@ public sealed class UnknownConditionViewModel(UnknownFleetCondition model) : Con
 {
 	public override UnknownFleetCondition Model { get; } = model;
 
-	public override string Display => QuestTrackerManagerResources.UnknownCondition;
+	public override string Display => QuestTrackerManagerResources.Instance.UnknownCondition;
 }

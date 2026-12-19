@@ -353,20 +353,20 @@ public partial class ResourceChartView : UserControl
 		{
 			ResourceChartType.Resource or ResourceChartType.ResourceDiff =>
 			[
-				(ResourceChartResources.Fuel, Value(record => record.Fuel)),
-				(ResourceChartResources.Ammo, Value(record => record.Ammo)),
-				(ResourceChartResources.Steel, Value(record => record.Steel)),
-				(ResourceChartResources.Baux, Value(record => record.Bauxite)),
-				(ResourceChartResources.Bucket, Value(record => record.InstantRepair)),
+				(ResourceChartResources.Instance.Fuel, Value(record => record.Fuel)),
+				(ResourceChartResources.Instance.Ammo, Value(record => record.Ammo)),
+				(ResourceChartResources.Instance.Steel, Value(record => record.Steel)),
+				(ResourceChartResources.Instance.Baux, Value(record => record.Bauxite)),
+				(ResourceChartResources.Instance.Bucket, Value(record => record.InstantRepair)),
 			],
 			ResourceChartType.Material or ResourceChartType.MaterialDiff =>
 			[
-				(ResourceChartResources.Flamethrower, Value(record => record.InstantConstruction)),
-				(ResourceChartResources.Bucket, Value(record => record.InstantRepair)),
-				(ResourceChartResources.DevMat, Value(record => record.DevelopmentMaterial)),
-				(ResourceChartResources.ImpMat, Value(record => record.ModdingMaterial)),
+				(ResourceChartResources.Instance.Flamethrower, Value(record => record.InstantConstruction)),
+				(ResourceChartResources.Instance.Bucket, Value(record => record.InstantRepair)),
+				(ResourceChartResources.Instance.DevMat, Value(record => record.DevelopmentMaterial)),
+				(ResourceChartResources.Instance.ImpMat, Value(record => record.ModdingMaterial)),
 			],
-			_ => [(ResourceChartResources.Experience, Value(record => record.HqExp))],
+			_ => [(ResourceChartResources.Instance.Experience, Value(record => record.HqExp))],
 		};
 
 		double Value(Func<ResourceChartRecord, int> selector)
@@ -442,7 +442,7 @@ public partial class ResourceChartView : UserControl
 
 			IStorageFile? file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
 			{
-				Title = ResourceChartResources.SaveImageDialog,
+				Title = ResourceChartResources.Instance.SaveImageDialog,
 				SuggestedFileName = "ResourceChart.png",
 				DefaultExtension = "png",
 				FileTypeChoices =

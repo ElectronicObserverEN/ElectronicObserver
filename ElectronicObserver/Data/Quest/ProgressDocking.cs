@@ -17,6 +17,6 @@ public class ProgressDocking : ProgressData
 
 	public override string GetClearCondition()
 	{
-		return QuestTracking.Repair + ProgressMax;
+		return QuestTracking.Instance.Repair + ProgressMax;
 	}
 }

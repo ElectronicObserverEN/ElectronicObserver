@@ -190,7 +190,7 @@ public sealed class QuestProgressManager : DataStorage
 			_prevTime = DateTime.Now;
 
 			Save();
-			Utility.Logger.Add(1, QuestTracking.AutoSavedProgress);
+			Utility.Logger.Add(1, QuestTracking.Instance.AutoSavedProgress);
 		}
 
 	}

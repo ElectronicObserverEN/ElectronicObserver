@@ -20,7 +20,7 @@ public partial class UiElementView : UserControl
 
 		IReadOnlyList<IStorageFile> files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
 		{
-			Title = UiBlockerResources.OpenImage,
+			Title = UiBlockerResources.Instance.OpenImage,
 			AllowMultiple = false,
 			FileTypeFilter = [FilePickerFileTypes.ImageAll],
 		});

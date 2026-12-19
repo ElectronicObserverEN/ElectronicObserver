@@ -8,7 +8,7 @@
 	xmlns:questTrackerManager2="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2;assembly=ElectronicObserver.Avalonia"
 	xmlns:ui="http://schemas.modernwpf.com/2019"
 	x:Name="QuestTrackerManager2"
-	Title="{x:Static questTrackerManager2:QuestTrackerManagerResources.Title}"
+	Title="{Binding Title, Source={x:Static questTrackerManager2:QuestTrackerManagerResources.Instance}}"
 	Width="1000"
 	Height="700"
 	ui:WindowHelper.UseModernWindowStyle="True"

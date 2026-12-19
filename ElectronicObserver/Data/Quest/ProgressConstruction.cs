@@ -18,6 +18,6 @@ public class ProgressConstruction : ProgressData
 
 	public override string GetClearCondition()
 	{
-		return QuestTracking.Construction + ProgressMax;
+		return QuestTracking.Instance.Construction + ProgressMax;
 	}
 }

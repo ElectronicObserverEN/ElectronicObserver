@@ -64,29 +64,29 @@ public class ProgressBattle(QuestData quest, int maxCount, string lowestRank, in
 		}
 		if (IsBossOnly)
 		{
-			sb.Append(QuestTracking.ClearConditionBoss);
+			sb.Append(QuestTracking.Instance.ClearConditionBoss);
 		}
 
 		switch (LowestRank)
 		{
 			case 0:
-				sb.Append(QuestTracking.ClearConditionClear);
+				sb.Append(QuestTracking.Instance.ClearConditionClear);
 				break;
 			case 1:
 			default:
-				sb.Append(QuestTracking.ClearConditionBattle);
+				sb.Append(QuestTracking.Instance.ClearConditionBattle);
 				break;
 			case 2:
 			case 3:
-				sb.Append(Constants.GetWinRank((BattleRank)LowestRank) + QuestTracking.ClearConditionOrHigher);
+				sb.Append(Constants.GetWinRank((BattleRank)LowestRank) + QuestTracking.Instance.ClearConditionOrHigher);
 				break;
 			case 4:
-				sb.Append(QuestTracking.ClearConditionVictories);
+				sb.Append(QuestTracking.Instance.ClearConditionVictories);
 				break;
 			case 5:
 			case 6:
 			case 7:
-				sb.Append(Constants.GetWinRank((BattleRank)LowestRank) + QuestTracking.ClearConditionRankVictories);
+				sb.Append(Constants.GetWinRank((BattleRank)LowestRank) + QuestTracking.Instance.ClearConditionRankVictories);
 				break;
 		}
 		sb.Append(ProgressMax);

@@ -9,7 +9,7 @@
 	xmlns:uiBlocker="clr-namespace:ElectronicObserver.Avalonia.UiBlocker;assembly=ElectronicObserver.Avalonia"
 	xmlns:uiBlockerResources="clr-namespace:ElectronicObserver.Avalonia.UiBlocker.Resources;assembly=ElectronicObserver.Avalonia"
 	x:Name="UiBlocker"
-	Title="{x:Static uiBlockerResources:UiBlockerResources.UiBlocker}"
+	Title="{Binding UiBlocker, Source={x:Static uiBlockerResources:UiBlockerResources.Instance}}"
 	Width="800"
 	Height="450"
 	ui:WindowHelper.UseModernWindowStyle="True"

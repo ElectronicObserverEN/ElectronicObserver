@@ -45,7 +45,7 @@ public class ProgressSlaughter : ProgressData
 			sb.Append(string.Join("・", TargetShipType.OrderBy(s => s).Select(s => KCDatabase.Instance.ShipTypes[s].NameEN)));
 		}
 
-		sb.Append(QuestTracking.Sunk);
+		sb.Append(QuestTracking.Instance.Sunk);
 		sb.Append(ProgressMax);
 
 		return sb.ToString();

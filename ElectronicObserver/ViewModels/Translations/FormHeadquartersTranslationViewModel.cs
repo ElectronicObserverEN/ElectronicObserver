@@ -11,15 +11,15 @@ public class FormHeadquartersTranslationViewModel : TranslationBaseViewModel
 	public string ItemNameHQLevel => HeadquartersResources.ItemNameHQLevel;
 	public string ItemNameShipSlots => HeadquartersResources.ItemNameShipSlots;
 	public string ItemNameEquipmentSlots => HeadquartersResources.ItemNameEquipmentSlots;
-	public string ItemNameInstantRepair => UseItemResources.InstantRepair;
-	public string ItemNameInstantConstruction => UseItemResources.InstantConstruction;
-	public string ItemNameDevelopmentMaterial => UseItemResources.DevelopmentMaterial;
-	public string ItemNameImproveMaterial => UseItemResources.ImproveMaterial;
-	public string ItemNameFurnitureCoin => UseItemResources.FurnitureCoin;
-	public string ItemNameFuel => UseItemResources.Fuel;
-	public string ItemNameAmmo => UseItemResources.Ammo;
-	public string ItemNameSteel => UseItemResources.Steel;
-	public string ItemNameBauxite => UseItemResources.Bauxite;
+	public string ItemNameInstantRepair => UseItemResources.Instance.InstantRepair;
+	public string ItemNameInstantConstruction => UseItemResources.Instance.InstantConstruction;
+	public string ItemNameDevelopmentMaterial => UseItemResources.Instance.DevelopmentMaterial;
+	public string ItemNameImproveMaterial => UseItemResources.Instance.ImproveMaterial;
+	public string ItemNameFurnitureCoin => UseItemResources.Instance.FurnitureCoin;
+	public string ItemNameFuel => UseItemResources.Instance.Fuel;
+	public string ItemNameAmmo => UseItemResources.Instance.Ammo;
+	public string ItemNameSteel => UseItemResources.Instance.Steel;
+	public string ItemNameBauxite => UseItemResources.Instance.Bauxite;
 	public string ItemNameOtherItem => HeadquartersResources.ItemNameOtherItem;
 
 	public string AdmiralNameToolTipSortie => HeadquartersResources.AdmiralNameToolTipSortie;
@@ -44,10 +44,10 @@ public class FormHeadquartersTranslationViewModel : TranslationBaseViewModel
 	public string UnknownItem => HeadquartersResources.UnknownItem;
 	public string ListOfOwnedItems => HeadquartersResources.ListOfOwnedItems;
 
-	public string Rice => UseItemResources.Rice;
-	public string Umeboshi => UseItemResources.Umeboshi;
-	public string Nori => UseItemResources.Nori;
-	public string Tea => UseItemResources.Tea;
+	public string Rice => UseItemResources.Instance.Rice;
+	public string Umeboshi => UseItemResources.Instance.Umeboshi;
+	public string Nori => UseItemResources.Instance.Nori;
+	public string Tea => UseItemResources.Instance.Tea;
 
 	public string Sanma => HeadquartersResources.Sanma;
 	public string Iwashi => HeadquartersResources.Iwashi;

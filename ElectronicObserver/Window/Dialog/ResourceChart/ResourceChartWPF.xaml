@@ -8,7 +8,7 @@
 	xmlns:resourceChart="clr-namespace:ElectronicObserver.Avalonia.ResourceChart;assembly=ElectronicObserver.Avalonia"
 	xmlns:ui="http://schemas.modernwpf.com/2019"
 	x:Name="ResourceChart"
-	Title="{x:Static resourceChart:ResourceChartResources.ResourceChart}"
+	Title="{Binding ResourceChart, Source={x:Static resourceChart:ResourceChartResources.Instance}}"
 	Width="950"
 	Height="600"
 	ui:WindowHelper.UseModernWindowStyle="True"

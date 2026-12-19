@@ -23,7 +23,7 @@ public static class TrackerViewModelExtensions
 		TrackerViewModelV2 trackerV2 => trackerV2.Tasks
 			.Select(t => t switch
 			{
-				null => QuestTrackerManagerResources.UnknownTask,
+				null => QuestTrackerManagerResources.Instance.UnknownTask,
 				{ } task when task.Progress >= task.Count => "",
 				{ } task => task.Display,
 			})

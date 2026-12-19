@@ -14,17 +14,17 @@
 
 	<Grid Margin="4" RowDefinitions="Auto * Auto">
 		<WrapPanel Grid.Row="0" Margin="4">
-			<Button Command="{Binding NewBlockerCommand}" Content="{x:Static resources:UiBlockerResources.New}" />
-			<Button Command="{Binding DuplicateCommand}" Content="{x:Static resources:UiBlockerResources.Duplicate}" />
+			<Button Command="{Binding NewBlockerCommand}" Content="{Binding New, Source={x:Static resources:UiBlockerResources.Instance}}" />
+			<Button Command="{Binding DuplicateCommand}" Content="{Binding Duplicate, Source={x:Static resources:UiBlockerResources.Instance}}" />
 			<Button
 				Command="{Binding DeleteCommand}"
-				Content="{x:Static resources:UiBlockerResources.Delete}"
+				Content="{Binding Delete, Source={x:Static resources:UiBlockerResources.Instance}}"
 				Theme="{StaticResource RemoveButton}"
 				/>
-			<Button Command="{Binding CopySelectedCommand}" Content="{x:Static resources:UiBlockerResources.Copy}" />
-			<Button Command="{Binding CopyAllCommand}" Content="{x:Static resources:UiBlockerResources.CopyAll}" />
-			<Button Command="{Binding PasteFromClipboardCommand}" Content="{x:Static resources:UiBlockerResources.Paste}" />
-			<Button Command="{Binding HideAllCommand}" Content="{x:Static resources:UiBlockerResources.HideAll}" />
+			<Button Command="{Binding CopySelectedCommand}" Content="{Binding Copy, Source={x:Static resources:UiBlockerResources.Instance}}" />
+			<Button Command="{Binding CopyAllCommand}" Content="{Binding CopyAll, Source={x:Static resources:UiBlockerResources.Instance}}" />
+			<Button Command="{Binding PasteFromClipboardCommand}" Content="{Binding Paste, Source={x:Static resources:UiBlockerResources.Instance}}" />
+			<Button Command="{Binding HideAllCommand}" Content="{Binding HideAll, Source={x:Static resources:UiBlockerResources.Instance}}" />
 		</WrapPanel>
 
 		<TabControl
@@ -55,7 +55,7 @@
 		<Button
 			Grid.Row="2"
 			Command="{Binding ShowBlockersCommand}"
-			Content="{x:Static resources:UiBlockerResources.Show}"
+			Content="{Binding Show, Source={x:Static resources:UiBlockerResources.Instance}}"
 			/>
 	</Grid>
 </UserControl>

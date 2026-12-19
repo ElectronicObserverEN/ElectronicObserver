@@ -40,7 +40,7 @@
 
 					<CheckBox
 						VerticalAlignment="Center"
-						Content="{x:Static resources:UiBlockerResources.Invert}"
+						Content="{Binding Invert, Source={x:Static resources:UiBlockerResources.Instance}}"
 						IsChecked="{Binding Invert}"
 						/>
 				</StackPanel>
@@ -73,7 +73,7 @@
 				</ComboBox>
 
 				<StackPanel IsVisible="{Binding ShowNodes}" Spacing="4">
-					<TextBlock Opacity="0.7" Text="{x:Static resources:UiBlockerResources.NodeNote}" />
+					<TextBlock Opacity="0.7" Text="{Binding NodeNote, Source={x:Static resources:UiBlockerResources.Instance}}" />
 					<ItemsControl ItemsSource="{Binding Nodes}">
 						<ItemsControl.ItemsPanel>
 							<ItemsPanelTemplate>

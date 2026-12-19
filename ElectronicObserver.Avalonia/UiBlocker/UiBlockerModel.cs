@@ -6,7 +6,7 @@ namespace ElectronicObserver.Avalonia.UiBlocker;
 public sealed class UiBlockerModel
 {
 	public Guid Id { get; set; } = Guid.NewGuid();
-	public string Name { get; set; } = UiBlockerResources.Name;
+	public string Name { get; set; } = UiBlockerResources.Instance.Name;
 	public string? Description { get; set; }
 	public bool IsEnabled { get; set; } = true;
 	public List<UiElementModel> UiElements { get; set; } = [];

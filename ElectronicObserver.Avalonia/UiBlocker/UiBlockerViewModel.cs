@@ -34,7 +34,7 @@ public sealed partial class UiBlockerViewModel : ObservableObject
 
 	public string Header => string.IsNullOrWhiteSpace(Name) switch
 	{
-		true => UiBlockerResources.Unnamed,
+		true => UiBlockerResources.Instance.Unnamed,
 		_ => Name,
 	};
 
