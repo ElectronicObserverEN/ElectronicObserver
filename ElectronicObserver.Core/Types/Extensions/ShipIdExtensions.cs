@@ -8,5 +8,6 @@ public static class ShipIdExtensions
 			ShipId.AkagiKaiNiE or
 			ShipId.KagaKaiNiE or
 			ShipId.ShimaneMaruKai or
-			ShipId.RyuuhouKaiNiE;
+			ShipId.RyuuhouKaiNiE or 
+			ShipId.IndependenceFlightII;
 }
