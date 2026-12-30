@@ -23,6 +23,12 @@ public sealed class QuestDataMock : IQuestData
 	/// <inheritdoc />
 	public string Description { get; } = "Description";
 
+	public int Type => throw new System.NotImplementedException();
+
+	public int LabelType => throw new System.NotImplementedException();
+
+	public int Progress => throw new System.NotImplementedException();
+
 	/// <inheritdoc />
 	public QuestResetType GetProgressResetType() => QuestResetType.Unknown;
 }

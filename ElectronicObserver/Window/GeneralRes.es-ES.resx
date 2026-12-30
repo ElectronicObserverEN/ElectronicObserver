@@ -182,9 +182,6 @@ AI: {3}
   <data name="CannotDeleteGroup" xml:space="preserve">
     <value>No se puede eliminar este grupo.</value>
   </data>
-  <data name="Category" xml:space="preserve">
-    <value>Categoría</value>
-  </data>
   <data name="CategoryFilter" xml:space="preserve">
     <value>Categoría (&amp;C)</value>
   </data>
@@ -289,9 +286,6 @@ Alcance: {20} / Velocidad: {21}
   <data name="FatigueRestoreTime" xml:space="preserve">
     <value>Aprox. {0:D2}:{1:D2} para recuperación completa de moral.</value>
   </data>
-  <data name="FilterBy" xml:space="preserve">
-    <value>Filtro de columnas (&amp;C)</value>
-  </data>
   <data name="Firepower" xml:space="preserve">
     <value>Poder de fuego</value>
   </data>
@@ -309,17 +303,6 @@ Alcance: {20} / Velocidad: {21}
   </data>
   <data name="Fuel" xml:space="preserve">
     <value>Fuel</value>
-  </data>
-  <data name="Initialize" xml:space="preserve">
-    <value>&amp;Reiniciar</value>
-  </data>
-  <data name="InitializeQuestData" xml:space="preserve">
-    <value>Esto restablecerá los datos de misiones.
-¿Estás seguro?
-</value>
-  </data>
-  <data name="InitQuestTitle" xml:space="preserve">
-    <value>Confirmar reinicio de misión</value>
   </data>
   <data name="InProgressFilter" xml:space="preserve">
     <value>Activos (&amp;S)</value>
@@ -369,29 +352,17 @@ Alcance: {20} / Velocidad: {21}
   <data name="NightContacting" xml:space="preserve">
     <value>Contacto nocturno realizado</value>
   </data>
-  <data name="Over50" xml:space="preserve">
-    <value>Más del 50%</value>
-  </data>
-  <data name="Over80" xml:space="preserve">
-    <value>Más del 80%</value>
-  </data>
   <data name="Practice" xml:space="preserve">
     <value>Práctica</value>
   </data>
   <data name="PracticeReport" xml:space="preserve">
     <value>[Informe de práctica]</value>
   </data>
-  <data name="Progress" xml:space="preserve">
-    <value>Progreso</value>
-  </data>
   <data name="ProgressFilter" xml:space="preserve">
     <value>Progreso (&amp;P)</value>
   </data>
   <data name="Quest" xml:space="preserve">
     <value>Misiones</value>
-  </data>
-  <data name="QuestName" xml:space="preserve">
-    <value>Barco:</value>
   </data>
   <data name="Range" xml:space="preserve">
     <value>Alcanze</value>
@@ -437,21 +408,6 @@ Alcance: {20} / Velocidad: {21}
   </data>
   <data name="ShotDown" xml:space="preserve">
     <value>Derribado</value>
-  </data>
-  <data name="ShowDaily" xml:space="preserve">
-    <value>_Diariamente</value>
-  </data>
-  <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>Mostrar solo en curso (_R)</value>
-  </data>
-  <data name="ShowMonthly" xml:space="preserve">
-    <value>Mostrar misiones _mensuales</value>
-  </data>
-  <data name="ShowOneTime" xml:space="preserve">
-    <value>Mostrar misiones únicas (_S)</value>
-  </data>
-  <data name="ShowWeekly" xml:space="preserve">
-    <value>Semanal (_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>Ubicación de salida</value>
@@ -500,9 +456,6 @@ Alcance: {20} / Velocidad: {21}
   </data>
   <data name="TotalLoS" xml:space="preserve">
     <value>Total LoS</value>
-  </data>
-  <data name="Type" xml:space="preserve">
-    <value>Tipo</value>
   </data>
   <data name="TypeFilter" xml:space="preserve">
     <value>Tipo (\&amp;T)</value>
@@ -656,20 +609,11 @@ Bauxita: {10:+0;-0} ( regen {11:+0;-0} - resurtido {12} ( {13} aviones ) )</valu
   <data name="NoMasterData" xml:space="preserve">
     <value>No hay datos maestros</value>
   </data>
-  <data name="DecrementByOne" xml:space="preserve">
-    <value>Progreso -1 (&amp;D)</value>
-  </data>
-  <data name="IncrementByOne" xml:space="preserve">
-    <value>Progreso +1 (&amp;I)</value>
-  </data>
   <data name="Encyclopedia" xml:space="preserve">
     <value>(Haz clic derecho para la enciclopedia)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
-  </data>
-  <data name="ShowOther" xml:space="preserve">
-    <value>Más _Opciones</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(No disponible)</value>

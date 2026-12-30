@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -117,113 +117,194 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="MenuProgress_Reset" xml:space="preserve">
-    <value>&amp;Reset Progress</value>
+  <data name="Unknown" xml:space="preserve">
+    <value>Desconocido</value>
   </data>
-  <data name="MenuMain_QuestFilter" xml:space="preserve">
-    <value>&amp;Filter by</value>
-  </data>
-  <data name="LookUpQuestOnDuckDuckGo" xml:space="preserve">
-    <value>Search on DuckDuckGo(&amp;G)</value>
-  </data>
-  <data name="MenuMain_KcwikiQuest" xml:space="preserve">
-    <value>Search on &amp;KancolleWiki</value>
-  </data>
-  <data name="Page" xml:space="preserve">
-    <value>Page</value>
-  </data>
-  <data name="Complete" xml:space="preserve">
-    <value>Complete!</value>
+  <data name="AllQuestsAreTranslated" xml:space="preserve">
+    <value>Todas las misiones están traducidas.</value>
   </data>
   <data name="OtherQuests" xml:space="preserve">
-    <value>(other quest x {0})</value>
+    <value>(Otra misión x {0})</value>
   </data>
-  <data name="Unknown" xml:space="preserve">
-    <value>(unknown)</value>
+  <data name="SizeAdjustment" xml:space="preserve">
+    <value>Ajuste de tamaño</value>
   </data>
-  <data name="FailedToChangeQuestProgress" xml:space="preserve">
-    <value>Failed to change progress of quest『{0}』.</value>
-  </data>
-  <data name="QuestResetConfirmationText" xml:space="preserve">
-    <value>Quest {0} will be deleted from the list and have its progress reset.
-Are you sure?</value>
-  </data>
-  <data name="QuestResetConfirmationCaption" xml:space="preserve">
-    <value>Reset Quest Progress</value>
-  </data>
-  <data name="LookUpSpecificQuestOnDuckDuckGo" xml:space="preserve">
-    <value>Search DuckDuckGo(&amp;G) for "{0}"</value>
-  </data>
-  <data name="LookUpSpecificQuestOnWiki" xml:space="preserve">
-    <value>Open &amp;KancolleWiki for "{0}"</value>
-  </data>
-  <data name="FailedToSearchOnDuckDuckGo" xml:space="preserve">
-    <value>Failed to search on DuckDuckGo.</value>
+  <data name="Page" xml:space="preserve">
+    <value>Página</value>
   </data>
   <data name="SearchEngineKancolleSpecifier" xml:space="preserve">
     <value>+KanColle</value>
   </data>
-  <data name="SearchLinkWiki" xml:space="preserve">
-    <value>https://en.kancollewiki.net/Quests#{0}</value>
-  </data>
-  <data name="SearchOnWikiQuery" xml:space="preserve">
-    <value>site:en.kancollewiki.net</value>
-  </data>
-  <data name="FailedToOpenKancolleWiki" xml:space="preserve">
-    <value>Failed to open Kancolle wiki page.</value>
-  </data>
-  <data name="AllQuestsAreTranslated" xml:space="preserve">
-    <value>All of your quests are translated.</value>
-  </data>
-  <data name="Information" xml:space="preserve">
-    <value>Information</value>
-  </data>
-  <data name="ManuMain_QuestTitle" xml:space="preserve">
-    <value>Copy quest &amp;title</value>
-  </data>
-  <data name="ManuMain_QuestDescription" xml:space="preserve">
-    <value>Copy quest &amp;description</value>
-  </data>
-  <data name="ManuMain_QuestTranslate" xml:space="preserve">
-    <value>Copy &amp;non-translated quests data</value>
-  </data>
-  <data name="ModifyProgress" xml:space="preserve">
-    <value>_Modify progress</value>
-  </data>
-  <data name="FleetConditionNotConfigured" xml:space="preserve">
-    <value>No fleet condition is configured</value>
-  </data>
-  <data name="FleetMatchesCondition" xml:space="preserve">
-    <value>{0}: Matches the condition</value>
-  </data>
-  <data name="FleetDoesNotMatchCondition" xml:space="preserve">
-    <value>{0}: Does not match the condition</value>
+  <data name="LookUpSpecificQuestOnDuckDuckGo" xml:space="preserve">
+    <value>Buscar en DuckDuckGo "{0}"</value>
   </data>
   <data name="LookUpSpecificQuestOnStartpage" xml:space="preserve">
-    <value>Search _Startpage for "{0}"</value>
-  </data>
-  <data name="FailedToSearchOnStartpage" xml:space="preserve">
-    <value>Failed to search on Startpage.</value>
-  </data>
-  <data name="LookUpQuestOnStartpage" xml:space="preserve">
-    <value>Search on _Startpage</value>
-  </data>
-  <data name="ShowQuestCode" xml:space="preserve">
-    <value>Show quest code</value>
-  </data>
-  <data name="SizeAdjustment" xml:space="preserve">
-    <value>Size adjustment</value>
-  </data>
-  <data name="Header" xml:space="preserve">
-    <value>Header</value>
+    <value>Buscar en _Startpage "{0}"</value>
   </data>
   <data name="Row" xml:space="preserve">
-    <value>Row</value>
+    <value>Fila</value>
   </data>
-  <data name="ShowFilter" xml:space="preserve">
-    <value>Show filter</value>
+  <data name="Header" xml:space="preserve">
+    <value>Encabezado</value>
   </data>
-  <data name="Search" xml:space="preserve">
-    <value>Search...</value>
+  <data name="ShowQuestCode" xml:space="preserve">
+    <value>Mostrar código de misión</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Completo!</value>
+  </data>
+  <data name="LookUpQuestOnStartpage" xml:space="preserve">
+    <value> Buscar el nombre del equipamiento en _Startpage</value>
+  </data>
+  <data name="ModifyProgress" xml:space="preserve">
+    <value>Modificar progreso</value>
+  </data>
+  <data name="FailedToSearchOnStartpage" xml:space="preserve">
+    <value>Error al buscar el nombre de la misión en Startpage.</value>
+  </data>
+  <data name="ManuMain_QuestTranslate" xml:space="preserve">
+    <value>Copiar datos de misiones no traducidas</value>
+  </data>
+  <data name="ManuMain_QuestDescription" xml:space="preserve">
+    <value>Copiar descripción de misión</value>
+  </data>
+  <data name="ManuMain_QuestTitle" xml:space="preserve">
+    <value>Copiar título de misión</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="FailedToOpenKancolleWiki" xml:space="preserve">
+    <value>Error al abrir la página de la wiki de Kancolle.</value>
+  </data>
+  <data name="SearchOnWikiQuery" xml:space="preserve">
+    <value>site:es.kcwiki.org</value>
+  </data>
+  <data name="SearchLinkWiki" xml:space="preserve">
+    <value>https://es.kcwiki.org/wiki/Misiones#{0}</value>
+  </data>
+  <data name="FailedToSearchOnDuckDuckGo" xml:space="preserve">
+    <value>Error al buscar el nombre de la misión en DuckDuckGo.</value>
+  </data>
+  <data name="LookUpSpecificQuestOnWiki" xml:space="preserve">
+    <value>Buscar nombre de misión en la wik  "{0}"</value>
+  </data>
+  <data name="QuestResetConfirmationCaption" xml:space="preserve">
+    <value>Confirmar reinicio de misión</value>
+  </data>
+  <data name="QuestResetConfirmationText" xml:space="preserve">
+    <value>Se eliminará la misión {0} de la lista y se restablecerá su progreso.
+¿Estás seguro?
+(Se actualizará correctamente al abrir la pantalla de misiones del juego.)</value>
+  </data>
+  <data name="FailedToChangeQuestProgress" xml:space="preserve">
+    <value>No se pudo cambiar el progreso de la misión 『{0}』</value>
+  </data>
+  <data name="MenuMain_KcwikiQuest" xml:space="preserve">
+    <value>Buscar nombre de misión en la KancolleWiki</value>
+  </data>
+  <data name="LookUpQuestOnDuckDuckGo" xml:space="preserve">
+    <value>Buscar nombre de misión en DuckDuckGo</value>
+  </data>
+  <data name="MenuMain_QuestFilter" xml:space="preserve">
+    <value>Filtrar por</value>
+  </data>
+  <data name="MenuProgress_Reset" xml:space="preserve">
+    <value>Reiniciar progreso</value>
+  </data>
+  <data name="Over50" xml:space="preserve">
+    <value>Más del 50%</value>
+  </data>
+  <data name="Over80" xml:space="preserve">
+    <value>Más del 80%</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>D</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Mensual</value>
+  </data>
+  <data name="QuestOneTime" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="QuestOther" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="QuestYearly" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
+  <data name="QuestName" xml:space="preserve">
+    <value>Barco:</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Formation" xml:space="preserve">
+    <value>Formación</value>
+  </data>
+  <data name="Sortie" xml:space="preserve">
+    <value>Misión</value>
+  </data>
+  <data name="Practice" xml:space="preserve">
+    <value>Práctica</value>
+  </data>
+  <data name="Expedition" xml:space="preserve">
+    <value>Expedición</value>
+  </data>
+  <data name="Supply" xml:space="preserve">
+    <value>Suministro</value>
+  </data>
+  <data name="Construction" xml:space="preserve">
+    <value>Arsenal</value>
+  </data>
+  <data name="Modernization" xml:space="preserve">
+    <value>Modernización</value>
+  </data>
+  <data name="ShowOther" xml:space="preserve">
+    <value>Más _Opciones</value>
+  </data>
+  <data name="ShowDaily" xml:space="preserve">
+    <value>_Diariamente</value>
+  </data>
+  <data name="ShowInProgressOnly" xml:space="preserve">
+    <value>Mostrar solo en curso (_R)</value>
+  </data>
+  <data name="ShowMonthly" xml:space="preserve">
+    <value>Mostrar misiones _mensuales</value>
+  </data>
+  <data name="ShowOneTime" xml:space="preserve">
+    <value>Mostrar misiones únicas (_S)</value>
+  </data>
+  <data name="ShowWeekly" xml:space="preserve">
+    <value>Semanal (_W)</value>
+  </data>
+  <data name="Initialize" xml:space="preserve">
+    <value>Reiniciar</value>
+  </data>
+  <data name="InitializeQuestData" xml:space="preserve">
+    <value>Esto restablecerá los datos de misiones.
+¿Estás seguro?
+</value>
+  </data>
+  <data name="InitializeQuestTitle" xml:space="preserve">
+    <value>Confirmar reinicio de misión</value>
+  </data>
+  <data name="DecrementByOne" xml:space="preserve">
+    <value>Progreso -1</value>
+  </data>
+  <data name="IncrementByOne" xml:space="preserve">
+    <value>Progreso +1</value>
+  </data>
+  <data name="ColumnFilter" xml:space="preserve">
+    <value>Filtro de columnas</value>
   </data>
 </root>

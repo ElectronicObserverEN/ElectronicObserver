@@ -182,9 +182,6 @@
   <data name="CannotDeleteGroup" xml:space="preserve">
     <value>このグループは削除できません。</value>
   </data>
-  <data name="Category" xml:space="preserve">
-    <value>分類</value>
-  </data>
   <data name="CategoryFilter" xml:space="preserve">
     <value>分類(&amp;C)</value>
   </data>
@@ -291,16 +288,10 @@
   <data name="FatigueRestoreTime" xml:space="preserve">
     <value>完全回復まで 約 {0:D2}:{1:D2}</value>
   </data>
-  <data name="FilterBy" xml:space="preserve">
-    <value>列フィルタ(&amp;C)</value>
-  </data>
   <data name="Firepower" xml:space="preserve">
     <value>火力</value>
   </data>
   <data name="Fleet" xml:space="preserve">
-    <value>艦隊</value>
-  </data>
-  <data name="FleetCheck" xml:space="preserve">
     <value>艦隊</value>
   </data>
   <data name="FleetCheckFilter" xml:space="preserve">
@@ -317,17 +308,6 @@
   </data>
   <data name="Fuel" xml:space="preserve">
     <value>燃料</value>
-  </data>
-  <data name="Initialize" xml:space="preserve">
-    <value>初期化(&amp;I)</value>
-  </data>
-  <data name="InitializeQuestData" xml:space="preserve">
-    <value>任務データを初期化します。
-データに齟齬が生じている場合以外での使用は推奨しません。
-よろしいですか？</value>
-  </data>
-  <data name="InitQuestTitle" xml:space="preserve">
-    <value>任務初期化の確認</value>
   </data>
   <data name="InProgressFilter" xml:space="preserve">
     <value>遂行中(&amp;S)</value>
@@ -377,29 +357,17 @@
   <data name="NightContacting" xml:space="preserve">
     <value>夜間触接中</value>
   </data>
-  <data name="Over50" xml:space="preserve">
-    <value>50%以上</value>
-  </data>
-  <data name="Over80" xml:space="preserve">
-    <value>80%以上</value>
-  </data>
   <data name="Practice" xml:space="preserve">
     <value>演習</value>
   </data>
   <data name="PracticeReport" xml:space="preserve">
     <value>[演習情報]</value>
   </data>
-  <data name="Progress" xml:space="preserve">
-    <value>進捗</value>
-  </data>
   <data name="ProgressFilter" xml:space="preserve">
     <value>進捗(&amp;P)</value>
   </data>
   <data name="Quest" xml:space="preserve">
     <value>任務</value>
-  </data>
-  <data name="QuestName" xml:space="preserve">
-    <value>任務名</value>
   </data>
   <data name="Range" xml:space="preserve">
     <value>射程</value>
@@ -445,21 +413,6 @@
   </data>
   <data name="ShotDown" xml:space="preserve">
     <value>撃墜</value>
-  </data>
-  <data name="ShowDaily" xml:space="preserve">
-    <value>デイリー任務を表示(_D)</value>
-  </data>
-  <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>遂行中のみ表示(_R)</value>
-  </data>
-  <data name="ShowMonthly" xml:space="preserve">
-    <value>マンスリー任務を表示(_M)</value>
-  </data>
-  <data name="ShowOneTime" xml:space="preserve">
-    <value>一回限りの任務を表示(_S)</value>
-  </data>
-  <data name="ShowWeekly" xml:space="preserve">
-    <value>ウィークリー任務を表示(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>出撃先</value>
@@ -508,9 +461,6 @@
   </data>
   <data name="TotalLoS" xml:space="preserve">
     <value>索敵能力</value>
-  </data>
-  <data name="Type" xml:space="preserve">
-    <value>種</value>
   </data>
   <data name="TypeFilter" xml:space="preserve">
     <value>出現種別(&amp;T)</value>
@@ -666,20 +616,11 @@
   <data name="NoMasterData" xml:space="preserve">
     <value>マスターデータがありません</value>
   </data>
-  <data name="DecrementByOne" xml:space="preserve">
-    <value>進捗 -1(&amp;D)</value>
-  </data>
-  <data name="IncrementByOne" xml:space="preserve">
-    <value>進捗 +1(&amp;I)</value>
-  </data>
   <data name="Encyclopedia" xml:space="preserve">
     <value>(右クリックで図鑑)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
-  </data>
-  <data name="ShowOther" xml:space="preserve">
-    <value>その他の任務を表示(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(未開放)</value>
@@ -831,12 +772,6 @@
   </data>
   <data name="MaximumMorale" xml:space="preserve">
     <value>士気最大</value>
-  </data>
-  <data name="ProgressResetsDaily" xml:space="preserve">
-    <value>デイリーリセット</value>
-  </data>
-  <data name="QuestEndsOn" xml:space="preserve">
-    <value>{0}で終わる</value>
   </data>
   <data name="QuestListEndsOn" xml:space="preserve">
     <value>{0}で終わるクエスト</value>

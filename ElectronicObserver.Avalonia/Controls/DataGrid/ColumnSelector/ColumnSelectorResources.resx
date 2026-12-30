@@ -126,4 +126,13 @@
   <data name="Visible" xml:space="preserve">
     <value>表示</value>
   </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="ColumnFreezeNumber" xml:space="preserve">
+    <value>列の固定</value>
+  </data>
 </root>

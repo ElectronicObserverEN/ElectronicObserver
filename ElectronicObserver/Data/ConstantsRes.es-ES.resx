@@ -180,17 +180,11 @@
   <data name="Common" xml:space="preserve">
     <value>Común</value>
   </data>
-  <data name="Construction" xml:space="preserve">
-    <value>Arsenal</value>
-  </data>
   <data name="CriticalDamage" xml:space="preserve">
     <value>Daño crítico</value>
   </data>
   <data name="CutIn" xml:space="preserve">
     <value>Cut-in</value>
-  </data>
-  <data name="Daily" xml:space="preserve">
-    <value>D</value>
   </data>
   <data name="Damaged" xml:space="preserve">
     <value>Dañado</value>
@@ -225,9 +219,6 @@
   <data name="EXHolo" xml:space="preserve">
     <value>EX-Holo</value>
   </data>
-  <data name="Expedition" xml:space="preserve">
-    <value>Expedición</value>
-  </data>
   <data name="Failure" xml:space="preserve">
     <value>Fallo</value>
   </data>
@@ -245,9 +236,6 @@
   </data>
   <data name="FleetAdmiral" xml:space="preserve">
     <value>Almirante de flota</value>
-  </data>
-  <data name="Formation" xml:space="preserve">
-    <value>Formación</value>
   </data>
   <data name="Forward" xml:space="preserve">
     <value>Avanzar</value>
@@ -360,12 +348,6 @@
   <data name="ModerateDamage" xml:space="preserve">
     <value>Daño moderado</value>
   </data>
-  <data name="Modernization" xml:space="preserve">
-    <value>Modernización</value>
-  </data>
-  <data name="Monthly" xml:space="preserve">
-    <value>Mensual</value>
-  </data>
   <data name="NightBattle" xml:space="preserve">
     <value>Batalla nocturna</value>
   </data>
@@ -395,12 +377,6 @@
   </data>
   <data name="Parallel" xml:space="preserve">
     <value>Paralelo</value>
-  </data>
-  <data name="Practice" xml:space="preserve">
-    <value>Práctica</value>
-  </data>
-  <data name="Question" xml:space="preserve">
-    <value>?</value>
   </data>
   <data name="Radar" xml:space="preserve">
     <value>Radar</value>
@@ -447,9 +423,6 @@
   <data name="Slow" xml:space="preserve">
     <value>Lento</value>
   </data>
-  <data name="Sortie" xml:space="preserve">
-    <value>Misión</value>
-  </data>
   <data name="SRainbow" xml:space="preserve">
     <value>S-Holo</value>
   </data>
@@ -473,9 +446,6 @@
   </data>
   <data name="Sunk" xml:space="preserve">
     <value>Hundido</value>
-  </data>
-  <data name="Supply" xml:space="preserve">
-    <value>Suministro</value>
   </data>
   <data name="TAdvantage" xml:space="preserve">
     <value>T verde</value>
@@ -509,9 +479,6 @@
   </data>
   <data name="ViceLtCmdr" xml:space="preserve">
     <value>Vice comandante teniente</value>
-  </data>
-  <data name="Weekly" xml:space="preserve">
-    <value>W</value>
   </data>
   <data name="Withdrawn" xml:space="preserve">
     <value>Retirar</value>
@@ -572,9 +539,6 @@
   </data>
   <data name="SSHoloPlus" xml:space="preserve">
     <value>SS-Holo+</value>
-  </data>
-  <data name="QuestOther" xml:space="preserve">
-    <value>Otro</value>
   </data>
   <data name="DaihatsuAttack" xml:space="preserve">
     <value>Ataque anfibio (Daihatsu)</value>
@@ -1004,12 +968,6 @@
   </data>
   <data name="AtlantaGun" xml:space="preserve">
     <value>Cañón Atlanta</value>
-  </data>
-  <data name="QuestOneTime" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="QuestYearly" xml:space="preserve">
-    <value>Y</value>
   </data>
   <data name="January" xml:space="preserve">
     <value>Enero</value>

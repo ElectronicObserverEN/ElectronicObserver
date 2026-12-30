@@ -182,9 +182,6 @@ AI: {3}
   <data name="CannotDeleteGroup" xml:space="preserve">
     <value>Could not delete the group.</value>
   </data>
-  <data name="Category" xml:space="preserve">
-    <value>Category</value>
-  </data>
   <data name="CategoryFilter" xml:space="preserve">
     <value>Category (&amp;C)</value>
   </data>
@@ -291,16 +288,10 @@ This action cannot be undone.</value>
   <data name="FatigueRestoreTime" xml:space="preserve">
     <value>Approx. {0:D2}:{1:D2} before morale fully restored.</value>
   </data>
-  <data name="FilterBy" xml:space="preserve">
-    <value>Select &amp;columns</value>
-  </data>
   <data name="Firepower" xml:space="preserve">
     <value>Firepower</value>
   </data>
   <data name="Fleet" xml:space="preserve">
-    <value>Fleet</value>
-  </data>
-  <data name="FleetCheck" xml:space="preserve">
     <value>Fleet</value>
   </data>
   <data name="FleetCheckFilter" xml:space="preserve">
@@ -317,16 +308,6 @@ This action cannot be undone.</value>
   </data>
   <data name="Fuel" xml:space="preserve">
     <value>Fuel</value>
-  </data>
-  <data name="Initialize" xml:space="preserve">
-    <value>&amp;Reset</value>
-  </data>
-  <data name="InitializeQuestData" xml:space="preserve">
-    <value>This will reset quest data.
-Are you sure?</value>
-  </data>
-  <data name="InitQuestTitle" xml:space="preserve">
-    <value>Reset Quest Data</value>
   </data>
   <data name="InProgressFilter" xml:space="preserve">
     <value>Active (&amp;S)</value>
@@ -376,29 +357,17 @@ Are you sure?</value>
   <data name="NightContacting" xml:space="preserve">
     <value>Made night contact</value>
   </data>
-  <data name="Over50" xml:space="preserve">
-    <value>Over 50%</value>
-  </data>
-  <data name="Over80" xml:space="preserve">
-    <value>Over 80%</value>
-  </data>
   <data name="Practice" xml:space="preserve">
     <value>Practice</value>
   </data>
   <data name="PracticeReport" xml:space="preserve">
     <value>[Practice Report]</value>
   </data>
-  <data name="Progress" xml:space="preserve">
-    <value>Progress</value>
-  </data>
   <data name="ProgressFilter" xml:space="preserve">
     <value>Progress (&amp;P)</value>
   </data>
   <data name="Quest" xml:space="preserve">
     <value>Quests</value>
-  </data>
-  <data name="QuestName" xml:space="preserve">
-    <value>Name</value>
   </data>
   <data name="Range" xml:space="preserve">
     <value>Range</value>
@@ -444,21 +413,6 @@ Are you sure?</value>
   </data>
   <data name="ShotDown" xml:space="preserve">
     <value>Shot Down</value>
-  </data>
-  <data name="ShowDaily" xml:space="preserve">
-    <value>_Daily</value>
-  </data>
-  <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>Active quests (_R)</value>
-  </data>
-  <data name="ShowMonthly" xml:space="preserve">
-    <value>_Monthly</value>
-  </data>
-  <data name="ShowOneTime" xml:space="preserve">
-    <value>One-time (_S)</value>
-  </data>
-  <data name="ShowWeekly" xml:space="preserve">
-    <value>Weekly (_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>Sortie Location</value>
@@ -508,9 +462,6 @@ To critical damage: {1}</value>
   </data>
   <data name="TotalLoS" xml:space="preserve">
     <value>Total LoS</value>
-  </data>
-  <data name="Type" xml:space="preserve">
-    <value>Type</value>
   </data>
   <data name="TypeFilter" xml:space="preserve">
     <value>Type (&amp;T)</value>
@@ -665,20 +616,11 @@ Bauxite: {10:+0;-0} ( regen {11:+0;-0} - resupply {12} ( {13} planes ) )</value>
   <data name="NoMasterData" xml:space="preserve">
     <value>No Master Data</value>
   </data>
-  <data name="DecrementByOne" xml:space="preserve">
-    <value>Decrease by -1(&amp;D)</value>
-  </data>
-  <data name="IncrementByOne" xml:space="preserve">
-    <value>Increase by +1(&amp;I)</value>
-  </data>
   <data name="Encyclopedia" xml:space="preserve">
     <value>(Right-click for encyclopedia)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="ShowOther" xml:space="preserve">
-    <value>_Others</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(Not opened)</value>
@@ -832,12 +774,6 @@ Please click here to restart.</value>
   </data>
   <data name="MaximumMorale" xml:space="preserve">
     <value>Maximum morale</value>
-  </data>
-  <data name="ProgressResetsDaily" xml:space="preserve">
-    <value>Progress resets daily</value>
-  </data>
-  <data name="QuestEndsOn" xml:space="preserve">
-    <value>Ends on {0}</value>
   </data>
   <data name="QuestListEndsOn" xml:space="preserve">
     <value>Quests that end on {0}</value>

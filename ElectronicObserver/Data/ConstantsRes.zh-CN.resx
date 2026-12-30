@@ -159,9 +159,6 @@
   <data name="Common" xml:space="preserve">
     <value>通常</value>
   </data>
-  <data name="Construction" xml:space="preserve">
-    <value>工厂</value>
-  </data>
   <data name="CutIn" xml:space="preserve">
     <value>Cut In</value>
   </data>
@@ -195,9 +192,6 @@
   <data name="EXHolo" xml:space="preserve">
     <value>EX虹</value>
   </data>
-  <data name="Expedition" xml:space="preserve">
-    <value>远征</value>
-  </data>
   <data name="Failure" xml:space="preserve">
     <value>失败</value>
   </data>
@@ -206,9 +200,6 @@
   </data>
   <data name="FleetAdmiral" xml:space="preserve">
     <value>元帅</value>
-  </data>
-  <data name="Formation" xml:space="preserve">
-    <value>编成</value>
   </data>
   <data name="HA2" xml:space="preserve">
     <value>高角炮x2</value>
@@ -282,9 +273,6 @@
   <data name="MainTorp" xml:space="preserve">
     <value>(主炮/鱼雷)</value>
   </data>
-  <data name="Modernization" xml:space="preserve">
-    <value>改造</value>
-  </data>
   <data name="NightBattle" xml:space="preserve">
     <value>夜战</value>
   </data>
@@ -315,12 +303,6 @@
   <data name="Parallel" xml:space="preserve">
     <value>同航战</value>
   </data>
-  <data name="Practice" xml:space="preserve">
-    <value>演习</value>
-  </data>
-  <data name="Question" xml:space="preserve">
-    <value>？</value>
-  </data>
   <data name="Radar" xml:space="preserve">
     <value>电探</value>
   </data>
@@ -341,9 +323,6 @@
   </data>
   <data name="Silver" xml:space="preserve">
     <value>银</value>
-  </data>
-  <data name="Sortie" xml:space="preserve">
-    <value>出击</value>
   </data>
   <data name="SRainbow" xml:space="preserve">
     <value>辉虹</value>
@@ -366,9 +345,6 @@
   <data name="Sunk" xml:space="preserve">
     <value>击沉</value>
   </data>
-  <data name="Supply" xml:space="preserve">
-    <value>补给</value>
-  </data>
   <data name="TorpedoAttack" xml:space="preserve">
     <value>雷击</value>
   </data>
@@ -386,9 +362,6 @@
   </data>
   <data name="ViceLtCmdr" xml:space="preserve">
     <value>中坚少佐</value>
-  </data>
-  <data name="Weekly" xml:space="preserve">
-    <value>周</value>
   </data>
   <data name="Withdrawn" xml:space="preserve">
     <value>离脱</value>
@@ -434,9 +407,6 @@
   </data>
   <data name="SSHoloPlus" xml:space="preserve">
     <value>SS虹+</value>
-  </data>
-  <data name="QuestOther" xml:space="preserve">
-    <value>其他</value>
   </data>
   <data name="DaihatsuAttack" xml:space="preserve">
     <value>登陆攻击(大发动艇)</value>
@@ -794,9 +764,6 @@
   </data>
   <data name="AtlantaGun" xml:space="preserve">
     <value>亚特兰大炮</value>
-  </data>
-  <data name="QuestOneTime" xml:space="preserve">
-    <value>单</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>重置</value>

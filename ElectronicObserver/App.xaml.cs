@@ -299,7 +299,6 @@ public partial class App
 			.AddSingleton<FormJsonTranslationViewModel>()
 			.AddSingleton<FormLogTranslationViewModel>()
 			.AddSingleton<FormMainTranslationViewModel>()
-			.AddSingleton<FormQuestTranslationViewModel>()
 			.AddSingleton<FormShipGroupTranslationViewModel>()
 			.AddSingleton<FormWindowCaptureTranslationViewModel>()
 			.AddSingleton<EquipmentUpgradePlanViewerTranslationViewModel>()

@@ -182,9 +182,6 @@
   <data name="CannotDeleteGroup" xml:space="preserve">
     <value>該群組無法移除。</value>
   </data>
-  <data name="Category" xml:space="preserve">
-    <value>分類</value>
-  </data>
   <data name="CategoryFilter" xml:space="preserve">
     <value>分類(&amp;C)</value>
   </data>
@@ -291,9 +288,6 @@
   <data name="FatigueRestoreTime" xml:space="preserve">
     <value>完全回復還需要 約 {0:D2}:{1:D2}</value>
   </data>
-  <data name="FilterBy" xml:space="preserve">
-    <value>選擇行(&amp;C)</value>
-  </data>
   <data name="Firepower" xml:space="preserve">
     <value>火力</value>
   </data>
@@ -311,17 +305,6 @@
   </data>
   <data name="Fuel" xml:space="preserve">
     <value>燃料</value>
-  </data>
-  <data name="Initialize" xml:space="preserve">
-    <value>初始化(&amp;I)</value>
-  </data>
-  <data name="InitializeQuestData" xml:space="preserve">
-    <value>初始化任務資料。
-除非當前資料不正確，否則我們不建議使用它。
-你確定嗎？</value>
-  </data>
-  <data name="InitQuestTitle" xml:space="preserve">
-    <value>確認任務初始化</value>
   </data>
   <data name="InProgressFilter" xml:space="preserve">
     <value>執行(&amp;S)</value>
@@ -371,29 +354,17 @@
   <data name="NightContacting" xml:space="preserve">
     <value>夜間接觸中</value>
   </data>
-  <data name="Over50" xml:space="preserve">
-    <value>50%以上</value>
-  </data>
-  <data name="Over80" xml:space="preserve">
-    <value>80%以上</value>
-  </data>
   <data name="Practice" xml:space="preserve">
     <value>演習</value>
   </data>
   <data name="PracticeReport" xml:space="preserve">
     <value>[演習情報]</value>
   </data>
-  <data name="Progress" xml:space="preserve">
-    <value>進度</value>
-  </data>
   <data name="ProgressFilter" xml:space="preserve">
     <value>進度(&amp;P)</value>
   </data>
   <data name="Quest" xml:space="preserve">
     <value>任務</value>
-  </data>
-  <data name="QuestName" xml:space="preserve">
-    <value>任務名稱</value>
   </data>
   <data name="Range" xml:space="preserve">
     <value>射程</value>
@@ -439,21 +410,6 @@
   </data>
   <data name="ShotDown" xml:space="preserve">
     <value>擊墜</value>
-  </data>
-  <data name="ShowDaily" xml:space="preserve">
-    <value>顯示每日任務(_D)</value>
-  </data>
-  <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>僅顯示執行中的任務(_R)</value>
-  </data>
-  <data name="ShowMonthly" xml:space="preserve">
-    <value>顯示每月任(_M)</value>
-  </data>
-  <data name="ShowOneTime" xml:space="preserve">
-    <value>顯示一次性任務(_S)</value>
-  </data>
-  <data name="ShowWeekly" xml:space="preserve">
-    <value>顯示每週任務(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>出擊地點</value>
@@ -502,9 +458,6 @@
   </data>
   <data name="TotalLoS" xml:space="preserve">
     <value>索敵能力</value>
-  </data>
-  <data name="Type" xml:space="preserve">
-    <value>類型</value>
   </data>
   <data name="TypeFilter" xml:space="preserve">
     <value>類型(&amp;T)</value>
@@ -660,20 +613,11 @@
   <data name="NoMasterData" xml:space="preserve">
     <value>主資料缺失</value>
   </data>
-  <data name="DecrementByOne" xml:space="preserve">
-    <value>進度-1(&amp;D)</value>
-  </data>
-  <data name="IncrementByOne" xml:space="preserve">
-    <value>進度+1(&amp;I)</value>
-  </data>
   <data name="Encyclopedia" xml:space="preserve">
     <value>(右鍵打開圖鑑)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
-  </data>
-  <data name="ShowOther" xml:space="preserve">
-    <value>顯示其他任務(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(未開放)</value>
@@ -825,12 +769,6 @@
   </data>
   <data name="MaximumMorale" xml:space="preserve">
     <value>最高士氣</value>
-  </data>
-  <data name="ProgressResetsDaily" xml:space="preserve">
-    <value>每日重置</value>
-  </data>
-  <data name="QuestEndsOn" xml:space="preserve">
-    <value>截止於 {0}</value>
   </data>
   <data name="QuestListEndsOn" xml:space="preserve">
     <value>任務已截止於 {0}</value>

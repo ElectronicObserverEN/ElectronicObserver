@@ -1,5 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using Avalonia.Win32.Interoperability;
+using ElectronicObserver.Avalonia.UseItemViewer;
 
 namespace ElectronicObserver.Window.Wpf.Quest;
 /// <summary>
@@ -7,6 +9,8 @@ namespace ElectronicObserver.Window.Wpf.Quest;
 /// </summary>
 public partial class QuestView : UserControl
 {
+	public WpfAvaloniaHost WpfAvaloniaHost { get; }
+
 	public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register
 	(
 		nameof(ViewModel),
@@ -19,15 +23,7 @@ public partial class QuestView : UserControl
 	{
 		if (d is not QuestView { ViewModel: { } viewModel } view) return;
 
-		// hack: this is ModernWPF specific
-		view.Resources["DataGridRowMinHeight"] = (double)viewModel.RowMinSize;
-
-		viewModel.PropertyChanged += (sender, args) =>
-		{
-			if (args.PropertyName is not nameof(viewModel.RowMinSize)) return;
-
-			view.Resources["DataGridRowMinHeight"] = (double)viewModel.RowMinSize;
-		};
+		view.WpfAvaloniaHost.Content!.DataContext = viewModel.AvaloniaQuestViewModel;
 	}
 
 	public QuestViewModel ViewModel
@@ -38,6 +34,11 @@ public partial class QuestView : UserControl
 
 	public QuestView()
 	{
+		WpfAvaloniaHost = new()
+		{
+			Content = new Avalonia.Views.Quest.QuestView(),
+		};
+
 		InitializeComponent();
 	}
 }

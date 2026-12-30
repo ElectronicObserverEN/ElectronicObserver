@@ -15,6 +15,15 @@ public class ErrorReporter
 	/// </summary>
 	/// <param name="ex">発生した例外。</param>
 	/// <param name="message">追加メッセージ。</param>
+	public static void SendErrorReport(Exception ex, string message)
+		=> SendErrorReport(ex, message, null, null);
+
+
+	/// <summary>
+	/// エラーレポートを作成します。
+	/// </summary>
+	/// <param name="ex">発生した例外。</param>
+	/// <param name="message">追加メッセージ。</param>
 	/// <param name="connectionName">エラーが発生したAPI名。省略可能です。</param>
 	/// <param name="connectionData">エラーが発生したAPIの内容。省略可能です。</param>
 	public static void SendErrorReport(Exception ex, string message, string? connectionName = null, string? connectionData = null)

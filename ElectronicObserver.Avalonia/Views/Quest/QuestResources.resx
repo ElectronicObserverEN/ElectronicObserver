@@ -98,16 +98,16 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="MenuProgress_Reset" xml:space="preserve">
-    <value>進捗リセット(&amp;R)</value>
+    <value>進捗リセット</value>
   </data>
   <data name="MenuMain_QuestFilter" xml:space="preserve">
-    <value>表示フィルタ(&amp;Q)</value>
+    <value>表示フィルタ</value>
   </data>
   <data name="LookUpQuestOnDuckDuckGo" xml:space="preserve">
-    <value>任務名でDuckDuckGo検索(&amp;G)</value>
+    <value>任務名でDuckDuckGo検索</value>
   </data>
   <data name="MenuMain_KcwikiQuest" xml:space="preserve">
-    <value>任務名でwikiwiki検索(&amp;K)</value>
+    <value>任務名でwikiwiki検索</value>
   </data>
   <data name="Page" xml:space="preserve">
     <value>ページ</value>
@@ -119,7 +119,7 @@
     <value>(未取得の任務 x {0})</value>
   </data>
   <data name="Unknown" xml:space="preserve">
-    <value>(未取得)</value>
+    <value>不明</value>
   </data>
   <data name="FailedToChangeQuestProgress" xml:space="preserve">
     <value>任務『{0}』の進捗を変更することはできません。</value>
@@ -133,10 +133,10 @@
     <value>任務削除の確認</value>
   </data>
   <data name="LookUpSpecificQuestOnDuckDuckGo" xml:space="preserve">
-    <value>『{0}』でDuckDuckGo検索(&amp;G)</value>
+    <value>『{0}』でDuckDuckGo検索</value>
   </data>
   <data name="LookUpSpecificQuestOnWiki" xml:space="preserve">
-    <value>任務名でwikiwiki検索(&amp;K)</value>
+    <value>任務名でwikiwiki検索</value>
   </data>
   <data name="FailedToSearchOnDuckDuckGo" xml:space="preserve">
     <value>任務名の DuckDuckGo 検索に失敗しました。</value>
@@ -161,16 +161,16 @@
     <value>情報</value>
   </data>
   <data name="ManuMain_QuestTitle" xml:space="preserve">
-    <value>任務タイトルをコピー(&amp;T)</value>
+    <value>任務タイトルをコピー</value>
   </data>
   <data name="ManuMain_QuestDescription" xml:space="preserve">
-    <value>任務の説明をコピー(&amp;D)</value>
+    <value>任務の説明をコピー</value>
   </data>
   <data name="ManuMain_QuestTranslate" xml:space="preserve">
-    <value>翻訳されていない任務データをコピー(&amp;N)</value>
+    <value>翻訳されていない任務データをコピー</value>
   </data>
   <data name="ModifyProgress" xml:space="preserve">
-    <value>進捗状況の修正(_M)</value>
+    <value>進捗状況の修正</value>
   </data>
   <data name="FleetConditionNotConfigured" xml:space="preserve">
     <value>艦隊条件は設定されていません</value>
@@ -207,5 +207,109 @@
   </data>
   <data name="Search" xml:space="preserve">
     <value>検索…</value>
+  </data>
+  <data name="ProgressResetsDaily" xml:space="preserve">
+    <value>デイリーリセット</value>
+  </data>
+  <data name="QuestEndsOn" xml:space="preserve">
+    <value>{0}で終わる</value>
+  </data>
+  <data name="Over50" xml:space="preserve">
+    <value>50%以上</value>
+  </data>
+  <data name="Over80" xml:space="preserve">
+    <value>80%以上</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>週</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="QuestOneTime" xml:space="preserve">
+    <value>単</value>
+  </data>
+  <data name="QuestOther" xml:space="preserve">
+    <value>他</value>
+  </data>
+  <data name="QuestYearly" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>種</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="QuestName" xml:space="preserve">
+    <value>任務名</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>進捗</value>
+  </data>
+  <data name="FleetCheck" xml:space="preserve">
+    <value>艦隊</value>
+  </data>
+  <data name="Formation" xml:space="preserve">
+    <value>編成</value>
+  </data>
+  <data name="Sortie" xml:space="preserve">
+    <value>出撃</value>
+  </data>
+  <data name="Practice" xml:space="preserve">
+    <value>演習</value>
+  </data>
+  <data name="Expedition" xml:space="preserve">
+    <value>遠征</value>
+  </data>
+  <data name="Supply" xml:space="preserve">
+    <value>補給</value>
+  </data>
+  <data name="Construction" xml:space="preserve">
+    <value>工廠</value>
+  </data>
+  <data name="Modernization" xml:space="preserve">
+    <value>改装</value>
+  </data>
+  <data name="ShowOther" xml:space="preserve">
+    <value>その他の任務を表示(_O)</value>
+  </data>
+  <data name="ShowDaily" xml:space="preserve">
+    <value>デイリー任務を表示(_D)</value>
+  </data>
+  <data name="ShowInProgressOnly" xml:space="preserve">
+    <value>遂行中のみ表示(_R)</value>
+  </data>
+  <data name="ShowMonthly" xml:space="preserve">
+    <value>マンスリー任務を表示(_M)</value>
+  </data>
+  <data name="ShowOneTime" xml:space="preserve">
+    <value>一回限りの任務を表示(_S)</value>
+  </data>
+  <data name="ShowWeekly" xml:space="preserve">
+    <value>ウィークリー任務を表示(_W)</value>
+  </data>
+  <data name="Initialize" xml:space="preserve">
+    <value>初期化</value>
+  </data>
+  <data name="InitializeQuestData" xml:space="preserve">
+    <value>任務データを初期化します。
+データに齟齬が生じている場合以外での使用は推奨しません。
+よろしいですか？</value>
+  </data>
+  <data name="InitializeQuestTitle" xml:space="preserve">
+    <value>任務初期化の確認</value>
+  </data>
+  <data name="DecrementByOne" xml:space="preserve">
+    <value>進捗 -1</value>
+  </data>
+  <data name="IncrementByOne" xml:space="preserve">
+    <value>進捗 +1</value>
+  </data>
+  <data name="ColumnFilter" xml:space="preserve">
+    <value>列フィルタ</value>
   </data>
 </root>

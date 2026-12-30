@@ -9,4 +9,6 @@ public interface IQuestProvider
 	IEnumerable<IQuestData> GetAllQuests();
 
 	void NotifyQuestUpdated();
+
+	public QuestDetails GetQuestDetails(int questId);
 }

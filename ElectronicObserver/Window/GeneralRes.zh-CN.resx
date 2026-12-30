@@ -179,9 +179,6 @@ Cut In种类: {1} ({2})</value>
   <data name="CannotDeleteGroup" xml:space="preserve">
     <value>该组无法删除。</value>
   </data>
-  <data name="Category" xml:space="preserve">
-    <value>分类</value>
-  </data>
   <data name="CategoryFilter" xml:space="preserve">
     <value>分类(&amp;C)</value>
   </data>
@@ -282,9 +279,6 @@ Cut In种类: {1} ({2})</value>
   <data name="FatigueRestoreTime" xml:space="preserve">
     <value>完全恢复需要 约 {0:D2}:{1:D2}</value>
   </data>
-  <data name="FilterBy" xml:space="preserve">
-    <value>列筛选(&amp;C)</value>
-  </data>
   <data name="Fleet" xml:space="preserve">
     <value>舰队</value>
   </data>
@@ -296,17 +290,6 @@ Cut In种类: {1} ({2})</value>
   </data>
   <data name="FriendlyScout" xml:space="preserve">
     <value>我方索敌</value>
-  </data>
-  <data name="Initialize" xml:space="preserve">
-    <value>初始化(&amp;I)</value>
-  </data>
-  <data name="InitializeQuestData" xml:space="preserve">
-    <value>初始化任务数据。
-除数据存在异常的情况外不建议使用该功能。
-真的要初始化吗？</value>
-  </data>
-  <data name="InitQuestTitle" xml:space="preserve">
-    <value>初始化任务确认</value>
   </data>
   <data name="InProgressFilter" xml:space="preserve">
     <value>进行中(&amp;S)</value>
@@ -359,17 +342,11 @@ Cut In种类: {1} ({2})</value>
   <data name="PracticeReport" xml:space="preserve">
     <value>[演习情报]</value>
   </data>
-  <data name="Progress" xml:space="preserve">
-    <value>进度</value>
-  </data>
   <data name="ProgressFilter" xml:space="preserve">
     <value>进度(&amp;P)</value>
   </data>
   <data name="Quest" xml:space="preserve">
     <value>任务</value>
-  </data>
-  <data name="QuestName" xml:space="preserve">
-    <value>任务名</value>
   </data>
   <data name="RemainingExpeds" xml:space="preserve">
     <value>还可以跑 {0} 次远征</value>
@@ -406,21 +383,6 @@ Cut In种类: {1} ({2})</value>
   </data>
   <data name="ShotDown" xml:space="preserve">
     <value>击坠</value>
-  </data>
-  <data name="ShowDaily" xml:space="preserve">
-    <value>显示每日任务(_D)</value>
-  </data>
-  <data name="ShowInProgressOnly" xml:space="preserve">
-    <value>显示进行中任务(_R)</value>
-  </data>
-  <data name="ShowMonthly" xml:space="preserve">
-    <value>显示月常任务(_M)</value>
-  </data>
-  <data name="ShowOneTime" xml:space="preserve">
-    <value>显示单次任务(_S)</value>
-  </data>
-  <data name="ShowWeekly" xml:space="preserve">
-    <value>显示周常任务(_W)</value>
   </data>
   <data name="SortiePlace" xml:space="preserve">
     <value>出击地</value>
@@ -466,9 +428,6 @@ Cut In种类: {1} ({2})</value>
   </data>
   <data name="TotalLoS" xml:space="preserve">
     <value>索敌能力</value>
-  </data>
-  <data name="Type" xml:space="preserve">
-    <value>种类</value>
   </data>
   <data name="TypeFilter" xml:space="preserve">
     <value>出现类别(&amp;T)</value>
@@ -603,20 +562,11 @@ Cut In种类: {1} ({2})</value>
   <data name="NoMasterData" xml:space="preserve">
     <value>没有主数据</value>
   </data>
-  <data name="DecrementByOne" xml:space="preserve">
-    <value>进度 -1(&amp;D)</value>
-  </data>
-  <data name="IncrementByOne" xml:space="preserve">
-    <value>进度 +1(&amp;I)</value>
-  </data>
   <data name="Encyclopedia" xml:space="preserve">
     <value>(右键打开图鉴)</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
-  </data>
-  <data name="ShowOther" xml:space="preserve">
-    <value>显示其他任务(_O)</value>
   </data>
   <data name="BaseNotOpen" xml:space="preserve">
     <value>(未开放)</value>
@@ -762,12 +712,6 @@ Cut In种类: {1} ({2})</value>
   </data>
   <data name="MaximumMorale" xml:space="preserve">
     <value>士气已最高</value>
-  </data>
-  <data name="ProgressResetsDaily" xml:space="preserve">
-    <value>每日重置</value>
-  </data>
-  <data name="QuestEndsOn" xml:space="preserve">
-    <value>{0}已截止</value>
   </data>
   <data name="QuestListEndsOn" xml:space="preserve">
     <value>{0}任务已截止</value>

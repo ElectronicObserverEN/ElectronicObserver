@@ -1,0 +1,332 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="MenuProgress_Reset" xml:space="preserve">
+    <value>Reset Progress</value>
+  </data>
+  <data name="MenuMain_QuestFilter" xml:space="preserve">
+    <value>Filter by</value>
+  </data>
+  <data name="LookUpQuestOnDuckDuckGo" xml:space="preserve">
+    <value>Search on DuckDuckGo</value>
+  </data>
+  <data name="MenuMain_KcwikiQuest" xml:space="preserve">
+    <value>Search on KancolleWiki</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete!</value>
+  </data>
+  <data name="OtherQuests" xml:space="preserve">
+    <value>(other quest x {0})</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="FailedToChangeQuestProgress" xml:space="preserve">
+    <value>Failed to change progress of quest『{0}』.</value>
+  </data>
+  <data name="QuestResetConfirmationText" xml:space="preserve">
+    <value>Quest {0} will be deleted from the list and have its progress reset.
+Are you sure?</value>
+  </data>
+  <data name="QuestResetConfirmationCaption" xml:space="preserve">
+    <value>Reset Quest Progress</value>
+  </data>
+  <data name="LookUpSpecificQuestOnDuckDuckGo" xml:space="preserve">
+    <value>Search DuckDuckGo for "{0}"</value>
+  </data>
+  <data name="LookUpSpecificQuestOnWiki" xml:space="preserve">
+    <value>Open KancolleWiki for "{0}"</value>
+  </data>
+  <data name="FailedToSearchOnDuckDuckGo" xml:space="preserve">
+    <value>Failed to search on DuckDuckGo.</value>
+  </data>
+  <data name="SearchEngineKancolleSpecifier" xml:space="preserve">
+    <value>+KanColle</value>
+  </data>
+  <data name="SearchLinkWiki" xml:space="preserve">
+    <value>https://en.kancollewiki.net/Quests#{0}</value>
+  </data>
+  <data name="SearchOnWikiQuery" xml:space="preserve">
+    <value>site:en.kancollewiki.net</value>
+  </data>
+  <data name="FailedToOpenKancolleWiki" xml:space="preserve">
+    <value>Failed to open Kancolle wiki page.</value>
+  </data>
+  <data name="AllQuestsAreTranslated" xml:space="preserve">
+    <value>All of your quests are translated.</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="ManuMain_QuestTitle" xml:space="preserve">
+    <value>Copy quest title</value>
+  </data>
+  <data name="ManuMain_QuestDescription" xml:space="preserve">
+    <value>Copy quest description</value>
+  </data>
+  <data name="ManuMain_QuestTranslate" xml:space="preserve">
+    <value>Copy non-translated quests data</value>
+  </data>
+  <data name="ModifyProgress" xml:space="preserve">
+    <value>Modify progress</value>
+  </data>
+  <data name="FleetConditionNotConfigured" xml:space="preserve">
+    <value>No fleet condition is configured</value>
+  </data>
+  <data name="FleetMatchesCondition" xml:space="preserve">
+    <value>{0}: Matches the condition</value>
+  </data>
+  <data name="FleetDoesNotMatchCondition" xml:space="preserve">
+    <value>{0}: Does not match the condition</value>
+  </data>
+  <data name="LookUpSpecificQuestOnStartpage" xml:space="preserve">
+    <value>Search _Startpage for "{0}"</value>
+  </data>
+  <data name="FailedToSearchOnStartpage" xml:space="preserve">
+    <value>Failed to search on Startpage.</value>
+  </data>
+  <data name="LookUpQuestOnStartpage" xml:space="preserve">
+    <value>Search on _Startpage</value>
+  </data>
+  <data name="ShowQuestCode" xml:space="preserve">
+    <value>Show quest code</value>
+  </data>
+  <data name="SizeAdjustment" xml:space="preserve">
+    <value>Size adjustment</value>
+  </data>
+  <data name="Header" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="Row" xml:space="preserve">
+    <value>Row</value>
+  </data>
+  <data name="ShowFilter" xml:space="preserve">
+    <value>Show filter</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search...</value>
+  </data>
+  <data name="ProgressResetsDaily" xml:space="preserve">
+    <value>Progress resets daily</value>
+  </data>
+  <data name="QuestEndsOn" xml:space="preserve">
+    <value>Ends on {0}</value>
+  </data>
+  <data name="Over50" xml:space="preserve">
+    <value>Over 50%</value>
+  </data>
+  <data name="Over80" xml:space="preserve">
+    <value>Over 80%</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>D</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="QuestOneTime" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="QuestOther" xml:space="preserve">
+    <value>O</value>
+  </data>
+  <data name="QuestYearly" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="QuestName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="FleetCheck" xml:space="preserve">
+    <value>Fleet</value>
+  </data>
+  <data name="Formation" xml:space="preserve">
+    <value>Composition</value>
+  </data>
+  <data name="Sortie" xml:space="preserve">
+    <value>Sortie</value>
+  </data>
+  <data name="Practice" xml:space="preserve">
+    <value>Practice</value>
+  </data>
+  <data name="Expedition" xml:space="preserve">
+    <value>Expedition</value>
+  </data>
+  <data name="Supply" xml:space="preserve">
+    <value>Supply</value>
+  </data>
+  <data name="Construction" xml:space="preserve">
+    <value>Construction</value>
+  </data>
+  <data name="Modernization" xml:space="preserve">
+    <value>Modernization</value>
+  </data>
+  <data name="ShowOther" xml:space="preserve">
+    <value>_Others</value>
+  </data>
+  <data name="ShowDaily" xml:space="preserve">
+    <value>_Daily</value>
+  </data>
+  <data name="ShowInProgressOnly" xml:space="preserve">
+    <value>Active quests (_R)</value>
+  </data>
+  <data name="ShowMonthly" xml:space="preserve">
+    <value>_Monthly</value>
+  </data>
+  <data name="ShowOneTime" xml:space="preserve">
+    <value>One-time (_S)</value>
+  </data>
+  <data name="ShowWeekly" xml:space="preserve">
+    <value>Weekly (_W)</value>
+  </data>
+  <data name="Initialize" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="InitializeQuestData" xml:space="preserve">
+    <value>This will reset quest data.
+Are you sure?</value>
+  </data>
+  <data name="InitializeQuestTitle" xml:space="preserve">
+    <value>Reset Quest Data</value>
+  </data>
+  <data name="DecrementByOne" xml:space="preserve">
+    <value>Decrease by -1</value>
+  </data>
+  <data name="IncrementByOne" xml:space="preserve">
+    <value>Increase by +1</value>
+  </data>
+  <data name="ColumnFilter" xml:space="preserve">
+    <value>Select columns</value>
+  </data>
+</root>

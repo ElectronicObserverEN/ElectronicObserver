@@ -19,7 +19,6 @@ using ElectronicObserver.Data.DiscordRPC;
 using ElectronicObserver.Resource.Record;
 using ElectronicObserver.Utility.Storage;
 using ElectronicObserver.Window.Control;
-using ElectronicObserver.Window.Dialog.UiBlocker;
 using ElectronicObserver.Window.Settings.SubWindow.Fleet;
 
 namespace ElectronicObserver.Utility;
