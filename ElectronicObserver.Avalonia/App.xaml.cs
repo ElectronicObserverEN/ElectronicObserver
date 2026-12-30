@@ -36,7 +36,7 @@ public class App : Application
 		RequestedThemeVariant = themeVariant;
 	}
 
-	public void UpdateFont(string fontName, double fontSize)
+	public void UpdateFont(string fontName, double fontSize, SolidColorBrush fontBrush)
 	{
 		if (Resources.ContainsKey("ContentControlThemeFontFamily"))
 		{
@@ -47,6 +47,11 @@ public class App : Application
 		if (Resources.ContainsKey("ControlContentThemeFontSize"))
 		{
 			Resources["ControlContentThemeFontSize"] = fontSize;
+		}
+
+		if (Resources.ContainsKey("ThemeForegroundBrush"))
+		{
+			Resources["ThemeForegroundBrush"] = fontBrush;
 		}
 	}
 }

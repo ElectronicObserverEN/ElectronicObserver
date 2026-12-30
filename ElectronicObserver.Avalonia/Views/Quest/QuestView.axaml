@@ -185,6 +185,7 @@
 					<Setter Property="MinHeight" Value="{Binding ((quest:QuestViewModel)DataContext).RowMinSize, ElementName=QuestControl}" />
 					<Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
 					<Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+					<Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
 					<Setter Property="Background">
 						<Setter.Value>
 							<MultiBinding Converter="{StaticResource QuestBackgroundConverter}">
@@ -219,7 +220,7 @@
 					<Setter Property="Padding" Value="4 0" />
 					<Setter Property="MinHeight" Value="{Binding ((quest:QuestViewModel)DataContext).HeaderMinSize, ElementName=QuestControl}" />
 					<Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
-					<Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+					<Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
 				</Style>
 
 				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestStateColumn">
