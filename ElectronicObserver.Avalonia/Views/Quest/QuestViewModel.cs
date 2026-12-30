@@ -77,8 +77,6 @@ public sealed partial class QuestViewModel : ObservableObject
 
 	public void Updated()
 	{
-		// if (!KCDatabase.Instance.Quest.IsLoaded) return;
-
 		Quests.Clear();
 
 		var indexedQuests = QuestProvider.GetAllQuests()
