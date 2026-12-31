@@ -146,7 +146,7 @@
 				Grid.Row="0"
 				behaviors:FocusOnTrueBehavior.IsActive="{Binding ShowFilter}"
 				behaviors:FocusOnTrueBehavior.ReturnFocusTo="{Binding ElementName=QuestDataGrid}"
-				Text="{Binding QuestFilter.Search}"
+				Text="{Binding QuestFilter.Search, Delay=150}"
 				/>
 
 			<WrapPanel Grid.Row="1">

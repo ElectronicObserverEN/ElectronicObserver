@@ -112,8 +112,6 @@ public partial class QuestViewModel : AnchorableViewModel
 		Configuration.Config.FormQuest.ShowWeekly = AvaloniaQuestViewModel.QuestFilter.ShowWeekly;
 		Configuration.Config.FormQuest.ShowMonthly = AvaloniaQuestViewModel.QuestFilter.ShowMonthly;
 		Configuration.Config.FormQuest.ShowOther = AvaloniaQuestViewModel.QuestFilter.ShowOther;
-
-		Updated();
 	}
 
 	private void ConfigurationChanged()
