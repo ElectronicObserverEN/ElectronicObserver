@@ -19,7 +19,7 @@ public sealed partial class MouseHook : IDisposable
 
 	private Func<MouseMessage, RawPoint, bool> Filter { get; }
 	private Win32Exception? HookStartupException { get; set; }
-	private int IsDisposed;
+	private int _isDisposed;
 
 	public MouseHook(Func<MouseMessage, RawPoint, bool> filter)
 	{
@@ -76,7 +76,7 @@ public sealed partial class MouseHook : IDisposable
 
 	public void Dispose()
 	{
-		if (Interlocked.Exchange(ref IsDisposed, 1) != 0) return;
+		if (Interlocked.Exchange(ref _isDisposed, 1) != 0) return;
 
 		HookDispatcher?.BeginInvokeShutdown(DispatcherPriority.Send);
 		if (Thread.CurrentThread != HookThread)
