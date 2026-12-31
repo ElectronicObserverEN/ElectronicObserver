@@ -1,14 +1,18 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
 using ElectronicObserver.Avalonia.UiBlocker;
 
 namespace ElectronicObserver.Window.Dialog.UiBlocker;
 
-public partial class UiBlockerOverlayWindow
+public sealed partial class UiBlockerOverlayWindow
 {
 	private MouseHook? MouseHook { get; set; }
+	private Dispatcher UiDispatcher { get; }
+	private MouseFilterBounds _mouseFilterBounds = MouseFilterBounds.Hidden;
 
 	public UiBlockerOverlayViewModel ViewModel { get; }
 
@@ -16,6 +20,7 @@ public partial class UiBlockerOverlayWindow
 	{
 		DataContext = viewModel;
 		ViewModel = viewModel;
+		UiDispatcher = Dispatcher;
 
 		Top = viewModel.Top;
 		Left = viewModel.Left;
@@ -24,19 +29,25 @@ public partial class UiBlockerOverlayWindow
 
 		viewModel.PropertyChanged += UpdatePosition;
 		IsVisibleChanged += OverlayIsVisibleChanged;
+		LocationChanged += OverlayLocationChanged;
+		SizeChanged += OverlaySizeChanged;
+		Loaded += OverlayLoaded;
 
 		InitializeComponent();
 	}
 
 	private void OverlayIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
 	{
-		MouseHook?.Dispose();
-
-		MouseHook = e.NewValue switch
+		if (e.NewValue is true)
 		{
-			true => new(MouseFilter),
-			_ => null,
-		};
+			UpdateMouseFilterState();
+			MouseHook = new(MouseFilter);
+			return;
+		}
+
+		Volatile.Write(ref _mouseFilterBounds, MouseFilterBounds.Hidden);
+		MouseHook?.Dispose();
+		MouseHook = null;
 	}
 
 	/// <summary>
@@ -64,47 +75,60 @@ public partial class UiBlockerOverlayWindow
 				Width = viewModel.Width;
 				break;
 		}
+
+		UpdateMouseFilterState();
+	}
+
+	private void OverlayLocationChanged(object? sender, EventArgs e) => UpdateMouseFilterState();
+	private void OverlaySizeChanged(object sender, SizeChangedEventArgs e) => UpdateMouseFilterState();
+	private void OverlayLoaded(object sender, RoutedEventArgs e) => UpdateMouseFilterState();
+
+	private void UpdateMouseFilterState()
+	{
+		if (!IsVisible || PresentationSource.FromVisual(this) is null)
+		{
+			Volatile.Write(ref _mouseFilterBounds, MouseFilterBounds.Hidden);
+			return;
+		}
+
+		Point topLeft = PointToScreen(new Point(0, 0));
+		Point bottomRight = PointToScreen(new Point(ActualWidth, ActualHeight));
+		Volatile.Write(ref _mouseFilterBounds, new(true, topLeft.X, topLeft.Y, bottomRight.X, bottomRight.Y));
 	}
 
 	private bool MouseFilter(MouseMessage message, RawPoint point)
 	{
-		if (!IsVisible) return false;
-
-		bool isBlockedMessage = message is
-			MouseMessage.WM_LBUTTONUP or
-			MouseMessage.WM_LBUTTONDOWN or
-			MouseMessage.WM_RBUTTONUP or
-			MouseMessage.WM_RBUTTONDOWN or
-			MouseMessage.WM_MBUTTONUP or
-			MouseMessage.WM_MBUTTONDOWN or
-			MouseMessage.WM_XBUTTONUP or
-			MouseMessage.WM_XBUTTONDOWN;
-
-		if (!isBlockedMessage) return false;
-
-		Point screenPoint = new(point.X, point.Y);
-		Point windowPoint = PointFromScreen(screenPoint);
-
+		MouseFilterBounds state = Volatile.Read(ref _mouseFilterBounds);
 		bool isClickWithinBlocker =
-			windowPoint.X >= 0 &&
-			windowPoint.X <= ActualWidth &&
-			windowPoint.Y >= 0 &&
-			windowPoint.Y <= ActualHeight;
+			state.IsVisible &&
+			point.X >= state.Left &&
+			point.X <= state.Right &&
+			point.Y >= state.Top &&
+			point.Y <= state.Bottom;
+
+		if (!isClickWithinBlocker) return false;
 
 		// hide overlay with ctrl + click
-		if (isClickWithinBlocker && IsCtrlDown())
+		if (IsCtrlDown())
 		{
-			Dispatcher.BeginInvoke(Hide);
-			return true;
+			_ = UiDispatcher.BeginInvoke(HideOverlay);
 		}
 
-		return isClickWithinBlocker;
+		return true;
+	}
+
+	private void HideOverlay()
+	{
+		if (IsVisible)
+		{
+			Hide();
+		}
 	}
 
 	private static bool IsCtrlDown()
 	{
 		const int VK_CONTROL = 0x11;
-		return (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+		return (GetAsyncKeyState(VK_CONTROL) & 0x8000) != 0;
 	}
 
 	protected override void OnClosed(EventArgs e)
@@ -115,11 +139,15 @@ public partial class UiBlockerOverlayWindow
 			viewModel.PropertyChanged -= UpdatePosition;
 		}
 
+		Volatile.Write(ref _mouseFilterBounds, MouseFilterBounds.Hidden);
 		MouseHook?.Dispose();
 		IsVisibleChanged -= OverlayIsVisibleChanged;
+		LocationChanged -= OverlayLocationChanged;
+		SizeChanged -= OverlaySizeChanged;
+		Loaded -= OverlayLoaded;
 		base.OnClosed(e);
 	}
 
 	[LibraryImport("user32.dll")]
-	private static partial short GetKeyState(int nVirtKey);
+	private static partial short GetAsyncKeyState(int nVirtKey);
 }
