@@ -123,4 +123,7 @@
   <data name="ErrorCaption" xml:space="preserve">
     <value>Error</value>
   </data>
+  <data name="BrowserHostResizeError" xml:space="preserve">
+    <value>Failed to resize browser.</value>
+  </data>
 </root>

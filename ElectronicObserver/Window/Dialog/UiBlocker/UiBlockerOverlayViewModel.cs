@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ElectronicObserver.Avalonia.UiBlocker;
 
@@ -20,6 +19,8 @@ public sealed partial class UiBlockerOverlayViewModel : ObservableObject
 	private double ZoomRate { get; set; }
 	private double BrowserTop { get; set; }
 	private double BrowserLeft { get; set; }
+	private double DpiScaleX { get; set; } = 1;
+	private double DpiScaleY { get; set; } = 1;
 
 	public UiBlockerOverlayViewModel(UiElementViewModel uiElementViewModel)
 	{
@@ -47,21 +48,21 @@ public sealed partial class UiBlockerOverlayViewModel : ObservableObject
 		};
 	}
 
-	public void UpdateBrowserData(double zoomRate, double browserTop, double browserLeft)
+	public void UpdateBrowserData(double zoomRate, double browserTop, double browserLeft, double dpiScaleX, double dpiScaleY)
 	{
 		ZoomRate = zoomRate;
 		BrowserTop = browserTop;
 		BrowserLeft = browserLeft;
+		DpiScaleX = dpiScaleX;
+		DpiScaleY = dpiScaleY;
 
 		UpdateBlockerPosition();
 	}
 
 	private void UpdateBlockerPosition()
 	{
-		DpiScale dpi = VisualTreeHelper.GetDpi(Application.Current.MainWindow);
-
-		Top = BrowserTop / dpi.DpiScaleY + UiElementViewModel.DesiredTop * ZoomRate;
-		Left = BrowserLeft / dpi.DpiScaleX + UiElementViewModel.DesiredLeft * ZoomRate;
+		Top = BrowserTop / DpiScaleY + UiElementViewModel.DesiredTop * ZoomRate;
+		Left = BrowserLeft / DpiScaleX + UiElementViewModel.DesiredLeft * ZoomRate;
 		Height = UiElementViewModel.DesiredHeight * ZoomRate;
 		Width = UiElementViewModel.DesiredWidth * ZoomRate;
 	}

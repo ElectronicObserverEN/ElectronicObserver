@@ -119,4 +119,7 @@
   <data name="CacheClearFailed" xml:space="preserve">
     <value>キャッシュの削除に失敗しました。</value>
   </data>
+  <data name="BrowserHostResizeError" xml:space="preserve">
+    <value>ブラウザのサイズ変更に失敗しました。</value>
+  </data>
 </root>

@@ -30,22 +30,23 @@ public class UiBlockerService(
 		if (GetBrowserControl(DockingManager) is not LayoutDocumentControl anchorableControl) return;
 		if (GetBrowserWindow(anchorableControl) is not System.Windows.Window browserWindow) return;
 
-		(double zoomRate, double browserTop, double browserLeft) = GetBrowserData(anchorableControl);
+		(double zoomRate, double browserTop, double browserLeft, double dpiScaleX, double dpiScaleY) =
+			GetBrowserData(anchorableControl);
 
 		foreach (UiElementViewModel elementViewModel in elements)
 		{
 			// Recreate the overlay when the browser moves to a different host window.
 			UiBlockerOverlayWindow overlayWindow = GetOrCreateOverlay(elementViewModel, browserWindow);
-			overlayWindow.ViewModel.UpdateBrowserData(zoomRate, browserTop, browserLeft);
+			overlayWindow.ViewModel.UpdateBrowserData(zoomRate, browserTop, browserLeft, dpiScaleX, dpiScaleY);
 
 			overlayWindow.Show();
 		}
 	}
 
-	private (double ZoomRate, double BrowserTop, double BrowserLeft) GetBrowserData(
+	private (double ZoomRate, double BrowserTop, double BrowserLeft, double DpiScaleX, double DpiScaleY) GetBrowserData(
 		LayoutDocumentControl anchorableControl)
 	{
-		DpiScale dpi = VisualTreeHelper.GetDpi(Application.Current.MainWindow);
+		DpiScale dpi = VisualTreeHelper.GetDpi(anchorableControl);
 
 		Point topLeft = anchorableControl.PointToScreen(new Point(0, 0));
 		Size anchorableSize = new(anchorableControl.ActualWidth, anchorableControl.ActualHeight);
@@ -58,10 +59,10 @@ public class UiBlockerService(
 		Size browserSize = new(KancolleSize.Width * zoomRate, KancolleSize.Height * zoomRate);
 		Point browserPosition = CalculateBrowserPosition(anchorableSize, browserSize, toolbarHeight, toolbarWidth);
 
-		double browserTop = topLeft.Y + browserPosition.Y + toolbarTopOffset * dpi.DpiScaleY;
-		double browserLeft = topLeft.X + browserPosition.X + toolbarLeftOffset * dpi.DpiScaleX;
+		double browserTop = topLeft.Y + (browserPosition.Y + toolbarTopOffset) * dpi.DpiScaleY;
+		double browserLeft = topLeft.X + (browserPosition.X + toolbarLeftOffset) * dpi.DpiScaleX;
 
-		return (zoomRate, browserTop, browserLeft);
+		return (zoomRate, browserTop, browserLeft, dpi.DpiScaleX, dpi.DpiScaleY);
 	}
 
 	public void HideBlockers(IEnumerable<UiElementViewModel> elements)
