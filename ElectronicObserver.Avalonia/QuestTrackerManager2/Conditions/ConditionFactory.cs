@@ -1,7 +1,10 @@
 ﻿using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using ElectronicObserver.Avalonia.Dialogs;
+using ElectronicObserver.Avalonia.Dialogs.EquipmentSelector;
 using ElectronicObserver.Avalonia.Dialogs.ShipSelector;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Not;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Reference;
@@ -20,12 +23,14 @@ public sealed class ConditionFactory(
 	IKCDatabase kcDatabase,
 	ConditionDisplayerService conditionDisplayerService,
 	DialogServiceBase dialogService,
-	ShipSelectorFactory shipSelectorFactory)
+	ShipSelectorFactory shipSelectorFactory,
+	EquipmentSelectorFactory equipmentSelectorFactory)
 {
 	private IKCDatabase KcDatabase { get; } = kcDatabase;
 	private ConditionDisplayerService ConditionDisplayerService { get; } = conditionDisplayerService;
 	private DialogServiceBase DialogService { get; } = dialogService;
 	private ShipSelectorFactory ShipSelectorFactory { get; } = shipSelectorFactory;
+	private EquipmentSelectorFactory EquipmentSelectorFactory { get; } = equipmentSelectorFactory;
 
 	public FleetCondition? CreateModel(ConditionType conditionType) => conditionType switch
 	{
@@ -39,6 +44,8 @@ public sealed class ConditionFactory(
 		ConditionType.ShipCount => new ShipCountCondition(),
 		ConditionType.ShipLevel => new ShipLevelCondition(),
 		ConditionType.ShipNationality => new ShipNationalityCondition(),
+		ConditionType.EquipmentPosition => new EquipmentPositionCondition(),
+		ConditionType.Equipment => new EquipmentCondition(),
 
 		_ => null,
 	};
@@ -58,6 +65,8 @@ public sealed class ConditionFactory(
 			ShipCountCondition c => new ShipCountConditionViewModel(this, ConditionDisplayerService, c, references),
 			ShipLevelCondition l => new ShipLevelConditionViewModel(ConditionDisplayerService, l),
 			ShipNationalityCondition n => new ShipNationalityConditionViewModel(ConditionDisplayerService, n),
+			EquipmentPositionCondition p => new EquipmentPositionConditionViewModel(this, ConditionDisplayerService, p, references),
+			EquipmentCondition e => new EquipmentConditionViewModel(KcDatabase, ConditionDisplayerService, DialogService, EquipmentSelectorFactory, e),
 			UnknownFleetCondition u => new UnknownConditionViewModel(u),
 
 			_ => null,

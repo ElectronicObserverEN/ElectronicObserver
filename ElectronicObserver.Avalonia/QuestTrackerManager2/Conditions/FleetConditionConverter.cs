@@ -1,5 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Not;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Reference;
@@ -41,6 +43,8 @@ public sealed class FleetConditionConverter : JsonConverter<FleetCondition>
 			ConditionType.ShipCount => Deserialize<ShipCountCondition>(json, options),
 			ConditionType.ShipLevel => Deserialize<ShipLevelCondition>(json, options),
 			ConditionType.ShipNationality => Deserialize<ShipNationalityCondition>(json, options),
+			ConditionType.EquipmentPosition => Deserialize<EquipmentPositionCondition>(json, options),
+			ConditionType.Equipment => Deserialize<EquipmentCondition>(json, options),
 			_ => new UnknownFleetCondition(json),
 		};
 	}
@@ -65,6 +69,8 @@ public sealed class FleetConditionConverter : JsonConverter<FleetCondition>
 			ShipCountCondition condition => ((int)ConditionType.ShipCount, JsonSerializer.SerializeToElement(condition, options)),
 			ShipLevelCondition condition => ((int)ConditionType.ShipLevel, JsonSerializer.SerializeToElement(condition, options)),
 			ShipNationalityCondition condition => ((int)ConditionType.ShipNationality, JsonSerializer.SerializeToElement(condition, options)),
+			EquipmentPositionCondition condition => ((int)ConditionType.EquipmentPosition, JsonSerializer.SerializeToElement(condition, options)),
+			EquipmentCondition condition => ((int)ConditionType.Equipment, JsonSerializer.SerializeToElement(condition, options)),
 			_ => SerializeUnknown(value, options)
 		};
 

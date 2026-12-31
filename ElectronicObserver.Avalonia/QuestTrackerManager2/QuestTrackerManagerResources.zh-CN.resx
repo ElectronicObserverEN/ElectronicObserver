@@ -229,4 +229,10 @@
   <data name="UnknownCondition" xml:space="preserve">
     <value>条件未知，请确认您是否在使用最新版七四式。</value>
   </data>
+  <data name="ConditionType_EquipmentPosition" xml:space="preserve">
+    <value>装备位置</value>
+  </data>
+  <data name="ConditionType_Equipment" xml:space="preserve">
+    <value>装备</value>
+  </data>
 </root>

@@ -17,7 +17,7 @@ public sealed partial class ShipPositionConditionViewModel : ConditionViewModel
 	[ObservableProperty] public partial ConditionViewModel? Condition { get; set; }
 	[ObservableProperty] public partial ConditionType ConditionType { get; set; }
 
-	public ObservableCollection<PositionViewModel> Positions { get; } = [];
+	public ObservableCollection<ShipPositionViewModel> Positions { get; } = [];
 
 	public override string Display => ConditionDisplayerService.ToDisplay(this);
 
@@ -36,7 +36,7 @@ public sealed partial class ShipPositionConditionViewModel : ConditionViewModel
 
 		foreach (int position in Enumerable.Range(1, 6))
 		{
-			PositionViewModel vm = new()
+			ShipPositionViewModel vm = new()
 			{
 				IsChecked = model.Positions.Contains(position),
 				Position = position,

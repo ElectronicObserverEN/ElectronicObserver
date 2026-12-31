@@ -234,4 +234,10 @@
   <data name="ConditionType_ShipNationality" xml:space="preserve">
     <value>Nacionalidad del barco</value>
   </data>
+  <data name="ConditionType_EquipmentPosition" xml:space="preserve">
+    <value>Posición del equipo</value>
+  </data>
+  <data name="ConditionType_Equipment" xml:space="preserve">
+    <value>Equipo</value>
+  </data>
 </root>

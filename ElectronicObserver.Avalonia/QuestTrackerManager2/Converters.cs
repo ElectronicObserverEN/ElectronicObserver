@@ -1,5 +1,6 @@
 ﻿using Avalonia.Data.Converters;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.ShipCount;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.ShipId;
@@ -79,7 +80,7 @@ public static class Converters
 	public static FuncValueConverter<RemodelComparison, string> RemodelComparisonDisplayConverter { get; } =
 		new(ToDisplay);
 
-	public static string ToDisplay(PositionViewModel? position) => position?.Position switch
+	public static string ToDisplay(ShipPositionViewModel? position) => position?.Position switch
 	{
 		1 => QuestTrackerManagerResources.Instance.Flagship,
 		int i => $"{QuestTrackerManagerResources.Instance.Position}：{i}",
@@ -87,7 +88,41 @@ public static class Converters
 		_ => "???",
 	};
 
-	public static FuncValueConverter<PositionViewModel, string> PositionDisplayConverter { get; } = new(ToDisplay);
+	public static FuncValueConverter<ShipPositionViewModel, string> ShipPositionDisplayConverter { get; }
+		= new(ToDisplay);
+
+	public static string ToDisplay(EquipmentPositionViewModel? position) => position?.Position switch
+	{
+		int i => $"{QuestTrackerManagerResources.Instance.SlotPosition}：{i}",
+
+		_ => "???",
+	};
+
+	public static FuncValueConverter<EquipmentPositionViewModel, string> EquipmentPositionDisplayConverter { get; }
+		= new(ToDisplay);
+
+	public static string ToDisplayEquipmentLevel(int level) => level switch
+	{
+		>= 1 and <= 9 => $"+{level}",
+		10 => "MAX",
+		_ => string.Empty,
+	};
+
+	public static FuncValueConverter<int, string> EquipmentLevelDisplayConverter { get; } = new(ToDisplayEquipmentLevel);
+
+	public static string ToDisplayAircraftLevel(int level) => level switch
+	{
+		1 => "|",
+		2 => "||",
+		3 => "|||",
+		4 => "/",
+		5 => "//",
+		6 => "///",
+		7 => ">>",
+		_ => string.Empty,
+	};
+
+	public static FuncValueConverter<int, string> AircraftLevelDisplayConverter { get; } = new(ToDisplayAircraftLevel);
 
 	private static string ToDisplay(ConditionType conditionType) => conditionType switch
 	{
@@ -101,6 +136,8 @@ public static class Converters
 		ConditionType.ShipCount => QuestTrackerManagerResources.Instance.ConditionType_ShipCount,
 		ConditionType.ShipLevel => QuestTrackerManagerResources.Instance.ConditionType_ShipLevel,
 		ConditionType.ShipNationality => QuestTrackerManagerResources.Instance.ConditionType_ShipNationality,
+		ConditionType.EquipmentPosition => QuestTrackerManagerResources.Instance.ConditionType_EquipmentPosition,
+		ConditionType.Equipment => QuestTrackerManagerResources.Instance.ConditionType_Equipment,
 
 		_ => "???",
 	};

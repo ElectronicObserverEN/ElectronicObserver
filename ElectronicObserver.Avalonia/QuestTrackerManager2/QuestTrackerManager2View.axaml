@@ -7,9 +7,11 @@
 	xmlns:conditions="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions"
 	xmlns:core="clr-namespace:ElectronicObserver.Core;assembly=ElectronicObserver.Core"
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:equipment="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment"
 	xmlns:equipmentCardTypeScrap="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.EquipmentCardTypeScrap"
 	xmlns:equipmentCategoryScrap="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.EquipmentCategoryScrap"
 	xmlns:equipmentIconTypeScrap="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.EquipmentIconTypeScrap"
+	xmlns:equipmentPosition="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition"
 	xmlns:equipmentScrap="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.EquipmentScrap"
 	xmlns:exercise="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.Exercise"
 	xmlns:expedition="clr-namespace:ElectronicObserver.Avalonia.QuestTrackerManager2.Tasks.Expedition"
@@ -141,8 +143,12 @@
 			<TextBlock Text="{Binding Converter={x:Static questTrackerManager2:Converters.RemodelComparisonDisplayConverter}}" />
 		</DataTemplate>
 
-		<DataTemplate DataType="shipPosition:PositionViewModel">
-			<TextBlock Text="{Binding Converter={x:Static questTrackerManager2:Converters.PositionDisplayConverter}}" />
+		<DataTemplate DataType="shipPosition:ShipPositionViewModel">
+			<TextBlock Text="{Binding Converter={x:Static questTrackerManager2:Converters.ShipPositionDisplayConverter}}" />
+		</DataTemplate>
+
+		<DataTemplate DataType="equipmentPosition:EquipmentPositionViewModel">
+			<TextBlock Text="{Binding Converter={x:Static questTrackerManager2:Converters.EquipmentPositionDisplayConverter}}" />
 		</DataTemplate>
 
 		<DataTemplate DataType="types:ShipNationality">
@@ -239,6 +245,14 @@
 
 		<DataTemplate DataType="shipPosition:ShipPositionConditionViewModel">
 			<shipPosition:ShipPositionConditionView />
+		</DataTemplate>
+
+		<DataTemplate DataType="equipmentPosition:EquipmentPositionConditionViewModel">
+			<equipmentPosition:EquipmentPositionConditionView />
+		</DataTemplate>
+
+		<DataTemplate DataType="equipment:EquipmentConditionViewModel">
+			<equipment:EquipmentConditionView />
 		</DataTemplate>
 
 		<DataTemplate DataType="shipCount:ShipCountConditionViewModel">

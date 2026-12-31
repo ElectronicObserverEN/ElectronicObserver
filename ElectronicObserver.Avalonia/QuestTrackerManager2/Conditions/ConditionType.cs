@@ -12,4 +12,6 @@ public enum ConditionType
 	ShipCount = 7,
 	ShipLevel = 8,
 	ShipNationality = 9,
+	EquipmentPosition = 10,
+	Equipment = 11,
 }

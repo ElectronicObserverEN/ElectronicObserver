@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using ElectronicObserver.Avalonia.QuestTrackerManager2;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Reference;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.ShipClass;
@@ -1063,5 +1065,125 @@ public class QuestTrackerManager2Tests(DatabaseFixture db)
 
 		Assert.True(FleetEvaluationService.Evaluate(set, ships1));
 		Assert.False(FleetEvaluationService.Evaluate(set, ships2));
+	}
+
+	[Fact(DisplayName = "DE flag, +3 T3 dcp in first slot, 2 more T3 dcp (any level) in second and third slot")]
+	public void QuestTrackerManager2Test16()
+	{
+		EquipmentId equipmentId = EquipmentId.DepthCharge_Type3DepthChargeProjector;
+		ShipDataMock ship = new(Db.MasterShips[ShipId.KunashiriKai])
+		{
+			SlotInstance =
+			[
+				new EquipmentDataMock(Db.MasterEquipment[equipmentId]) { Level = 3 },
+				new EquipmentDataMock(Db.MasterEquipment[equipmentId]),
+				new EquipmentDataMock(Db.MasterEquipment[equipmentId]),
+			],
+		};
+
+		EquipmentCondition equipmentCondition = new() { EquipmentId = equipmentId, Level = 3 };
+
+		EquipmentPositionCondition upgradedEquipmentCondition = new()
+		{
+			Positions = [1],
+			Condition = equipmentCondition,
+		};
+
+		FleetConditionSet set = new()
+		{
+			Condition = new ShipPositionCondition
+			{
+				Positions = [1],
+				Condition = new GroupCondition
+				{
+					Operator = LogicalOperator.And,
+					Conditions =
+					[
+						new ShipTypeCondition
+						{
+							ShipType = ShipTypes.Escort,
+						},
+						new GroupCondition
+						{
+							Operator = LogicalOperator.And,
+							Conditions =
+							[
+								upgradedEquipmentCondition,
+								new EquipmentPositionCondition
+								{
+									Positions = [2, 3],
+									Condition = new EquipmentCondition { EquipmentId = equipmentId },
+								},
+							],
+						},
+					],
+				},
+			},
+		};
+
+		Assert.True(FleetEvaluationService.Evaluate(set, [ship]));
+
+		upgradedEquipmentCondition.Positions = [2];
+		Assert.False(FleetEvaluationService.Evaluate(set, [ship]));
+
+		upgradedEquipmentCondition.Positions = [3];
+		Assert.False(FleetEvaluationService.Evaluate(set, [ship]));
+
+		upgradedEquipmentCondition.Positions = [2, 3];
+		Assert.False(FleetEvaluationService.Evaluate(set, [ship]));
+
+		upgradedEquipmentCondition.Positions = [20];
+		Assert.False(FleetEvaluationService.Evaluate(set, [ship]));
+
+		upgradedEquipmentCondition.Positions = [1];
+		Assert.True(FleetEvaluationService.Evaluate(set, [ship]));
+
+		equipmentCondition.Level = 6;
+		Assert.False(FleetEvaluationService.Evaluate(set, [ship]));
+	}
+
+	[Fact(DisplayName = "F6F-5 max >> in flagship first slot")]
+	public void QuestTrackerManager2Test17()
+	{
+		EquipmentId equipmentId = EquipmentId.CarrierBasedFighter_F6F5Hellcat;
+
+		EquipmentDataMock f6f5 = new EquipmentDataMock(Db.MasterEquipment[equipmentId]) { Level = 10, AircraftLevel = 7 };
+		ShipDataMock taihou = new(Db.MasterShips[ShipId.TaihouKai])
+		{
+			SlotInstance = [f6f5],
+		};
+
+		EquipmentCondition equipmentCondition = new() { EquipmentId = equipmentId, Level = 10, AircraftLevel = 7 };
+
+		EquipmentPositionCondition upgradedEquipmentCondition = new()
+		{
+			Positions = [1],
+			Condition = equipmentCondition,
+		};
+
+		FleetConditionSet set = new()
+		{
+			Condition = new ShipPositionCondition
+			{
+				Positions = [1],
+				Condition = upgradedEquipmentCondition,
+			},
+		};
+
+		Assert.True(FleetEvaluationService.Evaluate(set, [taihou]));
+
+		f6f5.Level = 9;
+		Assert.False(FleetEvaluationService.Evaluate(set, [taihou]));
+
+		f6f5.Level = 10;
+		f6f5.AircraftLevel = 6;
+		Assert.False(FleetEvaluationService.Evaluate(set, [taihou]));
+
+		f6f5.Level = 10;
+		f6f5.AircraftLevel = 7;
+		Assert.True(FleetEvaluationService.Evaluate(set, [taihou]));
+
+		ShipDataMock kamikaze = new(Db.MasterShips[ShipId.KamikazeKai]);
+		Assert.False(FleetEvaluationService.Evaluate(set, [kamikaze, taihou]));
 	}
 }

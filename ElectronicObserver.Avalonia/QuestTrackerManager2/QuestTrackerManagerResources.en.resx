@@ -271,4 +271,13 @@ Do you want to overwrite these quest trackers?</value>
   <data name="RemoveTask" xml:space="preserve">
     <value>Remove task</value>
   </data>
+  <data name="ConditionType_EquipmentPosition" xml:space="preserve">
+    <value>Equipment position</value>
+  </data>
+  <data name="ConditionType_Equipment" xml:space="preserve">
+    <value>Equipment</value>
+  </data>
+  <data name="SlotPosition" xml:space="preserve">
+    <value>Slot</value>
+  </data>
 </root>

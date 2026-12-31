@@ -6,7 +6,7 @@
         <entry key="ElectronicObserver.Avalonia.Samples/App.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
         <entry key="ElectronicObserver.Avalonia.Samples/MainView.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
         <entry key="ElectronicObserver.Avalonia.Samples/MainWindow.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
-        <entry key="ElectronicObserver.Avalonia/App.xaml" value="ElectronicObserver/ElectronicObserver.csproj" />
+        <entry key="ElectronicObserver.Avalonia/App.xaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
         <entry key="ElectronicObserver.Avalonia/Controls/EquipmentFilter/EquipmentFilterView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/Controls/EquipmentIcon.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/Controls/ShipFilter/ShipFilterView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
@@ -16,6 +16,8 @@
         <entry key="ElectronicObserver.Avalonia/Dialogs/ShipSelector/ShipSelectorWindow.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/Icons.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/Count/CountConditionView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
+        <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/Equipment/EquipmentConditionView.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
+        <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/EquipmentPosition/EquipmentPositionConditionView.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/FleetConditionSetView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/Group/GroupConditionView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/Level/LevelConditionView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
@@ -29,7 +31,7 @@
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/ShipLevel/LevelConditionView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/ShipPosition/ShipPositionConditionView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Conditions/ShipType/ShipTypeConditionView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
-        <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/QuestTrackerManager2View.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
+        <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/QuestTrackerManager2View.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Tasks/BattleNodeId/BattleNodeIdTaskView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Tasks/BossKill/BossKillTaskView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Tasks/EquipmentCardTypeScrap/EquipmentCardTypeScrapTaskView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
@@ -41,6 +43,7 @@
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Tasks/MapFirstClear/MapFirstClearTaskView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/QuestTrackerManager2/Tasks/NodeReach/NodeReachTaskView.axaml" value="ElectronicObserver/ElectronicObserver.csproj" />
         <entry key="ElectronicObserver.Avalonia/ShipGroup/ShipGroupView.xaml" value="ElectronicObserver/ElectronicObserver.csproj" />
+        <entry key="ElectronicObserver.Avalonia/Views/Quest/QuestView.axaml" value="ElectronicObserver.Avalonia.Samples/ElectronicObserver.Avalonia.Samples.csproj" />
       </map>
     </option>
   </component>
