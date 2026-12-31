@@ -380,7 +380,11 @@
 									TextTrimming="CharacterEllipsis"
 									TextWrapping="NoWrap"
 									/>
-								<ProgressBar Maximum="1" Value="{Binding Progress}">
+								<ProgressBar
+									MinWidth="0"
+									Maximum="1"
+									Value="{Binding Progress}"
+									>
 									<ProgressBar.Foreground>
 										<MultiBinding Converter="{StaticResource QuestProgressColorConverter}">
 											<Binding Path="Progress" />
