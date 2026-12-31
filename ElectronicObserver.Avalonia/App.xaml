@@ -15,6 +15,14 @@
 		</FluentTheme>
 		<StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
 		<StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+
+		<Style Selector="ToolTip">
+			<Setter Property="MaxWidth" Value="600" />
+		</Style>
+
+		<Style Selector="Control">
+			<Setter Property="ToolTip.ShowDelay" Value="0" />
+		</Style>
 	</Application.Styles>
 
 	<Application.Resources>

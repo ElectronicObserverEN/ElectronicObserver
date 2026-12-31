@@ -196,6 +196,7 @@
 							</MultiBinding>
 						</Setter.Value>
 					</Setter>
+					<Setter Property="ToolTip.ShowDelay" Value="0" />
 				</Style>
 
 				<Style Selector="DataGridCell:focus /template/ Grid#FocusVisual">
@@ -247,9 +248,20 @@
 					</Setter>
 				</Style>
 
-				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestNameColumn" />
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestNameColumn">
+					<Setter Property="ToolTip.Tip">
+						<Template>
+							<TextBlock>
+								<Run Text="{Binding NameToolTip, Mode=OneWay}" />
+								<Run FontStyle="Italic" Text="{Binding NameToolTipExtra, Mode=OneWay}" />
+							</TextBlock>
+						</Template>
+					</Setter>
+				</Style>
 
-				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestProgressColumn" />
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestProgressColumn">
+					<Setter Property="ToolTip.Tip" Value="{Binding ProgressToolTip}" />
+				</Style>
 
 				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestConditionColumn">
 					<Setter Property="ToolTip.Tip" Value="{Binding MatchesConditionToolTip}" />
@@ -316,13 +328,6 @@
 									</Style>
 								</Grid.Styles>
 
-								<ToolTip.Tip>
-									<TextBlock>
-										<Run Text="{Binding NameToolTip, Mode=OneWay}" />
-										<Run FontStyle="Italic" Text="{Binding NameToolTipExtra, Mode=OneWay}" />
-									</TextBlock>
-								</ToolTip.Tip>
-
 								<TextBlock
 									Grid.Column="0"
 									IsVisible="{Binding ((quest:QuestViewModel)DataContext).ShowQuestCode, ElementName=QuestControl}"
@@ -357,7 +362,6 @@
 								HorizontalAlignment="Stretch"
 								VerticalAlignment="Bottom"
 								Background="Transparent"
-								ToolTip.Tip="{Binding ProgressToolTip}"
 								>
 								<StackPanel.ContextMenu>
 									<ContextMenu x:DataType="quest:QuestViewModel" DataContext="{Binding #QuestControl.DataContext}">
