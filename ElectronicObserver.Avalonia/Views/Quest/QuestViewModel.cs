@@ -114,7 +114,7 @@ public sealed partial class QuestViewModel : ObservableObject
 		
 		string name = showQuestCode switch
 		{
-			true => $"{q.Code}: {q.Code}",
+			true => $"{q.Code}: {q.Name}",
 			_ => q.Name,
 		};
 		
