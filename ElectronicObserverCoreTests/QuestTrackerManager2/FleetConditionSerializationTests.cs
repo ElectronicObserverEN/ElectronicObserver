@@ -65,7 +65,7 @@ public class FleetConditionSerializationTests
 		EquipmentPositionCondition position = Assert.IsType<EquipmentPositionCondition>(
 			JsonSerializer.Deserialize(json, TrackerJsonContext.Default.QuestFleetCondition));
 		EquipmentCondition condition = Assert.IsType<EquipmentCondition>(position.Condition);
-		Assert.Equal(new[] { 1, 5 }, position.Positions);
+		Assert.Equal([1, 5], position.Positions);
 		Assert.Equal((ElectronicObserver.Core.Types.EquipmentId)123, condition.EquipmentId);
 		Assert.Equal(4, condition.Level);
 		Assert.Equal(7, condition.AircraftLevel);
