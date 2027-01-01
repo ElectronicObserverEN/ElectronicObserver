@@ -1,4 +1,6 @@
 ﻿using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Not;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Reference;
@@ -25,18 +27,22 @@ public class FleetEvaluationService(IKCDatabase kcDatabase)
 	private static FleetCondition? TryGetReference(List<ReferenceDefinition> definitions, string? reference)
 		=> definitions.FirstOrDefault(d => d.Name == reference)?.Condition;
 
-	private bool Evaluate(FleetCondition? condition, List<IShipData> ships, List<ReferenceDefinition> definitions)
+	private bool Evaluate(
+		FleetCondition? condition,
+		List<IShipData> ships,
+		List<ReferenceDefinition> definitions,
+		IReadOnlyCollection<IEquipmentData?>? equipment = null)
 		=> condition switch
 		{
-			ReferenceCondition r => Evaluate(TryGetReference(definitions, r.Reference), ships, definitions),
+			ReferenceCondition r => Evaluate(TryGetReference(definitions, r.Reference), ships, definitions, equipment),
 
 			GroupCondition { Operator: LogicalOperator.And } and
-				=> and.Conditions.All(c => Evaluate(c, ships, definitions)),
+				=> and.Conditions.All(c => Evaluate(c, ships, definitions, equipment)),
 
 			GroupCondition { Operator: LogicalOperator.Or } or
-				=> or.Conditions.Any(c => Evaluate(c, ships, definitions)),
+				=> or.Conditions.Any(c => Evaluate(c, ships, definitions, equipment)),
 
-			NotCondition not => !Evaluate(not.Condition, ships, definitions),
+			NotCondition not => !Evaluate(not.Condition, ships, definitions, equipment),
 
 			ShipIdCondition shipId => ships.Any(s => MatchesShipId(s, shipId)),
 			ShipTypeCondition shipType => ships.Any(s => shipType.ShipType == s.MasterShip.ShipType),
@@ -46,10 +52,24 @@ public class FleetEvaluationService(IKCDatabase kcDatabase)
 			ShipPositionCondition pos => pos.Positions.All(p => p > 0 && p <= ships.Count)
 				&& ships
 					.Where((_, i) => pos.Positions.Contains(i + 1))
-					.All(s => Evaluate(pos.Condition, [s], definitions)),
+					.All(s => Evaluate(pos.Condition, [s], definitions, equipment)),
+
+			EquipmentPositionCondition { Positions.Count: 0 } => true,
+			EquipmentPositionCondition pos => pos.Positions.All(p => p is >= 1 and <= 5
+				&& Evaluate(
+					pos.Condition,
+					ships,
+					definitions,
+					[.. ships.Select(s => s.SlotInstance.ElementAtOrDefault(p - 1))])),
+
+			EquipmentCondition eq => (equipment ?? [.. ships.SelectMany(s => s.SlotInstance)])
+				.Any(e => e is not null
+					&& e.EquipmentId == eq.EquipmentId
+					&& e.Level >= eq.Level
+					&& e.AircraftLevel >= eq.AircraftLevel),
 
 			ShipCountCondition shipCount => Compare(
-				ships.Count(s => Evaluate(shipCount.Condition, [s], definitions)),
+				ships.Count(s => Evaluate(shipCount.Condition, [s], definitions, equipment)),
 				shipCount.Operator,
 				shipCount.Count),
 

@@ -281,4 +281,13 @@
   <data name="RemoveTask" xml:space="preserve">
     <value>目標を削除</value>
   </data>
+  <data name="ConditionType_EquipmentPosition" xml:space="preserve">
+    <value>装備位置</value>
+  </data>
+  <data name="ConditionType_Equipment" xml:space="preserve">
+    <value>装備</value>
+  </data>
+  <data name="SlotPosition" xml:space="preserve">
+    <value>スロット</value>
+  </data>
 </root>

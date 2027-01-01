@@ -1,6 +1,8 @@
 ﻿using System.Text.Json;
 using ElectronicObserver.Avalonia.QuestTrackerManager2;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.ShipLevel;
 using Xunit;
@@ -51,5 +53,25 @@ public class FleetConditionSerializationTests
 
 		ShipLevelCondition condition = Assert.IsType<ShipLevelCondition>(JsonSerializer.Deserialize(json, TrackerJsonContext.Default.QuestFleetCondition));
 		Assert.Equal(44, condition.Level);
+	}
+
+	[Fact(DisplayName = "Equipment condition nested in equipment-position condition round-trips")]
+	public void EquipmentConditionRoundTrips()
+	{
+		const string json = """
+			{"type":10,"Positions":[1,5],"Condition":{"type":11,"EquipmentId":123,"Level":4,"AircraftLevel":7}}
+			""";
+
+		EquipmentPositionCondition position = Assert.IsType<EquipmentPositionCondition>(
+			JsonSerializer.Deserialize(json, TrackerJsonContext.Default.QuestFleetCondition));
+		EquipmentCondition condition = Assert.IsType<EquipmentCondition>(position.Condition);
+		Assert.Equal([1, 5], position.Positions);
+		Assert.Equal((ElectronicObserver.Core.Types.EquipmentId)123, condition.EquipmentId);
+		Assert.Equal(4, condition.Level);
+		Assert.Equal(7, condition.AircraftLevel);
+
+		using JsonDocument expected = JsonDocument.Parse(json);
+		using JsonDocument actual = JsonDocument.Parse(JsonSerializer.Serialize(position, TrackerJsonContext.Default.QuestFleetCondition));
+		Assert.True(JsonElement.DeepEquals(expected.RootElement, actual.RootElement));
 	}
 }

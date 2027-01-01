@@ -1,4 +1,6 @@
-﻿using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
+﻿using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Not;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Reference;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.ShipClass;
@@ -39,10 +41,34 @@ public sealed class ConditionDisplayerService(DataService dataService)
 		ReferenceConditionViewModel r => r.Reference?.Name ?? string.Empty,
 		ShipLevelConditionViewModel l => $"lv. >= {l.Level}",
 		ShipNationalityConditionViewModel l => Converters.ToDisplay(l.Nationality),
+
+		EquipmentPositionConditionViewModel p =>
+			$"{ToSubConditionDisplay(p.Condition)} ({string.Join(
+				$" {Converters.ToDisplay(LogicalOperator.And)} ",
+				p.Positions.Where(pos => pos.IsChecked).Select(Converters.ToDisplay))})",
+		EquipmentConditionViewModel e => ToEquipmentDisplay(e),
+
 		UnknownConditionViewModel u => u.Display,
 
 		_ => string.Empty,
 	};
+
+	private static string ToEquipmentDisplay(EquipmentConditionViewModel condition)
+	{
+		string name = condition.Equipment?.NameEN ?? string.Empty;
+
+		if (condition.Level > 0)
+		{
+			name += $" {Converters.ToDisplayEquipmentLevel(condition.Level)}";
+		}
+
+		if (condition.AircraftLevel > 0)
+		{
+			name += $" {Converters.ToDisplayAircraftLevel(condition.AircraftLevel)}";
+		}
+
+		return name;
+	}
 
 	private string ToSubConditionDisplay(ConditionDisplayerViewModel? conditionDisplayer)
 		=> conditionDisplayer switch

@@ -90,6 +90,10 @@ public partial class QuestViewModel : AnchorableViewModel
 		o.ApiReqHensei_Change.RequestReceived += FleetChanged;
 		o.ApiReqHensei_PresetSelect.ResponseReceived += FleetChanged;
 		o.ApiReqKaisou_Marriage.ResponseReceived += FleetChanged;
+
+		o.ApiGetMember_Ship3.ResponseReceived += FleetChanged;
+		o.ApiReqKaisou_SlotExchangeIndex.ResponseReceived += FleetChanged;
+		o.ApiReqKaisou_SlotDeprive.ResponseReceived += FleetChanged;
 	}
 
 	private void FleetChanged(string apiname, dynamic data) => Updated();

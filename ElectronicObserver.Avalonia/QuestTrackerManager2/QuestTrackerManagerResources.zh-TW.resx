@@ -238,4 +238,10 @@
   <data name="QuestTaskType_MapFirstClear" xml:space="preserve">
     <value>海域初次擊破</value>
   </data>
+  <data name="ConditionType_EquipmentPosition" xml:space="preserve">
+    <value>裝備位置</value>
+  </data>
+  <data name="ConditionType_Equipment" xml:space="preserve">
+    <value>裝備</value>
+  </data>
 </root>

@@ -1,5 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Equipment;
+using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.EquipmentPosition;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Group;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Not;
 using ElectronicObserver.Avalonia.QuestTrackerManager2.Conditions.Reference;
@@ -38,6 +40,8 @@ namespace ElectronicObserver.Avalonia.QuestTrackerManager2;
 [JsonSerializable(typeof(ShipCountCondition))]
 [JsonSerializable(typeof(ShipLevelCondition))]
 [JsonSerializable(typeof(ShipNationalityCondition))]
+[JsonSerializable(typeof(EquipmentPositionCondition))]
+[JsonSerializable(typeof(EquipmentCondition))]
 [JsonSerializable(typeof(ITaskModel), TypeInfoPropertyName = "QuestTaskModel")]
 [JsonSerializable(typeof(UnknownTaskModel))]
 [JsonSerializable(typeof(BossKillTaskModel))]

@@ -238,4 +238,10 @@
   <data name="UnknownCondition" xml:space="preserve">
     <value>미지요건, 74식이 최신 버전인지 확인해주세요.</value>
   </data>
+  <data name="ConditionType_EquipmentPosition" xml:space="preserve">
+    <value>장비 위치</value>
+  </data>
+  <data name="ConditionType_Equipment" xml:space="preserve">
+    <value>장비</value>
+  </data>
 </root>

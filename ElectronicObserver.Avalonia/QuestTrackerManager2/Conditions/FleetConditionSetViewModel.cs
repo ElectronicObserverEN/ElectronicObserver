@@ -42,7 +42,7 @@ public sealed partial class FleetConditionSetViewModel : ConditionDisplayerViewM
 			AddReferenceViewModel(definition);
 		}
 
-		Condition = ConditionFactory.CreateViewModel(model.Condition, References);
+		SetCondition(model.Condition);
 
 		ConditionChanged += RaiseDisplayChanged;
 	}
@@ -62,6 +62,15 @@ public sealed partial class FleetConditionSetViewModel : ConditionDisplayerViewM
 		References.Add(vm);
 
 		RaiseConditionChanged();
+	}
+
+	private void SetCondition(FleetCondition? model)
+	{
+		if (model is null) return;
+
+		ConditionViewModel vm = ConditionFactory.CreateViewModel(model, References);
+		vm.ConditionChanged += RaiseConditionChanged;
+		Condition = vm;
 	}
 
 	[RelayCommand]
@@ -87,11 +96,7 @@ public sealed partial class FleetConditionSetViewModel : ConditionDisplayerViewM
 	{
 		FleetCondition? model = ConditionFactory.CreateModel(ConditionType);
 
-		if (model is null) return;
-
-		ConditionViewModel vm = ConditionFactory.CreateViewModel(model, References);
-		vm.ConditionChanged += RaiseConditionChanged;
-		Condition = vm;
+		SetCondition(model);
 	}
 
 	[RelayCommand]
