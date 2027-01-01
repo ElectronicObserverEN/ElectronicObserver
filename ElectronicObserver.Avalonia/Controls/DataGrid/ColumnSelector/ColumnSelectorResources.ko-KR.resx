@@ -117,13 +117,19 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Visible" xml:space="preserve">
-    <value>&amp;Visible</value>
-  </data>
   <data name="Column" xml:space="preserve">
-    <value>Columna</value>
+    <value>열 이름</value>
   </data>
   <data name="ColumnsSelection" xml:space="preserve">
-    <value>Selección de columnas</value>
+    <value>열 선택</value>
+  </data>
+  <data name="Visible" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="ColumnFreezeNumber" xml:space="preserve">
+    <value>열 고정</value>
   </data>
 </root>

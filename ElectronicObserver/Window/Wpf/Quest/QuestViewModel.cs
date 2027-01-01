@@ -1,131 +1,81 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
 using System.Windows.Forms;
-using System.Windows.Media;
-using CommunityToolkit.Mvvm.ComponentModel;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
 using DynaJson;
+using ElectronicObserver.Avalonia.Behaviors.PersistentColumns;
 using ElectronicObserver.Avalonia.QuestTrackerManager2;
+using ElectronicObserver.Avalonia.Views.Quest;
 using ElectronicObserver.Common.Datagrid;
 using ElectronicObserver.Core.Services;
-using ElectronicObserver.Core.Types.Quests;
 using ElectronicObserver.Data;
 using ElectronicObserver.Data.Quest;
 using ElectronicObserver.Observer;
 using ElectronicObserver.Resource;
 using ElectronicObserver.Utility;
 using ElectronicObserver.ViewModels;
-using ElectronicObserver.ViewModels.Translations;
 using ElectronicObserver.Window.Dialog.QuestTrackerManager;
 
 namespace ElectronicObserver.Window.Wpf.Quest;
 
 public partial class QuestViewModel : AnchorableViewModel
 {
-	public FontFamily Font { get; set; }
-	public double FontSize { get; set; }
-	public SolidColorBrush FontBrush { get; set; }
+	public Avalonia.Views.Quest.QuestViewModel AvaloniaQuestViewModel { get; }
 
-	public FormQuestTranslationViewModel FormQuest { get; }
 	private IClipboardService ClipboardService { get; }
-
-	public QuestFilterViewModel QuestFilter { get; } = new();
-	private ObservableCollection<QuestItemViewModel> Quests { get; } = [];
-	public DataGridViewModel<QuestItemViewModel> DataGridViewModel { get; }
-
-	public QuestItemViewModel? SelectedQuest { get; set; }
-
-	public int HeaderMinSize { get; set; }
-	public int RowMinSize { get; set; }
-
-	public bool WebSearchEnabled => SelectedQuest is not null;
-	public bool WikiSearchEnabled => SelectedQuest is not null;
-
-	private string SearchKey => SelectedQuest switch
-	{
-		{ QuestName: { Length: > 25 } name } => name[..22] + "...",
-		{ QuestName: { } name } => name,
-		_ => ""
-	};
-
-	public string DuckDuckGoSearchText => SelectedQuest switch
-	{
-		{ QuestName: { } } => string.Format(FormQuest.LookUpSpecificQuestOnDuckDuckGo, SearchKey),
-		_ => FormQuest.LookUpQuestOnDuckDuckGo
-	};
-
-	public string StartpageSearchText => SelectedQuest switch
-	{
-		{ QuestName: { } } => string.Format(FormQuest.LookUpSpecificQuestOnStartpage, SearchKey),
-		_ => FormQuest.LookUpQuestOnStartpage
-	};
-
-	public string WikiSearchText => SelectedQuest switch
-	{
-		{ QuestName: { } } => string.Format(FormQuest.LookUpSpecificQuestOnWiki, SearchKey),
-		_ => FormQuest.MenuMain_KcwikiQuest
-	};
-
-	private bool IsLoaded { get; set; }
-
-	[ObservableProperty] public partial bool MenuMain_ShowRunningOnly { get; set; }
-	[ObservableProperty] public partial bool MenuMain_ShowOnce { get; set; }
-	[ObservableProperty] public partial bool MenuMain_ShowDaily { get; set; }
-	[ObservableProperty] public partial bool MenuMain_ShowWeekly { get; set; }
-	[ObservableProperty] public partial bool MenuMain_ShowMonthly { get; set; }
-	[ObservableProperty] public partial bool MenuMain_ShowOther { get; set; }
-
-	[ObservableProperty] public partial bool ShowFilter { get; set; }
-	[ObservableProperty] public partial bool ShowQuestCode { get; set; }
 
 	public QuestViewModel() : base("Quest", "Quest", IconContent.FormQuest)
 	{
-		FormQuest = Ioc.Default.GetRequiredService<FormQuestTranslationViewModel>();
 		ClipboardService = Ioc.Default.GetRequiredService<IClipboardService>();
+		IQuestProvider questProvider = Ioc.Default.GetRequiredService<IQuestProvider>();
 
-		DataGridViewModel = new(Quests, QuestFilter);
+		AvaloniaQuestViewModel = new(ClipboardService, questProvider)
+		{
+			CopyUntranslatedQuestsCommand = ManuMain_QuestTranslate_ClickCommand,
+			IncrementCommand = MenuProgress_Increment_ClickCommand,
+			DecrementCommand = MenuProgress_Decrement_ClickCommand,
+			InitializeCommand = MenuProgress_Reset_ClickCommand,
+			ManageTrackerCommand = ManageTrackerCommand,
+			OpenColumnSelectorCommand = OpenColumnSelectorCommand,
+			SendErrorReport = ErrorReporter.SendErrorReport,
+		};
 
-		Title = FormQuest.Title;
-		FormQuest.PropertyChanged += (_, _) => Title = FormQuest.Title;
+		Title = GeneralRes.Quest;
 		KCDatabase.Instance.Quest.QuestUpdated += Updated;
 		SubscribeToApis();
 
 		ConfigurationChanged();
 
 		SystemEvents.SystemShuttingDown += SystemEvents_SystemShuttingDown;
-
 		Configuration.Instance.ConfigurationChanged += ConfigurationChanged;
-		IsLoaded = true;
 
-		PropertyChanged += VisibleQuestsChanged;
+		AvaloniaQuestViewModel.QuestFilter.PropertyChanged += VisibleQuestsChanged;
 
-		PropertyChanged += (sender, args) =>
+		AvaloniaQuestViewModel.PropertyChanged += (sender, args) =>
 		{
-			if (args.PropertyName is not nameof(ShowQuestCode)) return;
+			if (args.PropertyName is not nameof(AvaloniaQuestViewModel.ShowQuestCode)) return;
 
-			Configuration.Config.FormQuest.ShowQuestCode = ShowQuestCode;
+			Configuration.Config.FormQuest.ShowQuestCode = AvaloniaQuestViewModel.ShowQuestCode;
 
 			Updated();
 		};
 
-		PropertyChanged += (sender, args) =>
+		AvaloniaQuestViewModel.PropertyChanged += (sender, args) =>
 		{
-			if (args.PropertyName is not nameof(HeaderMinSize)) return;
+			if (args.PropertyName is not nameof(AvaloniaQuestViewModel.HeaderMinSize)) return;
 
-			Configuration.Config.FormQuest.HeaderMinSize = HeaderMinSize;
+			Configuration.Config.FormQuest.HeaderMinSize = AvaloniaQuestViewModel.HeaderMinSize;
 		};
 
-		PropertyChanged += (sender, args) =>
+		AvaloniaQuestViewModel.PropertyChanged += (sender, args) =>
 		{
-			if (args.PropertyName is not nameof(RowMinSize)) return;
+			if (args.PropertyName is not nameof(AvaloniaQuestViewModel.RowMinSize)) return;
 
-			Configuration.Config.FormQuest.RowMinSize = RowMinSize;
+			Configuration.Config.FormQuest.RowMinSize = AvaloniaQuestViewModel.RowMinSize;
 		};
 	}
 
@@ -147,88 +97,101 @@ public partial class QuestViewModel : AnchorableViewModel
 	private void VisibleQuestsChanged(object? sender, PropertyChangedEventArgs e)
 	{
 		bool visibleQuestsChanged = e.PropertyName is
-			nameof(MenuMain_ShowRunningOnly) or
-			nameof(MenuMain_ShowOnce) or
-			nameof(MenuMain_ShowDaily) or
-			nameof(MenuMain_ShowWeekly) or
-			nameof(MenuMain_ShowMonthly) or
-			nameof(MenuMain_ShowOther);
+			nameof(AvaloniaQuestViewModel.QuestFilter.ShowRunningOnly) or
+			nameof(AvaloniaQuestViewModel.QuestFilter.ShowOnce) or
+			nameof(AvaloniaQuestViewModel.QuestFilter.ShowDaily) or
+			nameof(AvaloniaQuestViewModel.QuestFilter.ShowWeekly) or
+			nameof(AvaloniaQuestViewModel.QuestFilter.ShowMonthly) or
+			nameof(AvaloniaQuestViewModel.QuestFilter.ShowOther);
 
 		if (!visibleQuestsChanged) return;
 
-		var c = Configuration.Config;
-
-		c.FormQuest.ShowRunningOnly = MenuMain_ShowRunningOnly;
-		c.FormQuest.ShowOnce = MenuMain_ShowOnce;
-		c.FormQuest.ShowDaily = MenuMain_ShowDaily;
-		c.FormQuest.ShowWeekly = MenuMain_ShowWeekly;
-		c.FormQuest.ShowMonthly = MenuMain_ShowMonthly;
-		c.FormQuest.ShowOther = MenuMain_ShowOther;
-
-		Updated();
+		Configuration.Config.FormQuest.ShowRunningOnly = AvaloniaQuestViewModel.QuestFilter.ShowRunningOnly;
+		Configuration.Config.FormQuest.ShowOnce = AvaloniaQuestViewModel.QuestFilter.ShowOnce;
+		Configuration.Config.FormQuest.ShowDaily = AvaloniaQuestViewModel.QuestFilter.ShowDaily;
+		Configuration.Config.FormQuest.ShowWeekly = AvaloniaQuestViewModel.QuestFilter.ShowWeekly;
+		Configuration.Config.FormQuest.ShowMonthly = AvaloniaQuestViewModel.QuestFilter.ShowMonthly;
+		Configuration.Config.FormQuest.ShowOther = AvaloniaQuestViewModel.QuestFilter.ShowOther;
 	}
 
 	private void ConfigurationChanged()
 	{
-		var c = Configuration.Config;
+		Configuration.ConfigurationData c = Configuration.Config;
 
-		Font = new FontFamily(c.UI.MainFont.FontData.FontFamily.Name);
-		FontSize = c.UI.MainFont.FontData.ToSize();
-		FontBrush = c.UI.ForeColor.ToBrush();
+		Title = GeneralRes.Quest;
 
-		HeaderMinSize = c.FormQuest.HeaderMinSize;
-		RowMinSize = c.FormQuest.RowMinSize;
+		AvaloniaQuestViewModel.HeaderMinSize = c.FormQuest.HeaderMinSize;
+		AvaloniaQuestViewModel.RowMinSize = c.FormQuest.RowMinSize;
 
-		ShowFilter = c.FormQuest.ShowFilter;
-		MenuMain_ShowRunningOnly = c.FormQuest.ShowRunningOnly;
-		MenuMain_ShowOnce = c.FormQuest.ShowOnce;
-		MenuMain_ShowDaily = c.FormQuest.ShowDaily;
-		MenuMain_ShowWeekly = c.FormQuest.ShowWeekly;
-		MenuMain_ShowMonthly = c.FormQuest.ShowMonthly;
-		MenuMain_ShowOther = c.FormQuest.ShowOther;
+		AvaloniaQuestViewModel.ShowFilter = c.FormQuest.ShowFilter;
+		AvaloniaQuestViewModel.QuestFilter.ShowRunningOnly = c.FormQuest.ShowRunningOnly;
+		AvaloniaQuestViewModel.QuestFilter.ShowOnce = c.FormQuest.ShowOnce;
+		AvaloniaQuestViewModel.QuestFilter.ShowDaily = c.FormQuest.ShowDaily;
+		AvaloniaQuestViewModel.QuestFilter.ShowWeekly = c.FormQuest.ShowWeekly;
+		AvaloniaQuestViewModel.QuestFilter.ShowMonthly = c.FormQuest.ShowMonthly;
+		AvaloniaQuestViewModel.QuestFilter.ShowOther = c.FormQuest.ShowOther;
 
-		ShowQuestCode = c.FormQuest.ShowQuestCode;
+		AvaloniaQuestViewModel.ShowQuestCode = c.FormQuest.ShowQuestCode;
 
 		List<int> displayIndexes = c.FormQuest.DisplayIndexes;
 		List<bool> visibilities = c.FormQuest.ColumnFilter?.List ?? [];
 		List<int> widths = c.FormQuest.ColumnWidth?.List ?? [];
-		List<int> sorts = c.FormQuest.ColumnSort?.List ?? [];
 
-		int maxCount = Math.Max(visibilities.Count, Math.Max(widths.Count, sorts.Count));
+		int maxCount = Math.Max(visibilities.Count, Math.Max(widths.Count, displayIndexes.Count));
+
+		AvaloniaQuestViewModel.DataGridViewModel.ColumnProperties.Clear();
 
 		for (int i = 0; i < maxCount; i++)
 		{
 			int displayIndex = displayIndexes.Skip(i).FirstOrDefault(i);
 			bool visible = visibilities.Skip(i).FirstOrDefault(true);
 			int width = widths.Skip(i).FirstOrDefault();
-			ListSortDirection? sortDirection = sorts.Skip(i).FirstOrDefault(-1).ToSortDirection();
 
-			DataGridViewModel.ColumnProperties.Add(new()
+			AvaloniaQuestViewModel.DataGridViewModel.ColumnProperties.Add(new()
 			{
 				Width = new(width),
 				DisplayIndex = displayIndex,
-				SortDirection = sortDirection,
-				Visibility = visible.ToVisibility(),
+				IsVisible = visible,
+				Name = string.Empty,
 			});
 		}
 
-		DataGridViewModel.SortDescriptions = [.. c.FormQuest.SortDescriptions];
+		AvaloniaQuestViewModel.DataGridViewModel.SortDescriptions.Clear();
+
+		foreach (SortDescriptionModel? sort in c.FormQuest.SortDescriptions.Select(ToAvaloniaSort))
+		{
+			AvaloniaQuestViewModel.DataGridViewModel.SortDescriptions.Add(sort);
+		}
+
+		AvaloniaQuestViewModel.QuestColorProvider.QuestCategoryForeground = Configuration.Config.UI.Quest_TypeFG;
+		AvaloniaQuestViewModel.QuestColorProvider.FormationQuestBackground = Configuration.Config.UI.Quest_Type1Color;
+		AvaloniaQuestViewModel.QuestColorProvider.SortieQuestBackground = Configuration.Config.UI.Quest_Type2Color;
+		AvaloniaQuestViewModel.QuestColorProvider.PracticeQuestBackground = Configuration.Config.UI.Quest_Type3Color;
+		AvaloniaQuestViewModel.QuestColorProvider.ExpeditionQuestBackground = Configuration.Config.UI.Quest_Type4Color;
+		AvaloniaQuestViewModel.QuestColorProvider.SupplyQuestBackground = Configuration.Config.UI.Quest_Type5Color;
+		AvaloniaQuestViewModel.QuestColorProvider.ConstructionQuestBackground = Configuration.Config.UI.Quest_Type6Color;
+		AvaloniaQuestViewModel.QuestColorProvider.ModernizationQuestBackground = Configuration.Config.UI.Quest_Type7Color;
+
+		AvaloniaQuestViewModel.QuestColorProvider.QuestProgressUnder50 = Configuration.Config.UI.Quest_ColorProcessLT50;
+		AvaloniaQuestViewModel.QuestColorProvider.QuestProgressUnder80 = Configuration.Config.UI.Quest_ColorProcessLT80;
+		AvaloniaQuestViewModel.QuestColorProvider.QuestProgressUnder100 = Configuration.Config.UI.Quest_ColorProcessLT100;
+		AvaloniaQuestViewModel.QuestColorProvider.QuestProgressDefault = Configuration.Config.UI.Quest_ColorProcessDefault;
+
+		AvaloniaQuestViewModel.QuestColorProvider.Background = Configuration.Config.UI.BackColor;
+		AvaloniaQuestViewModel.QuestColorProvider.SubBackground = Configuration.Config.UI.SubBackColor;
 
 		Updated();
 	}
-
-
 
 	private void SystemEvents_SystemShuttingDown()
 	{
 		try
 		{
-			Configuration.Config.FormQuest.ShowFilter = ShowFilter;
-			Configuration.Config.FormQuest.ColumnFilter = DataGridViewModel.ColumnProperties.Select(c => c.Visibility.ToBoolean()).ToList();
-			Configuration.Config.FormQuest.ColumnWidth = DataGridViewModel.ColumnProperties.Select(c => (int)c.Width.DisplayValue).ToList();
-			Configuration.Config.FormQuest.ColumnSort = DataGridViewModel.ColumnProperties.Select(c => c.SortDirection.ToSerializableValue()).ToList();
-			Configuration.Config.FormQuest.SortDescriptions = [.. DataGridViewModel.Items.SortDescriptions];
-			Configuration.Config.FormQuest.DisplayIndexes = [.. DataGridViewModel.ColumnProperties.Select(c => c.DisplayIndex)];
+			Configuration.Config.FormQuest.ShowFilter = AvaloniaQuestViewModel.ShowFilter;
+			Configuration.Config.FormQuest.ColumnFilter = AvaloniaQuestViewModel.DataGridViewModel.ColumnProperties.Select(c => c.IsVisible).ToList();
+			Configuration.Config.FormQuest.ColumnWidth = AvaloniaQuestViewModel.DataGridViewModel.ColumnProperties.Select(c => (int)c.Width.DisplayValue).ToList();
+			Configuration.Config.FormQuest.SortDescriptions = [.. AvaloniaQuestViewModel.DataGridViewModel.Items.SortDescriptions.OfType<DataGridSortDescription>().Select(ToWpfSort)];
+			Configuration.Config.FormQuest.DisplayIndexes = [.. AvaloniaQuestViewModel.DataGridViewModel.ColumnProperties.Select(c => c.DisplayIndex)];
 		}
 		catch (Exception)
 		{
@@ -236,307 +199,29 @@ public partial class QuestViewModel : AnchorableViewModel
 		}
 	}
 
+	private static SortDescriptionModel ToAvaloniaSort(SortDescription sortDescription) => new()
+	{
+		PropertyPath = sortDescription.PropertyName,
+		Direction = sortDescription.Direction,
+	};
+
+	private static SortDescription ToWpfSort(DataGridSortDescription sortDescription) => new()
+	{
+		PropertyName = sortDescription.PropertyPath,
+		Direction = sortDescription.Direction,
+	};
 
 	private void Updated()
 	{
 		if (!KCDatabase.Instance.Quest.IsLoaded) return;
 
-		Quests.Clear();
-
-		var indexedQuests = KCDatabase.Instance.Quest.Quests.Values
-			.OrderBy(q => q.ID)
-			.Select((q, i) => (q, i));
-
-		foreach ((QuestData q, int questIndex) in indexedQuests)
-		{
-
-			if (MenuMain_ShowRunningOnly && !(q.State is 2 or 3))
-				continue;
-
-			switch (q.Type)
-			{
-				case 1:
-					if (!MenuMain_ShowDaily) continue;
-					break;
-				case 2:
-					if (!MenuMain_ShowWeekly) continue;
-					break;
-				case 3:
-					if (!MenuMain_ShowMonthly) continue;
-					break;
-				case 4:
-				default:
-					if (!MenuMain_ShowOnce) continue;
-					break;
-				case 5:
-					if (q.QuestID == 211 || q.QuestID == 212)
-					{
-						// 空母3か輸送5
-						if (!MenuMain_ShowDaily) continue;
-					}
-					else
-					{
-						if (!MenuMain_ShowOther) continue;
-					}
-
-					break;
-			}
-
-
-			QuestItemViewModel row = new(q, questIndex)
-			{
-				// Add support for tooltip-based page numbering
-				Background = (MenuMain_ShowRunningOnly, questIndex / 5 % 2) switch
-				{
-					(false, 1) => Configuration.Config.UI.SubBackColor.ToBrush(),
-					_ => Configuration.Config.UI.BackColor.ToBrush(),
-				},
-
-				QuestView_State = q.State switch
-				{
-					3 => null,
-					_ => q.State == 2,
-				},
-				QuestView_StateToolTip = $"{QuestResources.Page} #{questIndex / 5 + 1}",
-
-				QuestView_Type = q.LabelType switch
-				{
-					>= 100 => q.LabelType,
-					_ => q.Type
-				},
-				QuestView_TypeToolTip = Constants.GetQuestCategory(q.Category),
-
-				QuestView_Category = q.Category,
-				QuestView_CategoryToolTip = Constants.GetQuestCategory(q.Category),
-
-				QuestView_Name = ShowQuestCode switch
-				{
-					true => q.NameWithCode,
-					_ => q.Name
-				}
-			};
-
-			ProgressData? progress = KCDatabase.Instance.QuestProgress[q.QuestID];
-			ITrackerViewModel? tracker =
-				KCDatabase.Instance.QuestTrackerManager.GetTrackerById(q.QuestID)
-				?? KCDatabase.Instance.SystemQuestTrackerManager.GetTrackerById(q.QuestID);
-
-			{
-				row.QuestView_NameToolTip = $"{row.QuestView_Name} (ID: {q.QuestID})\r\n{q.Description}";
-
-				string? clearCondition = tracker?.ClearCondition ?? progress?.GetClearCondition();
-
-				if (!string.IsNullOrEmpty(clearCondition))
-				{
-					row.QuestView_NameToolTip += $"\r\n{clearCondition}";
-				}
-
-				if (!string.IsNullOrEmpty(tracker?.ConditionDisplay))
-				{
-					row.QuestView_NameToolTip += $"\r\n\r\n{tracker?.ConditionDisplay}";
-				}
-
-				StringBuilder toolTipExtra = new();
-
-				if (q.Type != 1 && q.GetProgressResetType() is QuestResetType.Daily)
-				{
-					toolTipExtra.AppendLine();
-					toolTipExtra.Append(FormQuest.QuestView_ProgressResetsDaily);
-				}
-
-				if (q.GetEndDateTime() is DateTime endTime)
-				{
-					toolTipExtra.AppendLine();
-					toolTipExtra.AppendFormat(FormQuest.QuestView_EndsOn, endTime);
-				}
-
-				row.QuestView_NameToolTipExtra = toolTipExtra.ToString();
-
-				if (row.QuestView_NameToolTipExtra?.Length > 0)
-				{
-					row.QuestView_NameToolTip += "\r\n";
-				}
-			}
-			{
-				string value;
-				double tag;
-
-				if (q.State == 3)
-				{
-					value = QuestResources.Complete;
-					tag = 1.0;
-
-				}
-				else
-				{
-					if (tracker is { TaskCount: > 0 })
-					{
-						value = tracker.ProgressDisplay();
-						tag = tracker.Progress();
-					}
-					else if (progress is not null)
-					{
-						value = progress.ToString();
-						tag = progress.ProgressPercentage;
-					}
-					else
-					{
-						switch (q.Progress)
-						{
-							case 0:
-								value = "-";
-								tag = 0.0;
-								break;
-							case 1:
-								value = GeneralRes.Over50;
-								tag = 0.5;
-								break;
-							case 2:
-								value = GeneralRes.Over80;
-								tag = 0.8;
-								break;
-							default:
-								value = "???";
-								tag = 0.0;
-								break;
-						}
-					}
-				}
-
-				row.QuestView_Progress = tag;
-				row.QuestView_ProgressToolTip = value;
-				row.QuestView_ProgressText = value
-					.Replace("\r\n", " ")
-					.Replace("\n\r", " ")
-					.Replace("\n", " ")
-					.Replace("\r", " ");
-			}
-
-			if (tracker is not null)
-			{
-				// avoid showing checkmark if there's no condition
-				// this is mainly to avoid confusion with scrap quests where we can't verify the condition
-				// like when it requires a specific equipment equipped on a specific ship
-				if (tracker.HasCondition)
-				{
-					List<(FleetData Fleet, bool Matches, bool HasUnknownCondition)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
-						.OrderBy(f => f.FleetID)
-						.Select(f => (Fleet: f, Matches: tracker.ConditionMet(f), tracker.HasUnknownCondition))
-						.ToList();
-
-					row.MatchesCondition = fleetResults switch
-					{
-						[] => null,
-						[{ Matches: true, HasUnknownCondition: false }, ..] => true,
-						_ when fleetResults.Any(r => r.HasUnknownCondition) => null,
-						_ when fleetResults.All(r => !r.Matches) => false,
-						_ => null,
-					};
-
-					row.MatchesConditionToolTip = fleetResults.Any(r => r.HasUnknownCondition) switch
-					{
-						true => QuestTrackerManagerResources.Instance.UnknownCondition,
-						_ => string.Join("\r\n", fleetResults.Select(r => string.Format(
-							r.Matches switch
-							{
-								true => QuestResources.FleetMatchesCondition,
-								_ => QuestResources.FleetDoesNotMatchCondition
-							},
-							$"#{r.Fleet.FleetID} {r.Fleet.Name}"))),
-					};
-				}
-				else
-				{
-					row.MatchesCondition = null;
-					row.MatchesConditionToolTip = QuestResources.FleetConditionNotConfigured;
-				}
-			}
-			else if (progress is ProgressAGo or ProgressBattle or ProgressSlaughter or ProgressSpecialBattle or ProgressMultiBattle)
-			{
-				// this is only meant for battle tasks, so if a condition doesn't exist
-				// we assume that there's no condition, so always true
-				List<(FleetData Fleet, bool Matches)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
-					.OrderBy(f => f.FleetID)
-					.Select(f => (Fleet: f, Matches: QuestConditions.MatchesCondition(q.ID, f) ?? true))
-					.ToList();
-
-				row.MatchesCondition = fleetResults switch
-				{
-					[] => null,
-					[{ Matches: true }, ..] => true,
-					_ when fleetResults.All(r => !r.Matches) => false,
-					_ => null,
-				};
-
-				row.MatchesConditionToolTip = string.Join("\r\n", fleetResults.Select(r => string.Format(
-					r.Matches switch
-					{
-						true => QuestResources.FleetMatchesCondition,
-						_ => QuestResources.FleetDoesNotMatchCondition
-					},
-					$"#{r.Fleet.FleetID} {r.Fleet.Name}")));
-			}
-			else if (progress is ProgressPractice practice)
-			{
-				List<(FleetData Fleet, bool Matches)> fleetResults = KCDatabase.Instance.Fleet.Fleets.Values
-					.OrderBy(f => f.FleetID)
-					.Select(f => (Fleet: f, Matches: practice.MeetsSpecialRequirements(q.ID, f)))
-					.ToList();
-
-				row.MatchesCondition = fleetResults switch
-				{
-					[] => null,
-					[{ Matches: true }, ..] => true,
-					_ when fleetResults.All(r => !r.Matches) => false,
-					_ => null,
-				};
-
-				row.MatchesConditionToolTip = string.Join("\r\n", fleetResults.Select(r => string.Format(
-					r.Matches switch
-					{
-						true => QuestResources.FleetMatchesCondition,
-						_ => QuestResources.FleetDoesNotMatchCondition
-					},
-					$"#{r.Fleet.FleetID} {r.Fleet.Name}")));
-			}
-			else
-			{
-				row.MatchesCondition = null;
-				row.MatchesConditionToolTip = QuestResources.FleetConditionNotConfigured;
-			}
-
-			Quests.Add(row);
-		}
-
-
-		if (KCDatabase.Instance.Quest.Quests.Count < KCDatabase.Instance.Quest.Count)
-		{
-			// all quests get loaded at once now so this shouldn't matter anymore
-			// int index = QuestView.Rows.Add();
-			// QuestView.Rows[index].Cells[QuestView_State.Index].Value = null;
-			// QuestView.Rows[index].Cells[QuestView_Name.Index].Value = string.Format(Translation.OtherQuests, (KCDatabase.Instance.Quest.Count - KCDatabase.Instance.Quest.Quests.Count));
-		}
-
-		if (KCDatabase.Instance.Quest.Quests.Count == 0)
-		{
-			// int index = QuestView.Rows.Add();
-			// QuestView.Rows[index].Cells[QuestView_State.Index].Value = null;
-			// QuestView.Rows[index].Cells[QuestView_Name.Index].Value = GeneralRes.AllComplete;
-			Quests.Add(new()
-			{
-				QuestView_State = null,
-				QuestView_Name = GeneralRes.AllComplete,
-			});
-		}
+		AvaloniaQuestViewModel.Updated();
 	}
-
-	[RelayCommand]
-	private void ToggleShowFilter() => ShowFilter = !ShowFilter;
 
 	[RelayCommand]
 	private void MenuMain_Initialize_Click()
 	{
-		if (MessageBox.Show(GeneralRes.InitializeQuestData, GeneralRes.InitQuestTitle,
+		if (MessageBox.Show(QuestResources.Instance.InitializeQuestData, QuestResources.Instance.InitializeQuestTitle,
 				MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2) !=
 			DialogResult.Yes)
 		{
@@ -551,38 +236,7 @@ public partial class QuestViewModel : AnchorableViewModel
 
 	private void ClearQuestView()
 	{
-
-		// QuestView.Rows.Clear();
-		Quests.Clear();
-
-		{
-			// DataGridViewRow row = new DataGridViewRow();
-			// row.CreateCells(QuestView);
-			// row.SetValues(null, null, null, Translation.Unknown, null);
-			// QuestView.Rows.Add(row);
-
-			Quests.Add(new()
-			{
-				QuestView_Name = QuestResources.Unknown,
-			});
-		}
-
-	}
-
-	[RelayCommand]
-	private void ManuMain_QuestTitle_Click()
-	{
-		if (SelectedQuest is null) return;
-
-		ClipboardService.SetTextAndLogErrors(SelectedQuest.QuestName);
-	}
-
-	[RelayCommand]
-	private void ManuMain_QuestDescription_Click()
-	{
-		if (SelectedQuest is null) return;
-
-		ClipboardService.SetTextAndLogErrors(SelectedQuest.QuestDescription.Replace(Environment.NewLine, ""));
+		AvaloniaQuestViewModel.Quests.Clear();
 	}
 
 	[RelayCommand]
@@ -592,7 +246,7 @@ public partial class QuestViewModel : AnchorableViewModel
 		dynamic json = new JsonObject();
 		foreach (QuestData quest in KCDatabase.Instance.Quest.Quests.Values)
 		{
-			if (quest.Translated) continue;
+			if (quest.IsTranslated) continue;
 
 			json[quest.ID.ToString()] = new
 			{
@@ -608,7 +262,7 @@ public partial class QuestViewModel : AnchorableViewModel
 
 		if (needTranslation == false)
 		{
-			MessageBox.Show(QuestResources.AllQuestsAreTranslated, QuestResources.Information, MessageBoxButtons.OK,
+			MessageBox.Show(QuestResources.Instance.AllQuestsAreTranslated, QuestResources.Instance.Information, MessageBoxButtons.OK,
 				MessageBoxIcon.Information);
 			return;
 		}
@@ -617,89 +271,11 @@ public partial class QuestViewModel : AnchorableViewModel
 	}
 
 	[RelayCommand]
-	private void LookUpOnDuckDuckGo()
-	{
-		if (SelectedQuest is null) return;
-
-		try
-		{
-			ProcessStartInfo psi = new ProcessStartInfo
-			{
-				FileName =
-					@"https://www.duckduckgo.com/?q=" +
-					Uri.EscapeDataString(SelectedQuest.QuestCode) +
-					"+" +
-					Uri.EscapeDataString(SelectedQuest.QuestName) +
-					QuestResources.SearchEngineKancolleSpecifier,
-				UseShellExecute = true
-			};
-
-			Process.Start(psi);
-		}
-		catch (Exception ex)
-		{
-			ErrorReporter.SendErrorReport(ex, QuestResources.FailedToSearchOnDuckDuckGo);
-		}
-	}
-
-	[RelayCommand]
-	private void LookUpOnStartpage()
-	{
-		if (SelectedQuest is null) return;
-
-		try
-		{
-			ProcessStartInfo psi = new ProcessStartInfo
-			{
-				FileName =
-					@"https://www.startpage.com/do/metasearch.pl?query=" +
-					Uri.EscapeDataString(SelectedQuest.QuestCode) +
-					"+" +
-					Uri.EscapeDataString(SelectedQuest.QuestName) +
-					QuestResources.SearchEngineKancolleSpecifier,
-				UseShellExecute = true
-			};
-
-			Process.Start(psi);
-		}
-		catch (Exception ex)
-		{
-			ErrorReporter.SendErrorReport(ex, QuestResources.FailedToSearchOnStartpage);
-		}
-	}
-
-	[RelayCommand]
-	private void MenuMain_KcwikiQuest_Click()
-	{
-		if (SelectedQuest == null) return;
-
-		try
-		{
-			string url = SelectedQuest.QuestCode switch
-			{
-				"" => @"https://www.duckduckgo.com/?q=" + Uri.EscapeDataString(SelectedQuest.QuestName) + "+" + Uri.EscapeDataString(QuestResources.SearchOnWikiQuery),
-				_ => string.Format(QuestResources.SearchLinkWiki, Uri.EscapeDataString(SelectedQuest.QuestCode)),
-			};
-
-			ProcessStartInfo psi = new ProcessStartInfo
-			{
-				FileName = url,
-				UseShellExecute = true
-			};
-			Process.Start(psi);
-		}
-		catch (Exception ex)
-		{
-			ErrorReporter.SendErrorReport(ex, QuestResources.FailedToOpenKancolleWiki);
-		}
-	}
-
-	[RelayCommand]
 	private void MenuProgress_Increment_Click()
 	{
-		if (SelectedQuest is null) return;
+		if (AvaloniaQuestViewModel.SelectedQuest is null) return;
 
-		int id = SelectedQuest.QuestId;
+		int id = AvaloniaQuestViewModel.SelectedQuest.QuestId;
 
 		var quest = KCDatabase.Instance.Quest[id];
 		var progress = KCDatabase.Instance.QuestProgress[id];
@@ -714,7 +290,7 @@ public partial class QuestViewModel : AnchorableViewModel
 		}
 		catch (Exception)
 		{
-			Logger.Add(3, string.Format(QuestResources.FailedToChangeQuestProgress, quest.Name));
+			Logger.Add(3, string.Format(QuestResources.Instance.FailedToChangeQuestProgress, quest.Name));
 			System.Media.SystemSounds.Hand.Play();
 		}
 	}
@@ -722,9 +298,9 @@ public partial class QuestViewModel : AnchorableViewModel
 	[RelayCommand]
 	private void MenuProgress_Decrement_Click()
 	{
-		if (SelectedQuest is null) return;
+		if (AvaloniaQuestViewModel.SelectedQuest is null) return;
 
-		int id = SelectedQuest.QuestId;
+		int id = AvaloniaQuestViewModel.SelectedQuest.QuestId;
 
 		var quest = KCDatabase.Instance.Quest[id];
 		var progress = KCDatabase.Instance.QuestProgress[id];
@@ -739,7 +315,7 @@ public partial class QuestViewModel : AnchorableViewModel
 		}
 		catch (Exception)
 		{
-			Logger.Add(3, string.Format(QuestResources.FailedToChangeQuestProgress, quest.Name));
+			Logger.Add(3, string.Format(QuestResources.Instance.FailedToChangeQuestProgress, quest.Name));
 			System.Media.SystemSounds.Hand.Play();
 		}
 	}
@@ -747,9 +323,9 @@ public partial class QuestViewModel : AnchorableViewModel
 	[RelayCommand]
 	private void MenuProgress_Reset_Click()
 	{
-		if (SelectedQuest is null) return;
+		if (AvaloniaQuestViewModel.SelectedQuest is null) return;
 
-		int id = SelectedQuest.QuestId;
+		int id = AvaloniaQuestViewModel.SelectedQuest.QuestId;
 
 		QuestData? quest = KCDatabase.Instance.Quest[id];
 		ProgressData? progress = KCDatabase.Instance.QuestProgress[id];
@@ -757,8 +333,8 @@ public partial class QuestViewModel : AnchorableViewModel
 		if (id == -1 || (quest == null && progress == null)) return;
 
 		if (MessageBox.Show(
-				string.Format(QuestResources.QuestResetConfirmationText, (quest != null ? ($"『{quest.Name}』") : ($"ID: {id} "))),
-				QuestResources.QuestResetConfirmationCaption,
+				string.Format(QuestResources.Instance.QuestResetConfirmationText, (quest != null ? ($"『{quest.Name}』") : ($"ID: {id} "))),
+				QuestResources.Instance.QuestResetConfirmationCaption,
 				MessageBoxButtons.YesNo,
 				MessageBoxIcon.Exclamation,
 				MessageBoxDefaultButton.Button1) is not DialogResult.Yes)
@@ -782,14 +358,34 @@ public partial class QuestViewModel : AnchorableViewModel
 	[RelayCommand]
 	private void ManageTracker()
 	{
-		if (SelectedQuest is null) return;
+		if (AvaloniaQuestViewModel.SelectedQuest is null) return;
 
 		QuestTrackerManager2ViewModel viewModel = Ioc.Default.GetRequiredService<QuestTrackerManager2ViewModel>();
 		(TrackerModelV2 Model, IEnumerable<int> Progress)? bundledTracker =
-			KCDatabase.Instance.SystemQuestTrackerManager.TryCopyTracker(SelectedQuest.QuestId);
+			KCDatabase.Instance.SystemQuestTrackerManager.TryCopyTracker(AvaloniaQuestViewModel.SelectedQuest.QuestId);
 
-		viewModel.ManageTracker(SelectedQuest.QuestId, bundledTracker?.Model, bundledTracker?.Progress);
+		viewModel.ManageTracker(AvaloniaQuestViewModel.SelectedQuest.QuestId, bundledTracker?.Model, bundledTracker?.Progress);
 
 		new QuestTrackerManager2Window(viewModel).Show(App.Current!.MainWindow!);
+	}
+
+	[RelayCommand]
+	private void OpenColumnSelector()
+	{
+		List<ColumnViewModel> columns = AvaloniaQuestViewModel.DataGridViewModel.ColumnProperties
+			.Select(column => new ColumnViewModel(column))
+			.ToList();
+
+		ColumnSelectorView columnSelectionView = new(new() { Columns = columns });
+
+		if (columnSelectionView.ShowDialog() is true)
+		{
+			foreach (ColumnViewModel column in columns)
+			{
+				column.SaveChanges();
+			}
+
+			AvaloniaQuestViewModel.DataGridViewModel.RaiseColumnPropertiesChanged();
+		}
 	}
 }

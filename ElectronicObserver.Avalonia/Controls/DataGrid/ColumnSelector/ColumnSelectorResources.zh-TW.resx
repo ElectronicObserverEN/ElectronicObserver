@@ -126,4 +126,10 @@
   <data name="Visible" xml:space="preserve">
     <value>顯示</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ColumnFreezeNumber" xml:space="preserve">
+    <value>凍結列數</value>
+  </data>
 </root>

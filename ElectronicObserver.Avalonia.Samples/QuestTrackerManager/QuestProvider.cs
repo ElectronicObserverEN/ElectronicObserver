@@ -23,4 +23,9 @@ public sealed class QuestProvider : IQuestProvider
 	public void NotifyQuestUpdated()
 	{
 	}
+
+	public QuestDetails GetQuestDetails(int questId)
+	{
+		throw new System.NotImplementedException();
+	}
 }

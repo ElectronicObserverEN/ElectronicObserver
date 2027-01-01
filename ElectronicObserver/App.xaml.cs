@@ -246,7 +246,9 @@ public partial class App
 
 		if (AvaloniaApp.Instance is not Avalonia.App app) return;
 
-		app.UpdateFont(fontName, fontSize);
+		Configuration.Instance.ApplyTheme();
+
+		app.UpdateFont(fontName, fontSize, new((uint)Configuration.Config.UI.ForeColor.ToArgb()));
 	}
 
 	private void ConfigureServices()
@@ -299,7 +301,6 @@ public partial class App
 			.AddSingleton<FormJsonTranslationViewModel>()
 			.AddSingleton<FormLogTranslationViewModel>()
 			.AddSingleton<FormMainTranslationViewModel>()
-			.AddSingleton<FormQuestTranslationViewModel>()
 			.AddSingleton<FormShipGroupTranslationViewModel>()
 			.AddSingleton<FormWindowCaptureTranslationViewModel>()
 			.AddSingleton<EquipmentUpgradePlanViewerTranslationViewModel>()

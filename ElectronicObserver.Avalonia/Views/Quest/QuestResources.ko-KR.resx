@@ -118,98 +118,187 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="MenuProgress_Reset" xml:space="preserve">
-    <value>重置進度(&amp;R)</value>
+    <value>진척도 리셋</value>
   </data>
   <data name="MenuMain_QuestFilter" xml:space="preserve">
-    <value>顯示篩選器(&amp;Q)</value>
+    <value>표시 필터</value>
   </data>
   <data name="LookUpQuestOnDuckDuckGo" xml:space="preserve">
-    <value>在DuckDuckGo上搜尋(&amp;G)</value>
+    <value>임무명으로 DuckDuckGo 검색</value>
   </data>
   <data name="MenuMain_KcwikiQuest" xml:space="preserve">
-    <value>在艦娘百科上搜尋任務名(&amp;K)</value>
+    <value>임무명으로 wikiwiki 검색</value>
   </data>
   <data name="Page" xml:space="preserve">
-    <value>頁</value>
+    <value>페이지</value>
   </data>
   <data name="Complete" xml:space="preserve">
-    <value>達成！</value>
+    <value>달성!</value>
   </data>
   <data name="OtherQuests" xml:space="preserve">
-    <value>(未獲得的任務 x {0}）</value>
+    <value>(미취득 임무 x {0})</value>
   </data>
   <data name="Unknown" xml:space="preserve">
-    <value>(未獲得)</value>
+    <value>불명</value>
   </data>
   <data name="FailedToChangeQuestProgress" xml:space="preserve">
-    <value>任務“{0}”的進度無法更改。</value>
+    <value>임무 『{0}』의 진척도를 변경할 수 없습니다.</value>
   </data>
   <data name="QuestResetConfirmationText" xml:space="preserve">
-    <value>從列表中移除任務 {0} 並重置進度。
-你確定嗎？
-（當您打開Kancolle本身的任務畫面時，它會正確更新。）</value>
+    <value>임무 {0}을(를) 목록에서 제거하고, 진척도를 초기화합니다.
+괜찮습니까?
+(칸코레 본체의 임무 화면을 열면 정상적으로 갱신됩니다.)</value>
   </data>
   <data name="QuestResetConfirmationCaption" xml:space="preserve">
-    <value>重置任務進度</value>
+    <value>임무 삭제 확인</value>
   </data>
   <data name="LookUpSpecificQuestOnDuckDuckGo" xml:space="preserve">
-    <value>在 DuckDuckGo(&amp;G) 中搜尋“{0}”(&amp;G)</value>
+    <value>『{0}』으로 DuckDuckGo 검색</value>
   </data>
   <data name="LookUpSpecificQuestOnWiki" xml:space="preserve">
-    <value>在艦娘百科上搜尋任務名(&amp;K)</value>
+    <value>임무명으로 wikiwiki검색</value>
   </data>
   <data name="FailedToSearchOnDuckDuckGo" xml:space="preserve">
-    <value>在DuckDuckGo上搜尋任務名稱失敗。</value>
+    <value>임무명의 DuckDuckGo 검색에 실패했습니다.</value>
   </data>
   <data name="SearchEngineKancolleSpecifier" xml:space="preserve">
-    <value>+Kancolle</value>
-  </data>
-  <data name="SearchLinkWiki" xml:space="preserve">
-    <value>https://zh.kcwiki.cn/wiki/任務#{0}</value>
-  </data>
-  <data name="SearchOnWikiQuery" xml:space="preserve">
-    <value>site:https://zh.kcwiki.cn</value>
+    <value>+칸코레</value>
   </data>
   <data name="FailedToOpenKancolleWiki" xml:space="preserve">
-    <value>任務搜尋失敗</value>
+    <value>임무 검색에 실패했습니다.</value>
   </data>
   <data name="AllQuestsAreTranslated" xml:space="preserve">
-    <value>所有任務均已翻譯</value>
+    <value>임무는 전부 번역되어 있습니다.</value>
   </data>
   <data name="Information" xml:space="preserve">
-    <value>資訊</value>
+    <value>정보</value>
   </data>
   <data name="ManuMain_QuestTitle" xml:space="preserve">
-    <value>複製任務標題(&amp;T)</value>
+    <value>임무 제목을 복사</value>
   </data>
   <data name="ManuMain_QuestDescription" xml:space="preserve">
-    <value>複製任務描述(&amp;D)</value>
+    <value>임무 설명을 복사</value>
   </data>
   <data name="ManuMain_QuestTranslate" xml:space="preserve">
-    <value>複製未翻譯的任務資料(&amp;N)</value>
+    <value>번역되지 않은 임무 데이터를 복사</value>
   </data>
   <data name="ModifyProgress" xml:space="preserve">
-    <value>修改進度(&amp;M)</value>
+    <value>진척 상황 수정</value>
   </data>
   <data name="LookUpSpecificQuestOnStartpage" xml:space="preserve">
-    <value>在 Startpage 中搜尋“{0}”</value>
+    <value>『{0}』으로 _Startpage 검색</value>
   </data>
   <data name="FailedToSearchOnStartpage" xml:space="preserve">
-    <value>在 Startpage 上搜尋任務名失敗。</value>
+    <value>임무명의 Startpage 검색에 실패했습니다.</value>
   </data>
   <data name="LookUpQuestOnStartpage" xml:space="preserve">
-    <value>在 Startpage 上搜尋</value>
+    <value>임무명으로 _Startpage 검색</value>
   </data>
   <data name="ShowQuestCode" xml:space="preserve">
-    <value>顯示任務編號</value>
+    <value>임무 코드 표시</value>
   </data>
   <data name="SizeAdjustment" xml:space="preserve">
-    <value>尺寸調整</value>
+    <value>사이즈 조정</value>
   </data>
   <data name="Header" xml:space="preserve">
-    <value>標頭</value>
+    <value>헤더</value>
   </data>
   <data name="Row" xml:space="preserve">
-    <value>列</value>
+    <value>열</value>
+  </data>
+  <data name="Over50" xml:space="preserve">
+    <value>50% 이상</value>
+  </data>
+  <data name="Over80" xml:space="preserve">
+    <value>80% 이상</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>주</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>월</value>
+  </data>
+  <data name="QuestOneTime" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="QuestOther" xml:space="preserve">
+    <value>외</value>
+  </data>
+  <data name="QuestYearly" xml:space="preserve">
+    <value>년</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>종류</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>분류</value>
+  </data>
+  <data name="QuestName" xml:space="preserve">
+    <value>임무명</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>진척도</value>
+  </data>
+  <data name="Formation" xml:space="preserve">
+    <value>편성</value>
+  </data>
+  <data name="Sortie" xml:space="preserve">
+    <value>출격</value>
+  </data>
+  <data name="Practice" xml:space="preserve">
+    <value>연습</value>
+  </data>
+  <data name="Expedition" xml:space="preserve">
+    <value>원정</value>
+  </data>
+  <data name="Supply" xml:space="preserve">
+    <value>보급</value>
+  </data>
+  <data name="Construction" xml:space="preserve">
+    <value>공창</value>
+  </data>
+  <data name="Modernization" xml:space="preserve">
+    <value>개장</value>
+  </data>
+  <data name="ShowOther" xml:space="preserve">
+    <value>그 외 임무를 표시(_O)</value>
+  </data>
+  <data name="ShowDaily" xml:space="preserve">
+    <value>일일 임무 표시(_D)</value>
+  </data>
+  <data name="ShowInProgressOnly" xml:space="preserve">
+    <value>수행 중만 표시(_R)</value>
+  </data>
+  <data name="ShowMonthly" xml:space="preserve">
+    <value>월간 임무 표시(_M)</value>
+  </data>
+  <data name="ShowOneTime" xml:space="preserve">
+    <value>일회성 임무 표시(_S)</value>
+  </data>
+  <data name="ShowWeekly" xml:space="preserve">
+    <value>주간간 임무 표시(_W)</value>
+  </data>
+  <data name="Initialize" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="InitializeQuestData" xml:space="preserve">
+    <value>임무 데이터를 초기화합니다.
+데이터에 불일치가 발생한 경우 외에는 사용을 권장하지 않습니다.
+진행하시겠습니까?</value>
+  </data>
+  <data name="InitializeQuestTitle" xml:space="preserve">
+    <value>임무 초기화 확인</value>
+  </data>
+  <data name="DecrementByOne" xml:space="preserve">
+    <value>진척 -1</value>
+  </data>
+  <data name="IncrementByOne" xml:space="preserve">
+    <value>진척 +1</value>
+  </data>
+  <data name="ColumnFilter" xml:space="preserve">
+    <value>열 필터</value>
   </data>
 </root>

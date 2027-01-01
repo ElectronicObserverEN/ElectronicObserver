@@ -15,6 +15,18 @@ public interface IQuestData
 	int Category { get; }
 
 	/// <summary>
+	/// 任務出現タイプ
+	/// 1=デイリー, 2=ウィークリー, 3=マンスリー, 4=単発, 5=他
+	/// </summary>
+	int Type { get; }
+
+	/// <summary>
+	/// 周期アイコン種別
+	/// 1=単発, 2=デイリー, 3=ウィークリー, 6=マンスリー, 7=他(輸送5と空母3,クォータリー), 100+x=イヤーリー(x月-)
+	/// </summary>
+	int LabelType { get; }
+
+	/// <summary>
 	/// 遂行状態
 	/// 1=未受領, 2=遂行中, 3=達成
 	/// </summary>
@@ -31,6 +43,11 @@ public interface IQuestData
 	/// Description (Translated)
 	/// </summary>
 	string Description { get; }
+
+	/// <summary>
+	/// 進捗
+	/// </summary>
+	int Progress { get; }
 
 	QuestResetType GetProgressResetType();
 }

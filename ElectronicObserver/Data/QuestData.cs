@@ -83,7 +83,7 @@ public class QuestData : ResponseWrapper, IIdentifiable, IQuestData
 	/// <summary>
 	/// True if quest is translated
 	/// </summary>
-	public bool Translated => (string)RawData.api_detail.Replace("<br>", "\r\n") != Description && (string)RawData.api_title != Name;
+	public bool IsTranslated => DescriptionJP != Description && NameJP != Name;
 
 	/// <summary>
 	/// 進捗
@@ -141,7 +141,7 @@ public class QuestData : ResponseWrapper, IIdentifiable, IQuestData
 		};
 	}
 
-	public DateTime? GetEndDateTime() 
+	public DateTime? GetEndDateTime()
 	{
 		if (KCDatabase.Instance.Translation.QuestsMetadata.QuestsMetadataList.TryGetValue(QuestID, out QuestMetadata? metadata) && metadata.EndTime is { } endTime)
 		{

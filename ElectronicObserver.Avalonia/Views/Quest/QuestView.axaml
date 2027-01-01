@@ -1,0 +1,429 @@
+<UserControl
+	x:Class="ElectronicObserver.Avalonia.Views.Quest.QuestView"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:behaviors="clr-namespace:ElectronicObserver.Avalonia.Behaviors"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:persistentColumns="clr-namespace:ElectronicObserver.Avalonia.Behaviors.PersistentColumns"
+	xmlns:quest="clr-namespace:ElectronicObserver.Avalonia.Views.Quest"
+	x:Name="QuestControl"
+	d:DesignHeight="450"
+	d:DesignWidth="800"
+	x:DataType="quest:QuestViewModel"
+	mc:Ignorable="d"
+	>
+	<UserControl.Resources>
+		<quest:QuestBackgroundConverter x:Key="QuestBackgroundConverter" />
+		<quest:QuestCategoryBackgroundConverter x:Key="QuestCategoryBackgroundConverter" />
+		<quest:QuestProgressColorConverter x:Key="QuestProgressColorConverter" />
+
+		<ContextMenu x:Key="QuestContextMenu">
+			<MenuItem Header="{Binding MenuMain_QuestFilter, Source={x:Static quest:QuestResources.Instance}}">
+				<MenuItem
+					Header="{Binding ShowInProgressOnly, Source={x:Static quest:QuestResources.Instance}}"
+					IsChecked="{Binding QuestFilter.ShowRunningOnly, Mode=TwoWay}"
+					ToggleType="CheckBox"
+					/>
+				<Separator />
+				<MenuItem
+					Header="{Binding ShowOneTime, Source={x:Static quest:QuestResources.Instance}}"
+					IsChecked="{Binding QuestFilter.ShowOnce, Mode=TwoWay}"
+					ToggleType="CheckBox"
+					/>
+				<MenuItem
+					Header="{Binding ShowDaily, Source={x:Static quest:QuestResources.Instance}}"
+					IsChecked="{Binding QuestFilter.ShowDaily, Mode=TwoWay}"
+					ToggleType="CheckBox"
+					/>
+				<MenuItem
+					Header="{Binding ShowWeekly, Source={x:Static quest:QuestResources.Instance}}"
+					IsChecked="{Binding QuestFilter.ShowWeekly, Mode=TwoWay}"
+					ToggleType="CheckBox"
+					/>
+				<MenuItem
+					Header="{Binding ShowMonthly, Source={x:Static quest:QuestResources.Instance}}"
+					IsChecked="{Binding QuestFilter.ShowMonthly, Mode=TwoWay}"
+					ToggleType="CheckBox"
+					/>
+				<MenuItem
+					Header="{Binding ShowOther, Source={x:Static quest:QuestResources.Instance}}"
+					IsChecked="{Binding QuestFilter.ShowOther, Mode=TwoWay}"
+					ToggleType="CheckBox"
+					/>
+			</MenuItem>
+			<MenuItem Command="{Binding OpenColumnSelectorCommand}" Header="{Binding ColumnFilter, Source={x:Static quest:QuestResources.Instance}}" />
+			<MenuItem
+				Header="{Binding ShowFilter, Source={x:Static quest:QuestResources.Instance}}"
+				IsChecked="{Binding ShowFilter, Mode=TwoWay}"
+				ToggleType="CheckBox"
+				/>
+			<Separator />
+			<MenuItem
+				Header="{Binding ShowQuestCode, Source={x:Static quest:QuestResources.Instance}}"
+				IsChecked="{Binding ShowQuestCode, Mode=TwoWay}"
+				ToggleType="CheckBox"
+				/>
+			<MenuItem Header="{Binding SizeAdjustment, Source={x:Static quest:QuestResources.Instance}}">
+				<MenuItem>
+					<MenuItem.Header>
+						<StackPanel>
+							<TextBlock Text="{Binding Header, Source={x:Static quest:QuestResources.Instance}}" />
+							<StackPanel Orientation="Horizontal">
+								<TextBlock
+									Margin="4"
+									VerticalAlignment="Center"
+									Text="{Binding HeaderMinSize}"
+									/>
+								<Slider
+									Width="200"
+									Maximum="48"
+									Minimum="10"
+									Value="{Binding HeaderMinSize}"
+									/>
+							</StackPanel>
+						</StackPanel>
+					</MenuItem.Header>
+				</MenuItem>
+
+				<MenuItem>
+					<MenuItem.Header>
+						<StackPanel>
+							<TextBlock Text="{Binding Row, Source={x:Static quest:QuestResources.Instance}}" />
+							<StackPanel Orientation="Horizontal">
+								<TextBlock
+									Margin="4"
+									VerticalAlignment="Center"
+									Text="{Binding RowMinSize}"
+									/>
+								<Slider
+									Width="200"
+									Maximum="32"
+									Minimum="10"
+									Value="{Binding RowMinSize}"
+									/>
+							</StackPanel>
+						</StackPanel>
+					</MenuItem.Header>
+				</MenuItem>
+			</MenuItem>
+			<Separator />
+			<MenuItem Command="{Binding CopyQuestNameCommand}" Header="{Binding ManuMain_QuestTitle, Source={x:Static quest:QuestResources.Instance}}" />
+			<MenuItem Command="{Binding CopyQuestDescriptionCommand}" Header="{Binding ManuMain_QuestDescription, Source={x:Static quest:QuestResources.Instance}}" />
+			<MenuItem Command="{Binding CopyUntranslatedQuestsCommand}" Header="{Binding ManuMain_QuestTranslate, Source={x:Static quest:QuestResources.Instance}}" />
+			<Separator />
+			<MenuItem
+				Command="{Binding LookUpOnDuckDuckGoCommand}"
+				Header="{Binding DuckDuckGoSearchText}"
+				IsEnabled="{Binding SearchEnabled}"
+				/>
+			<MenuItem
+				Command="{Binding LookUpOnStartpageCommand}"
+				Header="{Binding StartpageSearchText}"
+				IsEnabled="{Binding SearchEnabled}"
+				/>
+			<MenuItem
+				Command="{Binding LookUpOnWikiCommand}"
+				Header="{Binding WikiSearchText}"
+				IsEnabled="{Binding SearchEnabled}"
+				/>
+			<Separator />
+			<MenuItem Command="{Binding InitializeCommand}" Header="{Binding Initialize, Source={x:Static quest:QuestResources.Instance}}" />
+		</ContextMenu>
+	</UserControl.Resources>
+
+	<Grid RowDefinitions="Auto *">
+		<Grid.KeyBindings>
+			<KeyBinding Command="{Binding ToggleFilterCommand}" Gesture="Ctrl+F" />
+		</Grid.KeyBindings>
+
+		<Grid
+			Grid.Row="0"
+			IsVisible="{Binding ShowFilter}"
+			RowDefinitions="Auto *"
+			>
+			<TextBox
+				Grid.Row="0"
+				behaviors:FocusOnTrueBehavior.IsActive="{Binding ShowFilter}"
+				behaviors:FocusOnTrueBehavior.ReturnFocusTo="{Binding ElementName=QuestDataGrid}"
+				Text="{Binding QuestFilter.Search, Delay=150}"
+				/>
+
+			<WrapPanel Grid.Row="1">
+				<WrapPanel.Styles>
+					<Style Selector="CheckBox">
+						<Setter Property="Margin" Value="4 0" />
+						<Setter Property="Padding" Value="2" />
+					</Style>
+				</WrapPanel.Styles>
+
+				<CheckBox Content="{Binding ShowInProgressOnly, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowRunningOnly}" />
+				<CheckBox Content="{Binding ShowOneTime, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowOnce}" />
+				<CheckBox Content="{Binding ShowDaily, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowDaily}" />
+				<CheckBox Content="{Binding ShowWeekly, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowWeekly}" />
+				<CheckBox Content="{Binding ShowMonthly, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowMonthly}" />
+				<CheckBox Content="{Binding ShowOther, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowOther}" />
+			</WrapPanel>
+		</Grid>
+
+		<DataGrid
+			x:Name="QuestDataGrid"
+			Grid.Row="1"
+			AutoGenerateColumns="False"
+			CanUserReorderColumns="True"
+			CanUserResizeColumns="True"
+			ContextMenu="{StaticResource QuestContextMenu}"
+			GridLinesVisibility="Horizontal"
+			HeadersVisibility="Column"
+			IsReadOnly="True"
+			ItemsSource="{Binding DataGridViewModel.Items}"
+			SelectedItem="{Binding SelectedQuest}"
+			SelectionMode="Single"
+			>
+			<DataGrid.Resources>
+				<!--  ReSharper disable Xaml.RedundantResource  -->
+				<x:Double x:Key="CheckBoxMinHeight">20</x:Double>
+				<x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+				<!--  ReSharper restore Xaml.RedundantResource  -->
+			</DataGrid.Resources>
+
+			<DataGrid.Styles>
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell">
+					<Setter Property="MinHeight" Value="{Binding ((quest:QuestViewModel)DataContext).RowMinSize, ElementName=QuestControl}" />
+					<Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+					<Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+					<Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+					<Setter Property="Background">
+						<Setter.Value>
+							<MultiBinding Converter="{StaticResource QuestBackgroundConverter}">
+								<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestFilter.ShowRunningOnly" />
+								<Binding Path="QuestPage" />
+								<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestColorProvider" />
+								<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestColorProvider.Revision" />
+							</MultiBinding>
+						</Setter.Value>
+					</Setter>
+					<Setter Property="ToolTip.ShowDelay" Value="0" />
+				</Style>
+
+				<Style Selector="DataGridCell:focus /template/ Grid#FocusVisual">
+					<Setter Property="IsVisible" Value="False" />
+				</Style>
+
+				<Style Selector="DataGridCell:current /template/ Rectangle#CurrencyVisual">
+					<Setter Property="IsVisible" Value="False" />
+				</Style>
+
+				<Style Selector="DataGridCell TextBlock">
+					<Setter Property="Margin" Value="2 0" />
+					<Setter Property="VerticalAlignment" Value="Center" />
+				</Style>
+
+				<Style Selector="DataGridCell CheckBox">
+					<!--  hack: checkbox centering doesn't work without it  -->
+					<Setter Property="MaxWidth" Value="20" />
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridColumnHeader">
+					<Setter Property="Padding" Value="4 0" />
+					<Setter Property="MinHeight" Value="{Binding ((quest:QuestViewModel)DataContext).HeaderMinSize, ElementName=QuestControl}" />
+					<Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+					<Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestStateColumn">
+					<Setter Property="ToolTip.Tip" Value="{Binding StateToolTip}" />
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestTypeColumn">
+					<Setter Property="HorizontalAlignment" Value="Stretch" />
+					<Setter Property="HorizontalContentAlignment" Value="Center" />
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestCategoryColumn">
+					<Setter Property="HorizontalAlignment" Value="Stretch" />
+					<Setter Property="HorizontalContentAlignment" Value="Center" />
+					<Setter Property="Foreground" Value="{Binding ((quest:QuestViewModel)DataContext).QuestColorProvider.QuestCategoryForegroundBrush, ElementName=QuestControl}" />
+					<Setter Property="Background">
+						<Setter.Value>
+							<MultiBinding Converter="{StaticResource QuestCategoryBackgroundConverter}">
+								<Binding Path="Category" />
+								<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestColorProvider" />
+								<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestColorProvider.Revision" />
+							</MultiBinding>
+						</Setter.Value>
+					</Setter>
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestNameColumn">
+					<Setter Property="ToolTip.Tip">
+						<Template>
+							<TextBlock>
+								<Run Text="{Binding NameToolTip, Mode=OneWay}" />
+								<Run FontStyle="Italic" Text="{Binding NameToolTipExtra, Mode=OneWay}" />
+							</TextBlock>
+						</Template>
+					</Setter>
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestProgressColumn">
+					<Setter Property="ToolTip.Tip" Value="{Binding ProgressToolTip}" />
+				</Style>
+
+				<Style x:DataType="quest:QuestItemViewModel" Selector="DataGridCell.QuestConditionColumn">
+					<Setter Property="ToolTip.Tip" Value="{Binding MatchesConditionToolTip}" />
+				</Style>
+			</DataGrid.Styles>
+
+			<Interaction.Behaviors>
+				<persistentColumns:PersistentColumnsBehavior ColumnProperties="{Binding DataGridViewModel.ColumnProperties}" />
+				<behaviors:ColumnAutoSizeBehavior />
+			</Interaction.Behaviors>
+
+			<DataGrid.Columns>
+				<DataGridTemplateColumn
+					Width="Auto"
+					x:DataType="quest:QuestItemViewModel"
+					CellStyleClasses="QuestStateColumn"
+					SortMemberPath="QuestState"
+					>
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="quest:QuestItemViewModel">
+							<CheckBox
+								HorizontalAlignment="Center"
+								IsChecked="{Binding State}"
+								IsHitTestVisible="False"
+								IsThreeState="True"
+								/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTextColumn
+					Width="Auto"
+					x:DataType="quest:QuestItemViewModel"
+					Binding="{Binding QuestLabelType, Converter={x:Static quest:Converters.QuestLabelDisplayConverter}}"
+					CellStyleClasses="QuestTypeColumn"
+					Header="{Binding Type, Source={x:Static quest:QuestResources.Instance}}"
+					/>
+
+				<DataGridTextColumn
+					Width="Auto"
+					x:DataType="quest:QuestItemViewModel"
+					Binding="{Binding Category, Converter={x:Static quest:Converters.QuestCategoryDisplayConverter}}"
+					CellStyleClasses="QuestCategoryColumn"
+					Header="{Binding Category, Source={x:Static quest:QuestResources.Instance}}"
+					/>
+
+				<DataGridTemplateColumn
+					Width="Auto"
+					x:DataType="quest:QuestItemViewModel"
+					CellStyleClasses="QuestNameColumn"
+					Header="{Binding QuestName, Source={x:Static quest:QuestResources.Instance}}"
+					SortMemberPath="QuestId"
+					>
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="quest:QuestItemViewModel">
+							<Grid
+								Margin="4 0"
+								Background="Transparent"
+								ColumnDefinitions="Auto Auto *"
+								>
+								<Grid.Styles>
+									<Style Selector="TextBlock">
+										<Setter Property="Margin" Value="0" />
+									</Style>
+								</Grid.Styles>
+
+								<TextBlock
+									Grid.Column="0"
+									IsVisible="{Binding ((quest:QuestViewModel)DataContext).ShowQuestCode, ElementName=QuestControl}"
+									Text="{Binding QuestCode, Mode=OneWay}"
+									/>
+
+								<TextBlock
+									Grid.Column="1"
+									IsVisible="{Binding ((quest:QuestViewModel)DataContext).ShowQuestCode, ElementName=QuestControl}"
+									Text=": "
+									/>
+
+								<TextBlock
+									Grid.Column="2"
+									Text="{Binding QuestName, Mode=OneWay}"
+									TextTrimming="CharacterEllipsis"
+									/>
+							</Grid>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn
+					Width="Auto"
+					CellStyleClasses="QuestProgressColumn"
+					Header="{Binding Progress, Source={x:Static quest:QuestResources.Instance}}"
+					SortMemberPath="Progress"
+					>
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="quest:QuestItemViewModel">
+							<StackPanel
+								HorizontalAlignment="Stretch"
+								VerticalAlignment="Bottom"
+								Background="Transparent"
+								>
+								<StackPanel.ContextMenu>
+									<ContextMenu x:DataType="quest:QuestViewModel" DataContext="{Binding #QuestControl.DataContext}">
+										<MenuItem Command="{Binding IncrementCommand}" Header="{Binding IncrementByOne, Source={x:Static quest:QuestResources.Instance}}" />
+										<MenuItem Command="{Binding DecrementCommand}" Header="{Binding DecrementByOne, Source={x:Static quest:QuestResources.Instance}}" />
+										<Separator />
+										<MenuItem Command="{Binding InitializeCommand}" Header="{Binding Initialize, Source={x:Static quest:QuestResources.Instance}}" />
+										<Separator />
+										<MenuItem Command="{Binding ManageTrackerCommand}" Header="{Binding ModifyProgress, Source={x:Static quest:QuestResources.Instance}}" />
+									</ContextMenu>
+								</StackPanel.ContextMenu>
+
+								<TextBlock
+									Padding="5 0"
+									Text="{Binding ProgressText}"
+									TextTrimming="CharacterEllipsis"
+									TextWrapping="NoWrap"
+									/>
+								<ProgressBar
+									MinWidth="0"
+									Maximum="1"
+									Value="{Binding Progress}"
+									>
+									<ProgressBar.Foreground>
+										<MultiBinding Converter="{StaticResource QuestProgressColorConverter}">
+											<Binding Path="Progress" />
+											<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestColorProvider" />
+											<Binding ElementName="QuestControl" Path="((quest:QuestViewModel)DataContext).QuestColorProvider.Revision" />
+										</MultiBinding>
+									</ProgressBar.Foreground>
+								</ProgressBar>
+							</StackPanel>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+
+				<DataGridTemplateColumn
+					Width="Auto"
+					x:DataType="quest:QuestItemViewModel"
+					CellStyleClasses="QuestConditionColumn"
+					Header="{Binding FleetCheck, Source={x:Static quest:QuestResources.Instance}}"
+					SortMemberPath="MatchesConditionSort"
+					>
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate x:DataType="quest:QuestItemViewModel">
+							<CheckBox
+								HorizontalAlignment="Center"
+								IsChecked="{Binding MatchesCondition}"
+								IsHitTestVisible="False"
+								IsThreeState="True"
+								/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+	</Grid>
+</UserControl>

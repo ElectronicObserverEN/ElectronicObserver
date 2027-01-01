@@ -454,72 +454,6 @@ public static class Constants
 	};
 
 	/// <summary>
-	/// 任務の発生タイプを表す文字列を取得します。
-	/// </summary>
-	public static string GetQuestType(int id) => id switch
-	{
-		1 => ConstantsRes.Daily, //デイリー
-		2 => ConstantsRes.Weekly, //ウィークリー
-		3 => ConstantsRes.Monthly, //マンスリー
-		4 => ConstantsRes.QuestOneTime, //単発
-		5 => ConstantsRes.QuestOther, //その他(輸送5/空母3)
-
-		// 以下、厳密には LabelType だが面倒なので
-		101 => ConstantsRes.QuestYearly + "1",
-		102 => ConstantsRes.QuestYearly + "2",
-		103 => ConstantsRes.QuestYearly + "3",
-		104 => ConstantsRes.QuestYearly + "4",
-		105 => ConstantsRes.QuestYearly + "5",
-		106 => ConstantsRes.QuestYearly + "6",
-		107 => ConstantsRes.QuestYearly + "7",
-		108 => ConstantsRes.QuestYearly + "8",
-		109 => ConstantsRes.QuestYearly + "9",
-		110 => ConstantsRes.QuestYearly + "10",
-		111 => ConstantsRes.QuestYearly + "11",
-		112 => ConstantsRes.QuestYearly + "12",
-
-		_ => ConstantsRes.Question
-	};
-
-	public static string GetQuestLabelType(int id) => id switch
-	{
-		1 => ConstantsRes.QuestOneTime,
-		2 => ConstantsRes.Daily,
-		3 => ConstantsRes.Weekly,
-		6 => ConstantsRes.Monthly,
-		7 => ConstantsRes.QuestOther,
-		101 => ConstantsRes.QuestYearly + ConstantsRes.January + ConstantsRes.Reset,
-		102 => ConstantsRes.QuestYearly + ConstantsRes.February + ConstantsRes.Reset,
-		103 => ConstantsRes.QuestYearly + ConstantsRes.March + ConstantsRes.Reset,
-		104 => ConstantsRes.QuestYearly + ConstantsRes.April + ConstantsRes.Reset,
-		105 => ConstantsRes.QuestYearly + ConstantsRes.May + ConstantsRes.Reset,
-		106 => ConstantsRes.QuestYearly + ConstantsRes.June + ConstantsRes.Reset,
-		107 => ConstantsRes.QuestYearly + ConstantsRes.July + ConstantsRes.Reset,
-		108 => ConstantsRes.QuestYearly + ConstantsRes.August + ConstantsRes.Reset,
-		109 => ConstantsRes.QuestYearly + ConstantsRes.September + ConstantsRes.Reset,
-		110 => ConstantsRes.QuestYearly + ConstantsRes.October + ConstantsRes.Reset,
-		111 => ConstantsRes.QuestYearly + ConstantsRes.November + ConstantsRes.Reset,
-		112 => ConstantsRes.QuestYearly + ConstantsRes.December + ConstantsRes.Reset,
-		_ => id.ToString(),
-	};
-
-
-	/// <summary>
-	/// 任務のカテゴリを表す文字列を取得します。
-	/// </summary>
-	public static string GetQuestCategory(int id) => id switch
-	{
-		1 => ConstantsRes.Formation,
-		2 or 8 or 9 or 10 => ConstantsRes.Sortie,
-		3 => ConstantsRes.Practice,
-		4 => ConstantsRes.Expedition,
-		5 => ConstantsRes.Supply, //入渠も含むが、文字数の関係
-		6 or 11 => ConstantsRes.Construction,
-		7 => ConstantsRes.Modernization,
-		_ => ConstantsRes.Unknown,
-	};
-
-	/// <summary>
 	/// 遠征の結果を表す文字列を取得します。
 	/// </summary>
 	public static string GetExpeditionResult(int value) => value switch
@@ -529,8 +463,6 @@ public static class Constants
 		2 => ConstantsRes.GreatSuccess,
 		_ => ConstantsRes.Unknown,
 	};
-
-	public static string GetCombinedFleet(int value) => GetCombinedFleet((FleetType)value);
 
 	/// <summary>
 	/// 連合艦隊の編成名を表す文字列を取得します。
