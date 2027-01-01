@@ -190,4 +190,7 @@
   <data name="OpenImage" xml:space="preserve">
     <value>画像ファイルを開く</value>
   </data>
+  <data name="MouseHookInstallFailed" xml:space="preserve">
+    <value>マウスフックのインストールに失敗しました。UIブロッカーは機能しません。</value>
+  </data>
 </root>

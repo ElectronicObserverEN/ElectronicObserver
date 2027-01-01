@@ -210,4 +210,7 @@
   <data name="OpenImage" xml:space="preserve">
     <value>Open Image File</value>
   </data>
+  <data name="MouseHookInstallFailed" xml:space="preserve">
+    <value>Failed to install mouse hook, UI blocker won't work.</value>
+  </data>
 </root>
