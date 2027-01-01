@@ -150,6 +150,13 @@
 				/>
 
 			<WrapPanel Grid.Row="1">
+				<WrapPanel.Styles>
+					<Style Selector="CheckBox">
+						<Setter Property="Margin" Value="4 0" />
+						<Setter Property="Padding" Value="2" />
+					</Style>
+				</WrapPanel.Styles>
+
 				<CheckBox Content="{Binding ShowInProgressOnly, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowRunningOnly}" />
 				<CheckBox Content="{Binding ShowOneTime, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowOnce}" />
 				<CheckBox Content="{Binding ShowDaily, Source={x:Static quest:QuestResources.Instance}}" IsChecked="{Binding QuestFilter.ShowDaily}" />
