@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -413,7 +414,7 @@ public partial class FormBrowserHost : Form
 
 		// 子ウィンドウに設定
 		SetParent(BrowserWnd, Handle);
-		MoveWindow(BrowserWnd, 0, 0, this.Width, this.Height, true);
+		ResizeBrowserWindow();
 
 		//キー入力をブラウザに投げる
 		Application.AddMessageFilter(new KeyMessageGrabber(BrowserWnd));
@@ -511,9 +512,25 @@ public partial class FormBrowserHost : Form
 
 	private void FormBrowserHost_Resize(object sender, EventArgs e)
 	{
-		if (BrowserWnd != IntPtr.Zero)
+		ResizeBrowserWindow();
+	}
+
+	private void ResizeBrowserWindow()
+	{
+		if (BrowserWnd == IntPtr.Zero) return;
+
+		if (!WinAPI.GetClientRect(Handle, out WinAPI.RECT clientRect))
 		{
-			MoveWindow(BrowserWnd, 0, 0, this.Width, this.Height, true);
+			Logger.Add(2, BrowserHostResources.BrowserHostResizeError, new Win32Exception(Marshal.GetLastWin32Error()));
+			return;
+		}
+
+		int width = clientRect.right - clientRect.left;
+		int height = clientRect.bottom - clientRect.top;
+
+		if (!WinAPI.MoveWindow(BrowserWnd, 0, 0, width, height, true))
+		{
+			Logger.Add(2, BrowserHostResources.BrowserHostResizeError, new Win32Exception(Marshal.GetLastWin32Error()));
 		}
 	}
 
@@ -551,9 +568,6 @@ public partial class FormBrowserHost : Form
 
 	[DllImport("user32.dll", SetLastError = true)]
 	private static extern uint SetParent(IntPtr hWndChild, IntPtr hWndNewParent);
-
-	[DllImport("user32.dll", SetLastError = true)]
-	private static extern bool MoveWindow(IntPtr hwnd, int x, int y, int cx, int cy, bool repaint);
 
 	#endregion
 
